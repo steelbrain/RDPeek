@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { LANGUAGE_ALTERNATES } from "@/lib/i18n/alternates";
 import { DICTIONARIES } from "@/lib/i18n/dictionaries";
 import { LOCALES, LOCALE_TAGS, OPEN_GRAPH_LOCALES, isLocale, localePath } from "@/lib/i18n/locales";
+import { SITE_URL } from "@/lib/links";
 import { alt as imageAlt, contentType as imageType, size as imageSize } from "../opengraph-image";
 import "../globals.css";
 
@@ -19,16 +21,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { title, description } = DICTIONARIES[lang].meta;
   const path = localePath(lang);
   return {
-    metadataBase: new URL("https://rdpeek.com"),
+    metadataBase: new URL(SITE_URL),
     title,
     description,
-    alternates: {
-      canonical: path,
-      languages: {
-        ...Object.fromEntries(LOCALES.map((locale) => [LOCALE_TAGS[locale], localePath(locale)])),
-        "x-default": "/",
-      },
-    },
+    alternates: { canonical: path, languages: LANGUAGE_ALTERNATES },
     openGraph: {
       title,
       description,

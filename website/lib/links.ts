@@ -1,3 +1,4 @@
+export const SITE_URL = "https://rdpeek.com";
 export const GITHUB_URL = "https://github.com/steelbrain/RDPeek";
 export const DOWNLOAD_URL = "https://github.com/steelbrain/RDPeek/releases/latest";
 export const CHANGELOG_URL =

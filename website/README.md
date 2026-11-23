@@ -27,6 +27,9 @@ proxy.ts                  Sends "/" to the browser's language
 next.config.ts            Serves English at "/", and sends "/en" there
 app/globals.css           Color tokens, the macOS UI styles, keyframes
 app/opengraph-image.tsx   The social card, drawn at build time
+app/sitemap.ts            /sitemap.xml: the page in each language, with its
+                          hreflang alternates
+app/robots.ts             /robots.txt: allows everything, names the sitemap
 app/icon.svg              The app icon (a copy of Sources/Resources/AppIcon.svg)
 components/               Header, Footer (with the language list), Section,
                           Logo, icons, the Homebrew command, I18n (the
@@ -34,10 +37,10 @@ components/               Header, Footer (with the language list), Section,
 components/demo/          The app's UI, redrawn in HTML
 lib/devices.ts            The demo PCs, and the app's tile color, monogram and
                           subtitle rules
-lib/links.ts              Download, GitHub, changelog and license URLs, and
-                          the Homebrew command
-lib/i18n/                 The languages, the page's text in each, and the
-                          app's own wording
+lib/links.ts              The site's own URL, download, GitHub, changelog and
+                          license URLs, and the Homebrew command
+lib/i18n/                 The languages, their hreflang alternates, the
+                          page's text in each, and the app's own wording
 scripts/                  The strings check and the app-string copier
 ```
 
