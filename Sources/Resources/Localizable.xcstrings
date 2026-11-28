@@ -24,7 +24,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ のコピー"
+            "value" : "%@のコピー"
           }
         },
         "pt-BR" : {
@@ -798,7 +798,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此版本的 RDPeek 无法读取 %lld 台已存储的电脑，这些电脑将保持不变。"
+            "value" : "此版本的 RDPeek 无法读取 %lld 台已保存的电脑，这些电脑将保持不变。"
           }
         }
       }
@@ -936,7 +936,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此版本的 RDPeek 无法读取 1 台已存储的电脑，该电脑将保持不变。"
+            "value" : "此版本的 RDPeek 无法读取 1 台已保存的电脑，该电脑将保持不变。"
           }
         }
       }
@@ -958,7 +958,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un PC che esegue l’accesso con una versione obsoleta di Autenticazione a livello di rete, da CredSSP 2 a 4, viene rifiutato prima dell’invio di qualsiasi password; usa “Connetti comunque”, solo per quella connessione, unicamente su una rete di cui ti fidi. Un server a cui il PC trasferisce la sessione viene rifiutato allo stesso modo, senza “Connetti comunque”."
+            "value" : "Un PC che esegue l’accesso con una versione obsoleta dell’Autenticazione a livello di rete, da CredSSP 2 a 4, viene rifiutato prima dell’invio di qualsiasi password; usa “Connetti comunque”, che vale solo per quella connessione, e soltanto su una rete di cui ti fidi. Un server a cui il PC trasferisce la sessione viene rifiutato allo stesso modo, senza “Connetti comunque”."
           }
         },
         "ja" : {
@@ -1022,7 +1022,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сертификат, которому этот Mac не доверяет, останавливает подключение до отправки каких-либо учётных данных. «Доверять и подключиться» закрепляет этот сертификат для этого хоста и порта; другой сертификат от этого хоста, которому этот Mac не доверяет, затем отклоняется, пока вы не добавите его в доверенные."
+            "value" : "Сертификат, которому этот Mac не доверяет, останавливает подключение до отправки каких-либо учётных данных. «Доверять и подключиться» закрепляет этот сертификат за этим хостом и портом; после этого другой сертификат этого хоста, которому этот Mac не доверяет, отклоняется, пока вы не станете доверять ему вместо прежнего."
           }
         },
         "zh-Hans" : {
@@ -1050,7 +1050,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un desktop remoto con più di un monitor mantiene la propria disposizione invece di seguire la finestra. “Monitor”, nel menu ⋯ e nel menu Sessione, mostra tutti i suoi monitor o solo quelli che selezioni, disposti come sul computer remoto. Sono numerati in base alla loro posizione nell’elenco del server, quindi un monitor senza nulla da mostrare lascia un vuoto, e i numeri possono essere diversi da quelli del computer remoto."
+            "value" : "Un desktop remoto con più di uno schermo mantiene la propria disposizione invece di seguire la finestra. “Schermi”, nel menu ⋯ e nel menu Sessione, mostra tutti i suoi schermi o solo quelli che selezioni, disposti come sul computer remoto. Sono numerati in base alla loro posizione nell’elenco del server, quindi uno schermo senza nulla da mostrare lascia un vuoto nella numerazione, e i numeri possono essere diversi da quelli del computer remoto."
           }
         },
         "ja" : {
@@ -1062,13 +1062,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uma área de trabalho remota com mais de um monitor mantém sua própria disposição em vez de acompanhar a janela. O menu Monitores, no menu ⋯ e no menu Sessão, mostra todos os monitores dela ou só os que você marcar, organizados como no computador remoto. Eles são numerados pela posição na lista do servidor; assim, um monitor sem nada para mostrar deixa uma lacuna, e os números podem ser diferentes dos do próprio computador remoto."
+            "value" : "Uma área de trabalho remota com mais de uma tela mantém sua própria disposição em vez de acompanhar a janela. O menu Telas, no menu ⋯ e no menu Sessão, mostra todas as telas dela ou só as que você marcar, organizadas como no computador remoto. Elas são numeradas pela posição na lista do servidor; assim, uma tela sem nada para mostrar deixa uma lacuna, e os números podem ser diferentes dos do próprio computador remoto."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалённый рабочий стол с несколькими дисплеями сохраняет собственную раскладку и не следует за окном. Пункт «Дисплеи» в меню «⋯» и в меню «Сеанс» показывает все дисплеи или только отмеченные вами, расположенные так же, как на удалённом ПК. Они пронумерованы по месту в списке сервера, поэтому дисплей, которому нечего показывать, оставляет пропуск, и номера могут отличаться от номеров на удалённом ПК."
+            "value" : "Удалённый рабочий стол с несколькими дисплеями сохраняет собственное расположение и не следует за окном. Пункт «Дисплеи» в меню «⋯» и в меню «Сеанс» показывает все дисплеи или только отмеченные вами, расположенные так же, как на удалённом ПК. Они пронумерованы по месту в списке сервера, поэтому дисплей, которому нечего показывать, оставляет пропуск, и номера могут отличаться от номеров на удалённом ПК."
           }
         },
         "zh-Hans" : {
@@ -1206,7 +1206,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "О программе RDPeek"
+            "value" : "О приложении «RDPeek»"
           }
         },
         "zh-Hans" : {
@@ -1510,7 +1510,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tutti i monitor"
+            "value" : "Tutti gli schermi"
           }
         },
         "ja" : {
@@ -1522,7 +1522,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos os Monitores"
+            "value" : "Todas as Telas"
           }
         },
         "ru" : {
@@ -1758,7 +1758,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стрелки"
+            "value" : "Клавиши со стрелками"
           }
         },
         "zh-Hans" : {
@@ -2280,7 +2280,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En cualquier momento de una sesión puedes activar el uso compartido del portapapeles o compartirlo durante %lld segundos. Para permitirlo, RDPeek siempre se une al portapapeles remoto, así que un PC con Windows vacía su portapapeles al conectarte, aunque el uso compartido esté desactivado. En cualquier caso, no se copia nada hasta que compartas."
+            "value" : "En cualquier momento de una sesión puedes activar el uso compartido del portapapeles o compartirlo durante %lld segundos. Para permitirlo, RDPeek siempre se conecta al portapapeles remoto, así que un PC con Windows vacía su portapapeles al conectarte, aunque el uso compartido esté desactivado. En cualquier caso, no se copia nada hasta que lo compartas."
           }
         },
         "fr" : {
@@ -2292,7 +2292,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La condivisione degli appunti può essere attivata, o gli appunti condivisi per %lld secondi, in qualsiasi momento durante una sessione. Per consentirlo, RDPeek si collega sempre agli appunti remoti, quindi un PC Windows svuota i propri appunti quando ti connetti, anche con la condivisione disattivata. In nessuna delle due direzioni viene copiato nulla finché non condividi."
+            "value" : "Puoi attivare la condivisione degli appunti, o condividerli per %lld secondi, in qualsiasi momento durante una sessione. Per consentirlo, RDPeek si collega sempre agli appunti remoti, quindi un PC Windows svuota i propri appunti quando ti connetti, anche con la condivisione disattivata. In nessuna delle due direzioni viene copiato nulla finché non condividi."
           }
         },
         "ja" : {
@@ -2310,7 +2310,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Общий буфер обмена можно включить — на весь сеанс или на %lld с — в любой момент. Чтобы это было возможно, RDPeek всегда подключается к удалённому буферу обмена, поэтому ПК с Windows очищает свой буфер обмена при подключении, даже если общий доступ выключен. Ничего не копируется, пока вы не включите общий доступ."
+            "value" : "Общий буфер обмена можно включить в любой момент сеанса — до его конца или на %lld с. Чтобы это было возможно, RDPeek всегда подключается к удалённому буферу обмена, поэтому ПК с Windows очищает свой буфер обмена при подключении, даже если общий доступ выключен. Пока вы не включите общий доступ, ничего не копируется ни в одну сторону."
           }
         },
         "zh-Hans" : {
@@ -2568,7 +2568,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connettersi anche quando né questo Mac né RDPeek considerano attendibile il certificato del server e inviare le tue credenziali senza chiedere. Chiunque sia in grado di intercettare la connessione potrebbe fingersi il server e acquisirle. Un certificato che ha sostituito uno che avevi considerato attendibile viene comunque rifiutato."
+            "value" : "Si connette anche quando né questo Mac né RDPeek considerano attendibile il certificato del server e invia le tue credenziali senza chiedere. Chiunque sia in grado di intercettare la connessione potrebbe fingersi il server e acquisirle. Un certificato che ha sostituito uno che avevi considerato attendibile viene comunque rifiutato."
           }
         },
         "ja" : {
@@ -2731,6 +2731,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在连接"
+          }
+        }
+      }
+    },
+    "Connecting to a PC" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectarse a un PC"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion à un PC"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connettersi a un PC"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PCへの接続"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar-se a um PC"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключение к ПК"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接到电脑"
           }
         }
       }
@@ -3046,7 +3092,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось подключиться к «%@». Проверьте, что он включён. Если он находится в вашей локальной сети, разрешите RDPeek в Системных настройках → Конфиденциальность и безопасность → Локальная сеть."
+            "value" : "Не удалось подключиться к «%@». Проверьте, что он включён. Если он находится в вашей локальной сети, разрешите RDPeek в Системных настройках → «Конфиденциальность и безопасность» → «Локальная сеть»."
           }
         },
         "zh-Hans" : {
@@ -3184,7 +3230,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«По умолчанию» следует параметру «Разрешение» в Настройках. «Скорость», «Баланс» или «Качество» задаются для этого ПК и сразу применяются к его открытому окну."
+            "value" : "«По умолчанию» использует параметр «Разрешение» из Настроек. «Скорость», «Баланс» или «Качество» действуют только для этого ПК и сразу применяются к его открытому окну."
           }
         },
         "zh-Hans" : {
@@ -3626,7 +3672,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monitor %lld — %@ × %@"
+            "value" : "Schermo %lld — %@ × %@"
           }
         },
         "ja" : {
@@ -3638,7 +3684,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monitor %lld — %@ × %@"
+            "value" : "Tela %lld — %@ × %@"
           }
         },
         "ru" : {
@@ -3672,7 +3718,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monitor %lld — %@ × %@ (principale)"
+            "value" : "Schermo %lld — %@ × %@ (principale)"
           }
         },
         "ja" : {
@@ -3684,7 +3730,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monitor %lld — %@ × %@ (Principal)"
+            "value" : "Tela %lld — %@ × %@ (Principal)"
           }
         },
         "ru" : {
@@ -3718,7 +3764,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monitor"
+            "value" : "Schermi"
           }
         },
         "ja" : {
@@ -3730,7 +3776,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monitores"
+            "value" : "Telas"
           }
         },
         "ru" : {
@@ -3856,7 +3902,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fai doppio clic su una scheda, passaci sopra il puntatore e premi il pulsante Riproduci, oppure selezionala e premi A capo. Se non è disponibile alcuna password, la finestra della sessione ti chiede di eseguire l’accesso. Una password inserita lì viene conservata solo se il server la verifica prima di mostrare il desktop; per i server che la chiedono invece nella propria schermata di accesso, come xrdp, salvala nelle impostazioni del PC."
+            "value" : "Fai doppio clic su un riquadro, passaci sopra il puntatore e premi il pulsante Riproduci, oppure selezionalo e premi A capo. Se non è disponibile alcuna password, la finestra della sessione ti chiede di eseguire l’accesso. Una password inserita lì viene conservata solo se il server la verifica prima di mostrare il desktop; per i server che la chiedono invece nella propria schermata di accesso, come xrdp, salvala nelle impostazioni del PC."
           }
         },
         "ja" : {
@@ -3880,7 +3926,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "连按卡片、将指针悬停在卡片上并点按播放按钮，或者选择卡片后按下 Return 键。如果没有可用的密码，会话窗口会要求你登录。只有当服务器在显示桌面之前检查密码时，在该窗口中输入的密码才会被保留；对于改为在自己的登录屏幕上询问密码的服务器（例如 xrdp），请将密码存储在该电脑的设置中。"
+            "value" : "连按卡片、将指针悬停在卡片上并点按播放按钮，或者选择卡片后按下 Return 键。如果没有可用的密码，会话窗口会要求你登录。只有当服务器在显示桌面之前检查密码时，在该窗口中输入的密码才会被保留；对于改为在自己的登录屏幕上询问密码的服务器（例如 xrdp），请将密码保存在该电脑的设置中。"
           }
         }
       }
@@ -4534,7 +4580,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La primera conexión falla o se queda bloqueada: responde a la solicitud de permiso de red local de macOS; RDPeek vuelve a intentarlo por sí solo. Si denegaste el permiso, activa “Red local” para RDPeek en Ajustes del Sistema → Privacidad y seguridad."
+            "value" : "La primera conexión falla o se queda bloqueada: responde a la solicitud de permiso de red local de macOS; RDPeek vuelve a intentarlo por sí solo. Si has denegado el permiso, activa “Red local” para RDPeek en Ajustes del Sistema → Privacidad y seguridad."
           }
         },
         "fr" : {
@@ -4672,7 +4718,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dentro de una sesión, las funciones rápidas con ⌘ o ⌃ se envían al escritorio remoto como códigos de exploración, para que funcionen las funciones rápidas de Windows y Linux. La tecla ⌥ izquierda es Alt; la ⌥ derecha escribe el carácter que produce en tu Mac, como @ con ⌥L en una distribución alemana, y en los demás casos es Alt. Al escritorio remoto se le indica la distribución de teclado de tu Mac; las teclas que allí escriben el mismo carácter se envían como códigos de exploración, para que un método de entrada remoto las vea, y el resto del texto, como Unicode."
+            "value" : "Dentro de una sesión, los atajos con ⌘ o ⌃ se envían al escritorio remoto como códigos de exploración, para que funcionen los atajos de Windows y Linux. La tecla ⌥ izquierda es Alt; la ⌥ derecha escribe el carácter que produce en tu Mac, como @ con ⌥L en una distribución alemana, y en los demás casos es Alt. Al escritorio remoto se le indica la distribución de teclado de tu Mac; las teclas que allí escriben el mismo carácter se envían como códigos de exploración, para que un método de entrada remoto las vea, y el resto del texto, como Unicode."
           }
         },
         "fr" : {
@@ -4684,7 +4730,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In una sessione, le abbreviazioni con ⌘ o ⌃ vengono inviate al desktop remoto come scancode, così funzionano le abbreviazioni di Windows e Linux. Il tasto ⌥ sinistro funziona da Alt; il tasto ⌥ destro digita il carattere che produce sul Mac, come @ con ⌥L su un layout tedesco, e altrimenti funziona da Alt. Al desktop remoto viene comunicato il layout di tastiera del Mac; i tasti che lì digitano lo stesso carattere vengono inviati come scancode, così un metodo di input remoto li riceve, e il resto del testo come Unicode."
+            "value" : "In una sessione, le scorciatoie con ⌘ o ⌃ vengono inviate al desktop remoto come scancode, così funzionano le scorciatoie di Windows e Linux. Il tasto ⌥ sinistro funziona da Alt; il tasto ⌥ destro digita il carattere che produce sul Mac, come @ con ⌥L su un layout tedesco, e altrimenti funziona da Alt. Al desktop remoto viene comunicato il layout di tastiera del Mac; i tasti che lì digitano lo stesso carattere vengono inviati come scancode, così un metodo di input remoto li riceve, e il resto del testo come Unicode."
           }
         },
         "ja" : {
@@ -4754,7 +4800,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "其存储的密码也会从你的钥匙串中移除，除非另一台电脑记住了相同的登录信息。此操作无法撤销。"
+            "value" : "其保存的密码也会从你的钥匙串中移除，除非另一台电脑记住了相同的登录信息。此操作无法撤销。"
           }
         }
       }
@@ -4764,7 +4810,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Funciones rápidas de teclado"
+            "value" : "Atajos de teclado"
           }
         },
         "fr" : {
@@ -4776,7 +4822,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abbreviazioni da tastiera"
+            "value" : "Scorciatoie da tastiera"
           }
         },
         "ja" : {
@@ -4822,7 +4868,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il portachiavi chiede l’accesso — scegli “Consenti sempre” per evitare la richiesta nelle connessioni future."
+            "value" : "Il portachiavi chiede l’accesso — scegli “Sempre” per evitare la richiesta nelle connessioni future."
           }
         },
         "ja" : {
@@ -4834,13 +4880,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As Chaves pedem acesso — escolha Sempre Permitir para não ver o pedido nas próximas conexões."
+            "value" : "As Chaves pedem acesso — escolha Permitir Sempre para não ver o pedido nas próximas conexões."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Связка ключей запрашивает доступ — выберите «Всегда разрешать», чтобы не видеть запрос при следующих подключениях."
+            "value" : "Связка ключей запрашивает доступ — выберите «Разрешать всегда», чтобы не видеть запрос при следующих подключениях."
           }
         },
         "zh-Hans" : {
@@ -5086,7 +5132,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las letras o las funciones rápidas acaban en teclas equivocadas: una sesión remota conserva la distribución de teclado con la que empezó. Cierra esa sesión en el ordenador remoto, no basta con desconectarte, y vuelve a conectarte."
+            "value" : "Las letras o los atajos acaban en teclas equivocadas: una sesión remota conserva la distribución de teclado con la que empezó. Cierra esa sesión en el ordenador remoto, no basta con desconectarte, y vuelve a conectarte."
           }
         },
         "fr" : {
@@ -5098,7 +5144,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lettere o abbreviazioni finiscono sui tasti sbagliati — una sessione remota mantiene il layout di tastiera con cui è stata avviata. Esci dalla sessione sul computer remoto, invece di disconnetterti soltanto, e connettiti di nuovo."
+            "value" : "Lettere o scorciatoie finiscono sui tasti sbagliati — una sessione remota mantiene il layout di tastiera con cui è stata avviata. Esci dalla sessione sul computer remoto, invece di disconnetterti soltanto, e connettiti di nuovo."
           }
         },
         "ja" : {
@@ -5110,7 +5156,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Letras ou atalhos caem nas teclas erradas — uma sessão remota mantém o layout de teclado com que foi iniciada. Encerre a sessão no computador remoto, em vez de apenas desconectar, e conecte novamente."
+            "value" : "Letras ou atalhos não correspondem às teclas pressionadas — uma sessão remota mantém o layout de teclado com que foi iniciada. Encerre a sessão no computador remoto, em vez de apenas desconectar, e conecte novamente."
           }
         },
         "ru" : {
@@ -5184,7 +5230,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les fichiers du presse-papiers local dépassent %@ MiB ; presse-papiers distant vidé"
+            "value" : "Les fichiers du presse-papiers local dépassent %@ Mio ; presse-papiers distant vidé"
           }
         },
         "it" : {
@@ -5544,48 +5590,48 @@
     "Negotiation" : {
       "shouldTranslate" : false
     },
-    "Neither this Mac nor RDPeek trusts the server's certificate." : {
+    "Neither this Mac nor RDPeek trusts the server's certificate. The connection was closed before any credential was sent." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ni este Mac ni RDPeek confían en el certificado del servidor."
+            "value" : "Ni este Mac ni RDPeek confían en el certificado del servidor. La conexión se ha cerrado antes de enviarse ninguna credencial."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ni ce Mac ni RDPeek ne font confiance au certificat du serveur."
+            "value" : "Ni ce Mac ni RDPeek ne font confiance au certificat du serveur. La connexion a été fermée avant l’envoi de tout identifiant."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Né questo Mac né RDPeek considerano attendibile il certificato del server."
+            "value" : "Né questo Mac né RDPeek considerano attendibile il certificato del server. La connessione è stata chiusa prima dell’invio di qualsiasi credenziale."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このMacもRDPeekも、サーバの証明書を信頼していません。"
+            "value" : "このMacもRDPeekも、サーバの証明書を信頼していません。資格情報が送信される前に接続が閉じられました。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nem este Mac nem o RDPeek confiam no certificado do servidor."
+            "value" : "Nem este Mac nem o RDPeek confiam no certificado do servidor. A conexão foi fechada antes que qualquer credencial fosse enviada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ни этот Mac, ни RDPeek не доверяют сертификату сервера."
+            "value" : "Ни этот Mac, ни RDPeek не доверяют сертификату сервера. Подключение было закрыто до отправки учётных данных."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这台 Mac 和 RDPeek 都不信任服务器的证书。"
+            "value" : "这台 Mac 和 RDPeek 都不信任服务器的证书。连接已在发送任何凭证之前关闭。"
           }
         }
       }
@@ -5613,7 +5659,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ネットワークが一時的に不安定です — 再試行中（%lld/%lld）…"
+            "value" : "ネットワークが一時的に不安定なため再試行中（%lld/%lld）…"
           }
         },
         "pt-BR" : {
@@ -5745,7 +5791,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessun suono — attiva “Audio remoto” nel menu ⋯, o “Riproduci audio remoto” per il PC, e riconnettiti; l’audio viene negoziato all’avvio della connessione."
+            "value" : "Nessun suono — attiva “Audio remoto” nel menu ⋯, o “Riproduci audio remoto” nelle impostazioni del PC, e riconnettiti; l’audio viene negoziato all’avvio della connessione."
           }
         },
         "ja" : {
@@ -5763,7 +5809,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нет звука — включите «Звук удалённого ПК» в меню «⋯» или «Воспроизводить звук удалённого ПК» в параметрах ПК и подключитесь заново; звук согласуется при начале подключения."
+            "value" : "Нет звука — включите «Звук удалённого ПК» в меню «⋯» или «Воспроизводить звук удалённого ПК» в разделе «Параметры» настроек ПК и подключитесь заново; звук согласуется при начале подключения."
           }
         },
         "zh-Hans" : {
@@ -5889,7 +5935,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記憶できるのはこのPC自体のアカウントのみです。"
+            "value" : "記憶できるのは、このPCに設定されているアカウントのみです。"
           }
         },
         "pt-BR" : {
@@ -5907,7 +5953,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只能记住这台电脑自己的账户。"
+            "value" : "只能记住这台电脑设置中的账户。"
           }
         }
       }
@@ -6199,7 +6245,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mot de passe non lu depuis le trousseau : %@"
+            "value" : "Impossible de lire le mot de passe dans le trousseau : %@"
           }
         },
         "it" : {
@@ -6217,7 +6263,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Senha não lida das Chaves: %@"
+            "value" : "Não foi possível ler a senha das Chaves: %@"
           }
         },
         "ru" : {
@@ -6275,7 +6321,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未记住密码：此服务器不会确认登录。请将密码存储在该电脑的设置中。"
+            "value" : "未记住密码：此服务器不会确认登录。请将密码保存在该电脑的设置中。"
           }
         }
       }
@@ -6367,7 +6413,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未能将密码存储到钥匙串"
+            "value" : "未能将密码保存到钥匙串"
           }
         }
       }
@@ -6662,19 +6708,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« Qualité » demande chaque pixel de la fenêtre. « Équilibré » demande jusqu’à 1,5 fois sa taille en points, et « Rapide » sa taille en points ; dans les deux cas, l’image est agrandie pour s’ajuster. Sur un écran Retina, « Rapide » représente un quart des pixels à encoder et à envoyer pour le serveur. Ce réglage s’applique à chaque PC laissé sur « Par défaut » dans ses propres réglages, tant que son bureau suit la fenêtre sur un écran Retina (HiDPI)."
+            "value" : "« Qualité » demande chaque pixel de la fenêtre. « Équilibré » demande jusqu’à 1,5 fois sa taille en points, et « Rapide » sa taille en points ; dans les deux cas, l’image est agrandie pour s’ajuster. Sur un écran Retina, avec « Rapide », le serveur n’a qu’un quart des pixels à encoder et à envoyer. Ce réglage s’applique à chaque PC laissé sur « Par défaut » dans ses propres réglages, tant que son bureau suit la fenêtre sur un écran Retina (HiDPI)."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Qualità” richiede tutti i pixel della finestra. “Bilanciata” richiede fino a 1,5 volte le dimensioni della finestra in punti e “Veloce” le sue dimensioni in punti; entrambe vengono ingrandite per adattarsi. Su un display Retina, “Veloce” corrisponde a un quarto dei pixel da codificare e inviare per il server. Questa scelta si applica a ogni PC lasciato su “Predefinita” nelle proprie impostazioni, mentre il suo desktop segue la finestra su un display Retina (HiDPI)."
+            "value" : "“Qualità” richiede tutti i pixel della finestra. “Bilanciata” richiede fino a 1,5 volte le dimensioni della finestra in punti e “Veloce” le sue dimensioni in punti; in entrambi i casi il desktop viene ingrandito per adattarsi. Su un display Retina, con “Veloce” il server deve codificare e inviare un quarto dei pixel. Questa scelta si applica a ogni PC lasciato su “Predefinita” nelle sue impostazioni, mentre il suo desktop segue la finestra su un display Retina (HiDPI)."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「高画質」はウインドウのすべてのピクセルを要求します。「バランス」はウインドウのポイント単位のサイズの最大1.5倍を、「高速」はポイント単位のサイズを要求し、どちらもウインドウに合わせて拡大されます。Retinaディスプレイでは、「高速」ではサーバがエンコードして送信するピクセル数が4分の1になります。この設定は、PC自体の設定で「デフォルト」のままにしているすべてのPCに、Retina（HiDPI）ディスプレイでデスクトップがウインドウに追従している間適用されます。"
+            "value" : "「高画質」はウインドウのすべてのピクセルを要求します。「バランス」はウインドウのポイント単位のサイズの最大1.5倍を、「高速」はポイント単位のサイズを要求し、どちらもウインドウに合わせて拡大されます。Retinaディスプレイの場合、「高速」ではサーバがエンコードして送信するピクセル数が4分の1になります。この設定は、それぞれの設定で「デフォルト」のままにしているすべてのPCに適用されます。適用されるのは、Retina（HiDPI）ディスプレイでデスクトップがウインドウに追従している間です。"
           }
         },
         "pt-BR" : {
@@ -6686,7 +6732,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Качество» запрашивает каждый пиксель окна. «Баланс» — до полутора размеров окна в точках, а «Скорость» — его размер в точках; в обоих случаях изображение растягивается по окну. На дисплее Retina «Скорость» — это четверть пикселей, которые серверу нужно закодировать и отправить. Это действует для каждого ПК, у которого в собственных настройках выбрано «По умолчанию», пока его рабочий стол следует за окном на дисплее Retina (HiDPI)."
+            "value" : "«Качество» запрашивает каждый пиксель окна. «Баланс» — до полуторакратного размера окна в точках, а «Скорость» — его размер в точках; в обоих случаях изображение растягивается по окну. На дисплее Retina «Скорость» — это четверть пикселей, которые серверу нужно закодировать и отправить. Это действует для каждого ПК, у которого в собственных настройках выбрано «По умолчанию», пока его рабочий стол следует за окном на дисплее Retina (HiDPI)."
           }
         },
         "zh-Hans" : {
@@ -6732,7 +6778,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Завершите RDPeek и откройте его снова, чтобы увидеть новый язык."
+            "value" : "Завершите RDPeek и откройте его снова, чтобы перейти на новый язык."
           }
         },
         "zh-Hans" : {
@@ -6824,7 +6870,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось повторно открыть RDPeek"
+            "value" : "Не удалось перезапустить RDPeek"
           }
         },
         "zh-Hans" : {
@@ -6852,7 +6898,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aiuto RDPeek"
+            "value" : "Aiuto di RDPeek"
           }
         },
         "ja" : {
@@ -6870,7 +6916,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Справка RDPeek"
+            "value" : "Справка приложения «RDPeek»"
           }
         },
         "zh-Hans" : {
@@ -6978,7 +7024,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RDPeek no ha podido leer la contraseña guardada del llavero."
+            "value" : "RDPeek no ha podido leer la contraseña guardada en el llavero."
           }
         },
         "fr" : {
@@ -7014,7 +7060,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RDPeek 无法从钥匙串读取存储的密码。"
+            "value" : "RDPeek 无法从钥匙串读取保存的密码。"
           }
         }
       }
@@ -7732,7 +7778,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "リモートでコピーした内容のファイルが%@個を超えています"
+            "value" : "リモートでコピーしたファイルが%@個を超えています"
           }
         },
         "pt-BR" : {
@@ -7980,7 +8026,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法存储远程文件"
+            "value" : "无法保存远程文件"
           }
         }
       }
@@ -8318,7 +8364,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les fichiers distants dépassent %@ MiB"
+            "value" : "Les fichiers distants dépassent %@ Mio"
           }
         },
         "it" : {
@@ -8664,13 +8710,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При повторном открытии RDPeek отключит все открытые сеансы и закроет редактор ПК без сохранения изменений."
+            "value" : "Перезапуск RDPeek отключит все открытые сеансы и закроет редактор ПК без сохранения изменений."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重新打开 RDPeek 会断开所有已打开的会话，并在不存储的情况下关闭正在编辑的电脑。"
+            "value" : "重新打开 RDPeek 会断开所有已打开的会话，并关闭正在编辑的电脑设置，不保存所做的更改。"
           }
         }
       }
@@ -8726,19 +8772,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Resolución” define la nitidez de un escritorio que sigue la ventana: la opción de Ajustes para todos los PC que tengan “Por omisión”, o la propia de un PC, en “Opciones” de sus ajustes. “Calidad”, la opción por omisión, solicita todos los píxeles de la ventana. “Equilibrada” solicita hasta 1,5 veces su tamaño en puntos, y “Rápida”, su tamaño en puntos al 100%; en ambos casos se amplía para ajustarse. En una pantalla Retina, “Equilibrada” supone algo más de la mitad de los píxeles y “Rápida”, una cuarta parte, menos para que el servidor los codifique y envíe. Un cambio llega a una sesión mientras su escritorio sigue la ventana y, si no, en cuanto vuelva a seguirla. En una pantalla que no es Retina (HiDPI), o con un PC que no puede cambiar el tamaño de su escritorio, las tres opciones son iguales."
+            "value" : "“Resolución” define la nitidez de un escritorio que sigue la ventana: la opción de Ajustes para todos los PC que tengan “Por omisión”, o la propia de un PC, en “Opciones” de sus ajustes. “Calidad”, la opción por omisión, solicita todos los píxeles de la ventana. “Equilibrada” solicita hasta 1,5 veces su tamaño en puntos, y “Rápida”, su tamaño en puntos al 100 %; en ambos casos se amplía para ajustarse. En una pantalla Retina, “Equilibrada” supone algo más de la mitad de los píxeles y “Rápida”, una cuarta parte, menos para que el servidor los codifique y envíe. Un cambio llega a una sesión mientras su escritorio sigue la ventana y, si no, en cuanto vuelva a seguirla. En una pantalla que no es Retina (HiDPI), o con un PC que no puede cambiar el tamaño de su escritorio, las tres opciones son iguales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« Résolution » détermine la netteté d’un bureau qui suit la fenêtre : le choix fait dans Réglages pour chaque PC laissé sur « Par défaut », ou celui propre à un PC, sous « Options » dans ses réglages. « Qualité », le réglage par défaut, demande chaque pixel de la fenêtre. « Équilibré » demande jusqu’à 1,5 fois sa taille en points, et « Rapide » sa taille en points à 100 % ; dans les deux cas, l’image est agrandie pour s’ajuster. Sur un écran Retina, « Équilibré » représente un peu plus de la moitié des pixels et « Rapide » un quart, soit moins à encoder et à envoyer pour le serveur. Un changement atteint une session tant que son bureau suit la fenêtre, et sinon dès qu’il la suit de nouveau. Sur un écran non Retina (HiDPI), ou avec un PC qui ne peut pas redimensionner son bureau, les trois sont identiques."
+            "value" : "« Résolution » détermine la netteté d’un bureau qui suit la fenêtre : le choix fait dans Réglages pour chaque PC laissé sur « Par défaut », ou celui propre à un PC, sous « Options » dans ses réglages. « Qualité », le réglage par défaut, demande chaque pixel de la fenêtre. « Équilibré » demande jusqu’à 1,5 fois sa taille en points, et « Rapide » sa taille en points à 100 % ; dans les deux cas, l’image est agrandie pour s’ajuster. Sur un écran Retina, « Équilibré » représente un peu plus de la moitié des pixels et « Rapide » un quart : le serveur en a donc moins à encoder et à envoyer. Un changement s’applique à une session tant que son bureau suit la fenêtre, et sinon dès qu’il la suit de nouveau. Sur un écran non Retina (HiDPI), ou avec un PC qui ne peut pas redimensionner son bureau, les trois sont identiques."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Risoluzione” stabilisce la nitidezza di un desktop che segue la finestra: vale la scelta in Impostazioni per ogni PC lasciato su “Predefinita”, oppure quella propria del PC, in “Opzioni” nelle sue impostazioni. “Qualità”, l’impostazione predefinita, richiede tutti i pixel della finestra. “Bilanciata” richiede fino a 1,5 volte le dimensioni della finestra in punti e “Veloce” le sue dimensioni in punti al 100%; entrambe vengono ingrandite per adattarsi. Su un display Retina, “Bilanciata” corrisponde a poco più della metà dei pixel e “Veloce” a un quarto, quindi meno pixel da codificare e inviare per il server. Una modifica si applica a una sessione mentre il suo desktop segue la finestra, altrimenti non appena torna a seguirla. Su un monitor non Retina (HiDPI), o con un PC che non può ridimensionare il proprio desktop, le tre opzioni sono equivalenti."
+            "value" : "“Risoluzione” stabilisce la nitidezza di un desktop che segue la finestra: vale la scelta in Impostazioni per ogni PC lasciato su “Predefinita”, oppure quella propria del PC, in “Opzioni” nelle sue impostazioni. “Qualità”, l’impostazione predefinita, richiede tutti i pixel della finestra. “Bilanciata” richiede fino a 1,5 volte le dimensioni della finestra in punti e “Veloce” le sue dimensioni in punti al 100%; in entrambi i casi il desktop viene ingrandito per adattarsi. Su un display Retina, “Bilanciata” corrisponde a poco più della metà dei pixel e “Veloce” a un quarto, quindi il server ne deve codificare e inviare meno. Una modifica si applica a una sessione mentre il suo desktop segue la finestra, altrimenti non appena torna a seguirla. Su un display non Retina (HiDPI), o con un PC che non può ridimensionare il proprio desktop, le tre opzioni sono equivalenti."
           }
         },
         "ja" : {
@@ -8756,59 +8802,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешение определяет чёткость рабочего стола, который следует за окном: для каждого ПК, оставленного на «По умолчанию», действует выбор в Настройках, а у ПК может быть и собственный — в разделе «Параметры» его настроек. «Качество» (по умолчанию) запрашивает каждый пиксель окна. «Баланс» — до полутора размеров окна в точках, а «Скорость» — его размер в точках при 100%; в обоих случаях изображение растягивается по окну. На дисплее Retina «Баланс» — это чуть больше половины пикселей, а «Скорость» — четверть, так что серверу нужно меньше кодировать и отправлять. Изменение доходит до сеанса, пока его рабочий стол следует за окном, а иначе — как только он снова начнёт за ним следовать. На дисплее без Retina (HiDPI) или с ПК, который не может менять размер рабочего стола, все три варианта одинаковы."
+            "value" : "«Разрешение» определяет чёткость рабочего стола, который следует за окном: для каждого ПК, у которого выбрано «По умолчанию», действует выбор в Настройках, а у ПК может быть и собственный — в разделе «Параметры» его настроек. «Качество» (по умолчанию) запрашивает каждый пиксель окна. «Баланс» — до полуторакратного размера окна в точках, а «Скорость» — его размер в точках при 100%; в обоих случаях изображение растягивается по окну. На дисплее Retina «Баланс» — это чуть больше половины пикселей, а «Скорость» — четверть, так что серверу нужно меньше кодировать и отправлять. Изменение применяется к сеансу, если его рабочий стол следует за окном, а иначе — как только он снова начнёт за ним следовать. На дисплее, отличном от Retina (HiDPI), или с ПК, который не может менять размер рабочего стола, все три варианта одинаковы."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "“分辨率”决定跟随窗口的桌面有多清晰：保持“默认”的每台电脑使用“设置”中的选择，也可以在电脑设置的“选项”下为其单独选择。“高质量”（默认值）会请求窗口的每一个像素。“均衡”最多请求窗口以点为单位的尺寸的 1.5 倍，“快速”则按 100% 请求窗口以点为单位的尺寸；两者都会放大以适合窗口。在 Retina 显示屏上，“均衡”的像素数略多于一半，“快速”为四分之一，需要服务器编码和发送的像素更少。更改会在会话的桌面跟随窗口时生效，否则会在桌面再次跟随窗口时生效。在非 Retina（HiDPI）显示屏上，或者对于无法调整桌面大小的电脑，这三个选项效果相同。"
-          }
-        }
-      }
-    },
-    "SHA-256: %@" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHA-256: %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHA-256 : %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHA-256: %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHA-256：%@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHA-256: %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHA-256: %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SHA-256：%@"
           }
         }
       }
@@ -8854,7 +8854,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储"
+            "value" : "保存"
           }
         }
       }
@@ -8900,7 +8900,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储并连接"
+            "value" : "保存并连接"
           }
         }
       }
@@ -8946,7 +8946,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法读取已存储的电脑"
+            "value" : "无法读取已保存的电脑"
           }
         }
       }
@@ -9620,7 +9620,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visualizzazione di tutti i monitor"
+            "value" : "Visualizzazione di tutti gli schermi"
           }
         },
         "ja" : {
@@ -9632,7 +9632,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrando todos os monitores"
+            "value" : "Mostrando todas as telas"
           }
         },
         "ru" : {
@@ -9954,7 +9954,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ordenar Por"
+            "value" : "Ordenar por"
           }
         },
         "ru" : {
@@ -10247,52 +10247,6 @@
         }
       }
     },
-    "The connection was closed before any credential was sent." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La conexión se ha cerrado antes de enviarse ninguna credencial."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La connexion a été fermée avant l’envoi de tout identifiant."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La connessione è stata chiusa prima dell’invio di qualsiasi credenziale."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "資格情報が送信される前に接続が閉じられました。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A conexão foi fechada antes que qualquer credencial fosse enviada."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Подключение было закрыто до отправки учётных данных."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "连接已在发送任何凭证之前关闭。"
-          }
-        }
-      }
-    },
     "The desktop is taking too long — reconnecting…" : {
       "localizations" : {
         "es" : {
@@ -10304,7 +10258,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le bureau met trop de temps — reconnexion…"
+            "value" : "Le bureau met trop de temps à s’afficher — reconnexion…"
           }
         },
         "it" : {
@@ -10316,7 +10270,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "デスクトップの表示に時間がかかりすぎています — 再接続中…"
+            "value" : "デスクトップの表示に時間がかかりすぎているため再接続中…"
           }
         },
         "pt-BR" : {
@@ -11506,7 +11460,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il computer remoto esegue l’accesso con CredSSP %lld, una versione obsoleta di Autenticazione a livello di rete che chi intercetta la connessione potrebbe sfruttare per scoprire i tuoi dati di accesso. Non è stata inviata alcuna password."
+            "value" : "Il computer remoto esegue l’accesso con CredSSP %lld, una versione obsoleta dell’Autenticazione a livello di rete che chi intercetta la connessione potrebbe sfruttare per scoprire i tuoi dati di accesso. Non è stata inviata alcuna password."
           }
         },
         "ja" : {
@@ -11668,7 +11622,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此版本的 RDPeek 无法读取已存储的电脑列表，该列表将保持不变。"
+            "value" : "此版本的 RDPeek 无法读取已保存的电脑列表，该列表将保持不变。"
           }
         }
       }
@@ -11714,53 +11668,53 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法读取已存储的电脑列表，因此该列表未作更改。"
+            "value" : "无法读取已保存的电脑列表，因此该列表未作更改。"
           }
         }
       }
     },
-    "The server's certificate is not the one trusted for this host." : {
+    "The server's certificate is not the one trusted for this host. The connection was closed before any credential was sent." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El certificado del servidor no es el de confianza para este host."
+            "value" : "El certificado del servidor no es el de confianza para este host. La conexión se ha cerrado antes de enviarse ninguna credencial."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le certificat du serveur n’est pas celui considéré comme fiable pour cet hôte."
+            "value" : "Le certificat du serveur n’est pas celui considéré comme fiable pour cet hôte. La connexion a été fermée avant l’envoi de tout identifiant."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il certificato del server non è quello considerato attendibile per questo host."
+            "value" : "Il certificato del server non è quello considerato attendibile per questo host. La connessione è stata chiusa prima dell’invio di qualsiasi credenziale."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サーバの証明書が、このホストで信頼されている証明書と一致しません。"
+            "value" : "サーバの証明書が、このホストで信頼されている証明書と一致しません。資格情報が送信される前に接続が閉じられました。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O certificado do servidor não é o certificado confiável deste host."
+            "value" : "O certificado do servidor não é o certificado confiável deste host. A conexão foi fechada antes que qualquer credencial fosse enviada."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сертификат сервера не совпадает с тем, которому доверяли для этого хоста."
+            "value" : "Сертификат сервера не совпадает с тем, которому доверяли для этого хоста. Подключение было закрыто до отправки учётных данных."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "服务器的证书不是此主机所信任的证书。"
+            "value" : "服务器的证书不是此主机所信任的证书。连接已在发送任何凭证之前关闭。"
           }
         }
       }
@@ -12046,7 +12000,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El menú ⋯ de la barra de título contiene “Desconectar”, el uso compartido del portapapeles (para la sesión o durante %lld segundos, y “Sincronizar portapapeles ahora” para enviar una copia que el ordenador remoto aún no tenga), el audio remoto, el ajuste al tamaño de la ventana, la superposición de rendimiento y “Estadísticas para nerds”. Mientras el escritorio remoto tiene el control de tu teclado, las propias funciones rápidas con ⌘ de RDPeek también se le envían, así que usa este menú o el menú “Sesión” de la barra de menús en su lugar."
+            "value" : "El menú ⋯ de la barra de título contiene “Desconectar”, el uso compartido del portapapeles (para la sesión o durante %lld segundos, y “Sincronizar portapapeles ahora” para enviar una copia que el ordenador remoto aún no tenga), el audio remoto, el ajuste al tamaño de la ventana, la superposición de rendimiento y “Estadísticas para nerds”. Mientras el escritorio remoto tiene el control de tu teclado, los propios atajos con ⌘ de RDPeek también se le envían, así que usa este menú o el menú “Sesión” de la barra de menús en su lugar."
           }
         },
         "fr" : {
@@ -12058,7 +12012,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il menu ⋯ nella barra del titolo contiene “Disconnetti”, la condivisione degli appunti (per la sessione o per %lld secondi, e “Sincronizza appunti ora” per inviare una copia che il computer remoto non ha ancora), l’audio remoto, l’adattamento alle dimensioni della finestra, l’overlay delle prestazioni e “Statistiche per nerd”. Mentre il desktop remoto ha il controllo della tastiera, riceve anche le abbreviazioni ⌘ di RDPeek, quindi usa invece questo menu o il menu Sessione nella barra dei menu."
+            "value" : "Il menu ⋯ nella barra del titolo contiene “Disconnetti”, la condivisione degli appunti (per la sessione o per %lld secondi, e “Sincronizza appunti ora” per inviare una copia che il computer remoto non ha ancora), l’audio remoto, l’adattamento alle dimensioni della finestra, l’overlay delle prestazioni e “Statistiche per nerd”. Mentre il desktop remoto ha il controllo della tastiera, riceve anche le scorciatoie ⌘ di RDPeek, quindi usa invece questo menu o il menu Sessione nella barra dei menu."
           }
         },
         "ja" : {
@@ -12076,7 +12030,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В меню «⋯» в заголовке окна находятся: «Отключиться», общий буфер обмена (на сеанс или на %lld с, а также «Синхронизировать», чтобы отправить копию, которой ещё нет на удалённом ПК), звук удалённого ПК, подстройка под размер окна, индикатор производительности и «Статистика для гиков». Пока клавиатура передана удалённому рабочему столу, ему отправляются и собственные сочетания клавиш RDPeek с ⌘, поэтому пользуйтесь этим меню или меню «Сеанс» в строке меню."
+            "value" : "В меню «⋯» в заголовке окна находятся: «Отключиться», общий буфер обмена (на сеанс или на %lld с, а также «Синхронизировать буфер обмена», чтобы отправить копию, которой ещё нет на удалённом ПК), звук удалённого ПК, подстройка под размер окна, индикатор производительности и «Статистика для гиков». Пока клавиатура передана удалённому рабочему столу, ему отправляются и собственные сочетания клавиш RDPeek с ⌘, поэтому пользуйтесь этим меню или меню «Сеанс» в строке меню."
           }
         },
         "zh-Hans" : {
@@ -12175,6 +12129,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这台 Mac 不信任服务器的证书。仅当你预期会收到此证书（例如服务器的自签名证书）时才信任它。"
+          }
+        }
+      }
+    },
+    "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate. SHA-256: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este Mac no confía en el certificado del servidor. Confía en él solo si lo esperabas, como el certificado autofirmado de un servidor. SHA-256: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce Mac ne fait pas confiance au certificat du serveur. Ne lui faites confiance que si vous vous y attendez, par exemple s’il s’agit du certificat autosigné d’un serveur. SHA-256 : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo Mac non considera attendibile il certificato del server. Consideralo attendibile solo se te lo aspetti, ad esempio nel caso del certificato autofirmato di un server. SHA-256: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacはサーバの証明書を信頼していません。サーバの自己署名証明書など、想定している証明書である場合にのみ信頼してください。SHA-256：%@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este Mac não confia no certificado do servidor. Confie nele somente se você o esperava, como no caso do certificado autoassinado de um servidor. SHA-256: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот Mac не доверяет сертификату сервера. Доверяйте ему, только если ожидаете этого, например в случае самоподписанного сертификата сервера. SHA-256: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这台 Mac 不信任服务器的证书。仅当你预期会收到此证书（例如服务器的自签名证书）时才信任它。SHA-256：%@"
           }
         }
       }
@@ -12564,7 +12564,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In caso di errori di rete temporanei, come la prima richiesta di autorizzazione per la rete locale, la connessione viene ritentata automaticamente. Se ti connetti a un PC che ha già una sessione, la sua finestra viene portata in primo piano e si riconnette se quella sessione è terminata. Le modifiche salvate in un PC si applicano alla sua finestra aperta dalla connessione successiva, tranne “Risoluzione”, che si applica subito."
+            "value" : "In caso di errori di rete temporanei, come la prima richiesta di autorizzazione per la rete locale, la connessione viene ritentata automaticamente. Se ti connetti a un PC che ha già una sessione, la sua finestra viene portata in primo piano e, se quella sessione è terminata, RDPeek si riconnette. Le modifiche salvate in un PC si applicano alla sua finestra aperta dalla connessione successiva, tranne “Risoluzione”, che si applica subito."
           }
         },
         "ja" : {
@@ -12582,13 +12582,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Временные сбои сети — например, при первом запросе разрешения для локальной сети — устраняются повторными попытками автоматически. Если подключиться к ПК, у которого уже есть сеанс, откроется его окно, а если сеанс завершён, подключение будет выполнено снова. Изменения, сохранённые для ПК, применяются в его открытом окне со следующего подключения, кроме разрешения, которое применяется сразу."
+            "value" : "При временных сбоях сети — например, из-за первого запроса разрешения для локальной сети — подключение автоматически повторяется. Если подключиться к ПК, у которого уже есть сеанс, его окно станет активным, а если этот сеанс завершён, RDPeek подключится снова. Изменения, сохранённые для ПК, применяются в его открытом окне со следующего подключения, кроме параметра «Разрешение», который применяется сразу."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "暂时性的网络故障（例如首次出现的本地网络权限提示）会自动重试。连接到已有会话的电脑时会切换到其窗口；如果该会话已结束，则会再次连接。存储到电脑的更改会从下次连接起应用到其已打开的窗口，但“分辨率”除外，它会立即应用。"
+            "value" : "遇到暂时性的网络故障（例如首次出现的本地网络权限提示）时会自动重试。连接到已有会话的电脑时会切换到其窗口；如果该会话已结束，则会再次连接。保存到电脑的更改会从下次连接起应用到其已打开的窗口，但“分辨率”除外，它会立即应用。"
           }
         }
       }
@@ -12736,7 +12736,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa “Recordar contraseña en el llavero” para guardar la contraseña de forma segura. Una contraseña escrita sin recordarla se conserva en la memoria solo hasta que salgas de la app."
+            "value" : "Activa “Recordar contraseña en el llavero” para guardar la contraseña de forma segura. Si escribes una contraseña sin activar esta opción, solo se conserva en la memoria hasta que salgas de la app."
           }
         },
         "fr" : {
@@ -13275,7 +13275,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%@» не отвечает. Проверьте имя хоста и порт, а также что подключение не блокирует брандмауэр."
+            "value" : "«%@» не отвечает. Проверьте имя хоста и порт, а также не блокирует ли подключение брандмауэр."
           }
         },
         "zh-Hans" : {
@@ -13349,7 +13349,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” ha trasferito la sessione a un server che esegue l’accesso con CredSSP %lld, una versione obsoleta di Autenticazione a livello di rete che RDPeek rifiuta prima di inviargli qualsiasi password."
+            "value" : "“%@” ha trasferito la sessione a un server che esegue l’accesso con CredSSP %lld, una versione obsoleta dell’Autenticazione a livello di rete che RDPeek rifiuta prima di inviargli qualsiasi password."
           }
         },
         "ja" : {
@@ -13367,7 +13367,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%1$@» передал сеанс серверу, который выполняет вход через CredSSP %2$lld — устаревшую версию Network Level Authentication, которую RDPeek отклоняет до отправки ему любого пароля."
+            "value" : "«%1$@» передал сеанс серверу, который выполняет вход через CredSSP %2$lld — устаревшую версию Network Level Authentication, которую RDPeek отклоняет до отправки ему какого-либо пароля."
           }
         },
         "zh-Hans" : {
@@ -13625,7 +13625,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” ha trasferito la sessione a “%@”, che esegue l’accesso con CredSSP %lld, una versione obsoleta di Autenticazione a livello di rete che RDPeek rifiuta prima di inviargli qualsiasi password."
+            "value" : "“%@” ha trasferito la sessione a “%@”, che esegue l’accesso con CredSSP %lld, una versione obsoleta dell’Autenticazione a livello di rete che RDPeek rifiuta prima di inviargli qualsiasi password."
           }
         },
         "ja" : {
@@ -13643,7 +13643,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%1$@» передал сеанс серверу «%2$@», который выполняет вход через CredSSP %3$lld — устаревшую версию Network Level Authentication, которую RDPeek отклоняет до отправки ему любого пароля."
+            "value" : "«%1$@» передал сеанс серверу «%2$@», который выполняет вход через CredSSP %3$lld — устаревшую версию Network Level Authentication, которую RDPeek отклоняет до отправки ему какого-либо пароля."
           }
         },
         "zh-Hans" : {

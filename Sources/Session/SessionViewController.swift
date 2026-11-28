@@ -527,10 +527,16 @@ final class SessionViewController: NSViewController {
                 canTrust: canTrust
             )
         case .untrusted:
-            let fingerprint = liveCertificate?.sha256.map { " " + String(localized: "SHA-256: \($0)") } ?? ""
+            // One sentence per case, so a language that sets sentences
+            // without a space between them reads right.
+            let message = if let sha256 = liveCertificate?.sha256 {
+                String(localized: "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate. SHA-256: \(sha256)")
+            } else {
+                String(localized: "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate.")
+            }
             return SessionCertificateNotice(
                 title: String(localized: "Untrusted Certificate"),
-                message: String(localized: "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate.") + fingerprint,
+                message: message,
                 canTrust: canTrust
             )
         case nil:
@@ -1241,14 +1247,11 @@ final class SessionViewController: NSViewController {
     /// the certificate notice offers to trust it and connect again.
     private func refuseCertificate(_ refusal: RDPServerCertificateRefusal) {
         certificateRefusal = refusal
-        let reason = switch refusal {
-        case .changed: String(localized: "The server's certificate is not the one trusted for this host.")
-        case .untrusted: String(localized: "Neither this Mac nor RDPeek trusts the server's certificate.")
+        let message = switch refusal {
+        case .changed: String(localized: "The server's certificate is not the one trusted for this host. The connection was closed before any credential was sent.")
+        case .untrusted: String(localized: "Neither this Mac nor RDPeek trusts the server's certificate. The connection was closed before any credential was sent.")
         }
-        sessionEndReason = RDPSessionEndReason(
-            kind: .failed,
-            message: reason + " " + String(localized: "The connection was closed before any credential was sent.")
-        )
+        sessionEndReason = RDPSessionEndReason(kind: .failed, message: message)
         cancelConnection(shouldRecordCancellation: false)
     }
 

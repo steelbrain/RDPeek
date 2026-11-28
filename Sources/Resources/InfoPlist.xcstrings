@@ -49,7 +49,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RDPeek se conecta a los escritorios remotos de tu red local que añadas."
+            "value" : "RDPeek se conecta a los escritorios remotos que añadas en tu red local."
           }
         },
         "fr" : {
@@ -67,7 +67,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RDPeekは、追加したローカルネットワーク上のリモートデスクトップに接続します。"
+            "value" : "RDPeekは、ローカルネットワーク上にある追加済みのリモートデスクトップに接続します。"
           }
         },
         "pt-BR" : {

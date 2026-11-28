@@ -4,7 +4,7 @@ export const es: Dictionary = {
   meta: {
     title: "RDPeek – Escritorio remoto para macOS",
     description:
-      "Un cliente de Escritorio remoto para macOS, escrito en Swift. Conéctate por RDP a PC con Windows y escritorios Linux, con vídeo decodificado por hardware, las funciones rápidas de tu Mac en el equipo remoto y las contraseñas en el llavero. En ocho idiomas. Gratuito y de código abierto.",
+      "Un cliente de Escritorio remoto para macOS, escrito en Swift. Conéctate por RDP a PC con Windows y a escritorios Linux, con vídeo decodificado por hardware, los atajos de tu Mac en el ordenador remoto y las contraseñas en el llavero. En ocho idiomas. Gratuito y de código abierto.",
   },
   skipToContent: "Saltar al contenido",
   header: {
@@ -53,14 +53,14 @@ export const es: Dictionary = {
   languages: {
     title: "Idiomas",
     paragraphs: [
-      "RDPeek está en chino simplificado, español, francés, inglés, italiano, japonés, portugués (Brasil) y ruso. Sigue el idioma de tu Mac. “Idioma”, en Ajustes, elige uno solo para RDPeek, que se muestra cuando RDPeek se vuelve a abrir; un idioma que definas después para RDPeek en Ajustes del Sistema lo sustituye. “Estadísticas para nerds” se mantiene en inglés, salvo el estado de una sesión y el motivo por el que finalizó.",
+      "RDPeek está en chino simplificado, español, francés, inglés, italiano, japonés, portugués (Brasil) y ruso. Sigue el idioma de tu Mac. “Idioma”, en Ajustes, elige un idioma solo para RDPeek, que se muestra cuando RDPeek se vuelve a abrir; un idioma que definas después para RDPeek en Ajustes del Sistema lo sustituye. “Estadísticas para nerds” se mantiene en inglés, salvo el estado de una sesión y el motivo por el que finalizó.",
       "Ajustes también contiene “Resolución” y los valores por omisión para los PC que añadas. En la app, pulsa <kbd>⌘,</kbd>.",
     ],
   },
   keyboard: {
     title: "Teclado",
     intro:
-      "Mientras una ventana de sesión tiene el control de tu teclado, las funciones rápidas con <kbd>⌘</kbd> o <kbd>⌃</kbd> van al ordenador remoto en lugar de a tu Mac. Haz clic en el escritorio remoto de arriba y pulsa <kbd>⌘R</kbd>: el ordenador remoto recibe Win + R y abre su cuadro de diálogo Ejecutar.",
+      "Mientras una ventana de sesión tiene el control de tu teclado, los atajos con <kbd>⌘</kbd> o <kbd>⌃</kbd> van al ordenador remoto en lugar de a tu Mac. Haz clic en el escritorio remoto de arriba y pulsa <kbd>⌘R</kbd>: el ordenador remoto recibe Win + R y abre su cuadro de diálogo Ejecutar.",
     macColumn: "En tu Mac",
     remoteColumn: "En el ordenador remoto",
     keys: [
@@ -74,9 +74,9 @@ export const es: Dictionary = {
     ],
     layout:
       "Al ordenador remoto se le indica la distribución de teclado de tu Mac. Las teclas que allí escriben el mismo carácter se envían como teclas, para que los métodos de entrada del ordenador remoto las vean, y todo lo demás se envía como texto. Cuando la ventana pierde el foco, las teclas que mantenías pulsadas se sueltan en el ordenador remoto, para que ninguna se quede atascada.",
-    shortcutsTitle: "Funciones rápidas de RDPeek",
+    shortcutsTitle: "Atajos de RDPeek",
     shortcutsNote:
-      "<kbd>⌘?</kbd> abre la “Ayuda de RDPeek”, donde están las demás. Mientras una sesión tiene el control de tu teclado, las propias funciones rápidas con ⌘ de RDPeek también van al ordenador remoto, así que sus comandos también están en el menú ⋯ y en el menú “Sesión”.",
+      "<kbd>⌘?</kbd> abre la “Ayuda de RDPeek”, donde están los demás. Mientras una sesión tiene el control de tu teclado, los propios atajos con ⌘ de RDPeek también van al ordenador remoto, así que sus comandos están además en el menú ⋯ y en el menú “Sesión”.",
   },
   clipboard: {
     title: "Portapapeles",
@@ -88,7 +88,7 @@ export const es: Dictionary = {
   security: {
     title: "Contraseñas y certificados",
     paragraphs: [
-      "Las contraseñas se guardan en tu llavero, un ítem por cuenta, host y puerto, y cada una se elimina cuando eliminas el último PC que la usa o dejas de recordarla. Si prefieres no guardar una contraseña, la ventana de sesión te la pide al conectarte, y RDPeek la conserva en la memoria hasta que sales de la app. Los PC guardados se almacenan en las preferencias de la app y nunca incluyen una contraseña.",
+      "Las contraseñas se guardan en tu llavero, un ítem por cuenta, host y puerto, y cada una se elimina cuando eliminas el último PC que la usa o dejas de recordarla. Si prefieres no guardar una contraseña, la ventana de sesión te la pide al conectarte, y RDPeek la conserva en la memoria hasta que salgas de la app. Los PC guardados se almacenan en las preferencias de la app y nunca incluyen una contraseña.",
       "Cuando tu Mac no confía en el certificado de un servidor, RDPeek se detiene antes de enviar ninguna credencial y muestra un aviso como el de abajo. “Confiar y conectar” fija la huella digital SHA-256 del certificado para ese host y puerto. Si más adelante el servidor muestra otro certificado en el que tu Mac no confía, la conexión vuelve a detenerse e indica que el certificado ha cambiado.",
       "Un servidor que usa para el inicio de sesión una versión obsoleta de la autenticación a nivel de red, CredSSP sin la actualización de seguridad de 2018, se rechaza antes de que se envíe ninguna contraseña. “Conectar de todos modos” le permite iniciar sesión solo para esa conexión, salvo en un servidor al que se haya transferido la sesión, por ejemplo, mediante un equilibrador de carga.",
     ],
@@ -132,7 +132,7 @@ export const es: Dictionary = {
       desktop: "Escritorio remoto de {name}. Las teclas que pulses aquí van al ordenador remoto.",
       keysWaiting: "Las teclas llegarán al escritorio remoto en cuanto se conecte.",
       keysHint:
-        "Haz clic en el escritorio remoto y pulsa una función rápida, como ⌘R, para ver qué recibe el ordenador remoto.",
+        "Haz clic en el escritorio remoto y pulsa un atajo, como ⌘R, para ver qué recibe el ordenador remoto.",
       keysFocused: "El escritorio remoto tiene el control de tu teclado. Pulsa ⌘R o escribe algo.",
       keysPressed: "Has pulsado <kbd>{mac}</kbd> y {name} ha recibido <kbd>{remote}</kbd>",
       keysReleased:
@@ -150,10 +150,10 @@ export const es: Dictionary = {
       readoutQuality:
         "Con “{mode}”, una ventana de sesión de {width} × {height} puntos en una pantalla Retina solicita al servidor un escritorio de {requestedWidth} × {requestedHeight}: todos los píxeles de la ventana.",
       readoutBalanced:
-        "Con “{mode}”, una ventana de sesión de {width} × {height} puntos en una pantalla Retina solicita al servidor un escritorio de {requestedWidth} × {requestedHeight}, el {percent}% de los píxeles de la ventana, y lo amplía para ajustarlo.",
+        "Con “{mode}”, una ventana de sesión de {width} × {height} puntos en una pantalla Retina solicita al servidor un escritorio de {requestedWidth} × {requestedHeight}, el {percent} % de los píxeles de la ventana, y lo amplía para ajustarlo.",
       readoutFast:
         "Con “{mode}”, una ventana de sesión de {width} × {height} puntos en una pantalla Retina solicita al servidor un escritorio de {requestedWidth} × {requestedHeight}, una cuarta parte de los píxeles de la ventana, y lo amplía para ajustarlo.",
-      reopenNote: "En la app, RDPeek se cerraría ahora y se volvería a abrir en {language}.",
+      reopenNote: "En la app, RDPeek se cerraría ahora y se volvería a abrir en “{language}”.",
     },
   },
 };

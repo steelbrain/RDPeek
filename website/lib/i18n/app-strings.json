@@ -4,7 +4,7 @@
     "es": "%@ copia",
     "fr": "%@ copie",
     "it": "%@ copia",
-    "ja": "%@ のコピー",
+    "ja": "%@のコピー",
     "pt-BR": "%@ cópia",
     "ru": "%@ копия",
     "zh-Hans": "%@ 副本"
@@ -43,9 +43,9 @@
     "en": "All Displays",
     "es": "Todas las pantallas",
     "fr": "Tous les écrans",
-    "it": "Tutti i monitor",
+    "it": "Tutti gli schermi",
     "ja": "すべてのディスプレイ",
-    "pt-BR": "Todos os Monitores",
+    "pt-BR": "Todas as Telas",
     "ru": "Все дисплеи",
     "zh-Hans": "所有显示器"
   },
@@ -56,7 +56,7 @@
     "it": "Tasti freccia",
     "ja": "矢印キー",
     "pt-BR": "Teclas de seta",
-    "ru": "Стрелки",
+    "ru": "Клавиши со стрелками",
     "zh-Hans": "方向键"
   },
   "Balanced": {
@@ -123,7 +123,7 @@
     "en": "Connect even when neither this Mac nor RDPeek trusts the server's certificate, and send your credentials without asking. Anyone able to intercept the connection could pose as the server and capture them. A certificate that replaced one you trusted is still refused.",
     "es": "Conectar incluso cuando ni este Mac ni RDPeek confían en el certificado del servidor, y enviar tus credenciales sin preguntar. Cualquiera que pueda interceptar la conexión podría hacerse pasar por el servidor y capturarlas. Un certificado que haya sustituido a uno en el que confiabas se sigue rechazando.",
     "fr": "Se connecter même si ni ce Mac ni RDPeek ne font confiance au certificat du serveur, et envoyer vos identifiants sans demander confirmation. Toute personne capable d’intercepter la connexion pourrait se faire passer pour le serveur et les capturer. Un certificat qui en a remplacé un auquel vous faisiez confiance reste refusé.",
-    "it": "Connettersi anche quando né questo Mac né RDPeek considerano attendibile il certificato del server e inviare le tue credenziali senza chiedere. Chiunque sia in grado di intercettare la connessione potrebbe fingersi il server e acquisirle. Un certificato che ha sostituito uno che avevi considerato attendibile viene comunque rifiutato.",
+    "it": "Si connette anche quando né questo Mac né RDPeek considerano attendibile il certificato del server e invia le tue credenziali senza chiedere. Chiunque sia in grado di intercettare la connessione potrebbe fingersi il server e acquisirle. Un certificato che ha sostituito uno che avevi considerato attendibile viene comunque rifiutato.",
     "ja": "このMacもRDPeekもサーバの証明書を信頼していない場合でも接続し、確認なしで資格情報を送信します。接続を傍受できる人がサーバになりすまして、資格情報を取得するおそれがあります。信頼した証明書が別の証明書に置き換わった場合、その証明書は引き続き拒否されます。",
     "pt-BR": "Conectar mesmo quando nem este Mac nem o RDPeek confiam no certificado do servidor, e enviar suas credenciais sem perguntar. Qualquer pessoa capaz de interceptar a conexão poderia se passar pelo servidor e capturá-las. Um certificado que substituiu um em que você confiava continua sendo recusado.",
     "ru": "Подключаться, даже если ни этот Mac, ни RDPeek не доверяют сертификату сервера, и отправлять ваши учётные данные без запроса. Любой, кто может перехватить соединение, способен выдать себя за сервер и получить их. Сертификат, заменивший доверенный вами, по-прежнему отклоняется.",
@@ -206,7 +206,7 @@
     "it": "“Predefinita” segue “Risoluzione” in Impostazioni. “Veloce”, “Bilanciata” o “Qualità” è una scelta propria di questo PC e si applica subito alla sua finestra aperta.",
     "ja": "「デフォルト」は「設定」の「解像度」に従います。「高速」「バランス」「高画質」はこのPC独自の設定で、開いているウインドウにすぐに適用されます。",
     "pt-BR": "Padrão segue a Resolução nos Ajustes. Rápida, Equilibrada ou Qualidade vale apenas para este PC e se aplica imediatamente à janela aberta dele.",
-    "ru": "«По умолчанию» следует параметру «Разрешение» в Настройках. «Скорость», «Баланс» или «Качество» задаются для этого ПК и сразу применяются к его открытому окну.",
+    "ru": "«По умолчанию» использует параметр «Разрешение» из Настроек. «Скорость», «Баланс» или «Качество» действуют только для этого ПК и сразу применяются к его открытому окну.",
     "zh-Hans": "“默认”跟随“设置”中的“分辨率”。“快速”、“均衡”或“高质量”是此电脑自己的设置，并会立即应用到其已打开的窗口。"
   },
   "Defaults for New PCs": {
@@ -283,9 +283,9 @@
     "en": "Display %lld — %@ × %@",
     "es": "Pantalla %lld — %@ × %@",
     "fr": "Écran %lld — %@ × %@",
-    "it": "Monitor %lld — %@ × %@",
+    "it": "Schermo %lld — %@ × %@",
     "ja": "ディスプレイ%lld — %@ × %@",
-    "pt-BR": "Monitor %lld — %@ × %@",
+    "pt-BR": "Tela %lld — %@ × %@",
     "ru": "Дисплей %1$lld — %2$@ × %3$@",
     "zh-Hans": "显示器 %lld（%@ × %@）"
   },
@@ -293,9 +293,9 @@
     "en": "Display %lld — %@ × %@ (Primary)",
     "es": "Pantalla %lld — %@ × %@ (principal)",
     "fr": "Écran %lld — %@ × %@ (principal)",
-    "it": "Monitor %lld — %@ × %@ (principale)",
+    "it": "Schermo %lld — %@ × %@ (principale)",
     "ja": "ディスプレイ%lld — %@ × %@（メイン）",
-    "pt-BR": "Monitor %lld — %@ × %@ (Principal)",
+    "pt-BR": "Tela %lld — %@ × %@ (Principal)",
     "ru": "Дисплей %1$lld — %2$@ × %3$@ (основной)",
     "zh-Hans": "显示器 %lld（%@ × %@，主显示器）"
   },
@@ -303,9 +303,9 @@
     "en": "Displays",
     "es": "Pantallas",
     "fr": "Écrans",
-    "it": "Monitor",
+    "it": "Schermi",
     "ja": "ディスプレイ",
-    "pt-BR": "Monitores",
+    "pt-BR": "Telas",
     "ru": "Дисплеи",
     "zh-Hans": "显示器"
   },
@@ -397,7 +397,7 @@
     "ja": "別のPCが同じサインイン情報を記憶していない限り、保存されているパスワードもキーチェーンから削除されます。この操作は取り消せません。",
     "pt-BR": "A senha salva deste PC também é removida das suas Chaves, a menos que outro PC lembre as mesmas credenciais de início de sessão. Esta ação não pode ser desfeita.",
     "ru": "Его сохранённый пароль также удаляется из Связки ключей, если тот же вход не запоминает другой ПК. Это действие нельзя отменить.",
-    "zh-Hans": "其存储的密码也会从你的钥匙串中移除，除非另一台电脑记住了相同的登录信息。此操作无法撤销。"
+    "zh-Hans": "其保存的密码也会从你的钥匙串中移除，除非另一台电脑记住了相同的登录信息。此操作无法撤销。"
   },
   "Language": {
     "en": "Language",
@@ -572,11 +572,11 @@
   "Quality asks for every pixel of the window. Balanced asks for up to 1.5 times its size in points, and Fast for its size in points; both are scaled up to fit. On a Retina display, Fast is a quarter of the pixels for the server to encode and send. This applies to every PC left at Default in its own settings, while its desktop follows the window on a Retina (HiDPI) display.": {
     "en": "Quality asks for every pixel of the window. Balanced asks for up to 1.5 times its size in points, and Fast for its size in points; both are scaled up to fit. On a Retina display, Fast is a quarter of the pixels for the server to encode and send. This applies to every PC left at Default in its own settings, while its desktop follows the window on a Retina (HiDPI) display.",
     "es": "“Calidad” solicita todos los píxeles de la ventana. “Equilibrada” solicita hasta 1,5 veces su tamaño en puntos, y “Rápida”, su tamaño en puntos; en ambos casos se amplía para ajustarse. En una pantalla Retina, con “Rápida” el servidor tiene que codificar y enviar una cuarta parte de los píxeles. Esto se aplica a todos los PC que tengan “Por omisión” en sus propios ajustes, mientras su escritorio siga la ventana en una pantalla Retina (HiDPI).",
-    "fr": "« Qualité » demande chaque pixel de la fenêtre. « Équilibré » demande jusqu’à 1,5 fois sa taille en points, et « Rapide » sa taille en points ; dans les deux cas, l’image est agrandie pour s’ajuster. Sur un écran Retina, « Rapide » représente un quart des pixels à encoder et à envoyer pour le serveur. Ce réglage s’applique à chaque PC laissé sur « Par défaut » dans ses propres réglages, tant que son bureau suit la fenêtre sur un écran Retina (HiDPI).",
-    "it": "“Qualità” richiede tutti i pixel della finestra. “Bilanciata” richiede fino a 1,5 volte le dimensioni della finestra in punti e “Veloce” le sue dimensioni in punti; entrambe vengono ingrandite per adattarsi. Su un display Retina, “Veloce” corrisponde a un quarto dei pixel da codificare e inviare per il server. Questa scelta si applica a ogni PC lasciato su “Predefinita” nelle proprie impostazioni, mentre il suo desktop segue la finestra su un display Retina (HiDPI).",
-    "ja": "「高画質」はウインドウのすべてのピクセルを要求します。「バランス」はウインドウのポイント単位のサイズの最大1.5倍を、「高速」はポイント単位のサイズを要求し、どちらもウインドウに合わせて拡大されます。Retinaディスプレイでは、「高速」ではサーバがエンコードして送信するピクセル数が4分の1になります。この設定は、PC自体の設定で「デフォルト」のままにしているすべてのPCに、Retina（HiDPI）ディスプレイでデスクトップがウインドウに追従している間適用されます。",
+    "fr": "« Qualité » demande chaque pixel de la fenêtre. « Équilibré » demande jusqu’à 1,5 fois sa taille en points, et « Rapide » sa taille en points ; dans les deux cas, l’image est agrandie pour s’ajuster. Sur un écran Retina, avec « Rapide », le serveur n’a qu’un quart des pixels à encoder et à envoyer. Ce réglage s’applique à chaque PC laissé sur « Par défaut » dans ses propres réglages, tant que son bureau suit la fenêtre sur un écran Retina (HiDPI).",
+    "it": "“Qualità” richiede tutti i pixel della finestra. “Bilanciata” richiede fino a 1,5 volte le dimensioni della finestra in punti e “Veloce” le sue dimensioni in punti; in entrambi i casi il desktop viene ingrandito per adattarsi. Su un display Retina, con “Veloce” il server deve codificare e inviare un quarto dei pixel. Questa scelta si applica a ogni PC lasciato su “Predefinita” nelle sue impostazioni, mentre il suo desktop segue la finestra su un display Retina (HiDPI).",
+    "ja": "「高画質」はウインドウのすべてのピクセルを要求します。「バランス」はウインドウのポイント単位のサイズの最大1.5倍を、「高速」はポイント単位のサイズを要求し、どちらもウインドウに合わせて拡大されます。Retinaディスプレイの場合、「高速」ではサーバがエンコードして送信するピクセル数が4分の1になります。この設定は、それぞれの設定で「デフォルト」のままにしているすべてのPCに適用されます。適用されるのは、Retina（HiDPI）ディスプレイでデスクトップがウインドウに追従している間です。",
     "pt-BR": "Qualidade pede todos os pixels da janela. Equilibrada pede até 1,5 vez o tamanho dela em pontos, e Rápida, o tamanho dela em pontos; ambas são ampliadas para caber. Em uma tela Retina, Rápida é um quarto dos pixels para o servidor codificar e enviar. Isso se aplica a todo PC deixado em Padrão nos próprios ajustes, enquanto a área de trabalho dele acompanha a janela em uma tela Retina (HiDPI).",
-    "ru": "«Качество» запрашивает каждый пиксель окна. «Баланс» — до полутора размеров окна в точках, а «Скорость» — его размер в точках; в обоих случаях изображение растягивается по окну. На дисплее Retina «Скорость» — это четверть пикселей, которые серверу нужно закодировать и отправить. Это действует для каждого ПК, у которого в собственных настройках выбрано «По умолчанию», пока его рабочий стол следует за окном на дисплее Retina (HiDPI).",
+    "ru": "«Качество» запрашивает каждый пиксель окна. «Баланс» — до полуторакратного размера окна в точках, а «Скорость» — его размер в точках; в обоих случаях изображение растягивается по окну. На дисплее Retina «Скорость» — это четверть пикселей, которые серверу нужно закодировать и отправить. Это действует для каждого ПК, у которого в собственных настройках выбрано «По умолчанию», пока его рабочий стол следует за окном на дисплее Retina (HiDPI).",
     "zh-Hans": "“高质量”会请求窗口的每一个像素。“均衡”最多请求窗口以点为单位的尺寸的 1.5 倍，“快速”则请求窗口以点为单位的尺寸；两者都会放大以适合窗口。在 Retina 显示屏上，“快速”只需服务器编码和发送四分之一的像素。此设置适用于在自身设置中保持“默认”的每台电脑，在其桌面于 Retina（HiDPI）显示屏上跟随窗口期间生效。"
   },
   "RDPeek shows a new language once it is opened again.": {
@@ -676,8 +676,8 @@
     "it": "La riapertura di RDPeek disconnette le sessioni aperte e chiude senza salvarli i PC in fase di modifica.",
     "ja": "RDPeekを再度開くと、開いているセッションはすべて接続解除され、編集中のPCは保存されずに閉じられます。",
     "pt-BR": "Reabrir o RDPeek desconecta todas as sessões abertas e fecha qualquer PC em edição sem salvá-lo.",
-    "ru": "При повторном открытии RDPeek отключит все открытые сеансы и закроет редактор ПК без сохранения изменений.",
-    "zh-Hans": "重新打开 RDPeek 会断开所有已打开的会话，并在不存储的情况下关闭正在编辑的电脑。"
+    "ru": "Перезапуск RDPeek отключит все открытые сеансы и закроет редактор ПК без сохранения изменений.",
+    "zh-Hans": "重新打开 RDPeek 会断开所有已打开的会话，并关闭正在编辑的电脑设置，不保存所做的更改。"
   },
   "Resolution": {
     "en": "Resolution",
@@ -689,16 +689,6 @@
     "ru": "Разрешение",
     "zh-Hans": "分辨率"
   },
-  "SHA-256: %@": {
-    "en": "SHA-256: %@",
-    "es": "SHA-256: %@",
-    "fr": "SHA-256 : %@",
-    "it": "SHA-256: %@",
-    "ja": "SHA-256：%@",
-    "pt-BR": "SHA-256: %@",
-    "ru": "SHA-256: %@",
-    "zh-Hans": "SHA-256：%@"
-  },
   "Save": {
     "en": "Save",
     "es": "Guardar",
@@ -707,7 +697,7 @@
     "ja": "保存",
     "pt-BR": "Salvar",
     "ru": "Сохранить",
-    "zh-Hans": "存储"
+    "zh-Hans": "保存"
   },
   "Save & Connect": {
     "en": "Save & Connect",
@@ -717,7 +707,7 @@
     "ja": "保存して接続",
     "pt-BR": "Salvar e Conectar",
     "ru": "Сохранить и подключиться",
-    "zh-Hans": "存储并连接"
+    "zh-Hans": "保存并连接"
   },
   "Search devices": {
     "en": "Search devices",
@@ -836,7 +826,7 @@
     "fr": "Trier par",
     "it": "Ordina per",
     "ja": "並べ替え",
-    "pt-BR": "Ordenar Por",
+    "pt-BR": "Ordenar por",
     "ru": "Сортировка",
     "zh-Hans": "排序方式"
   },
@@ -890,15 +880,15 @@
     "ru": "Они применяются к ПК, которые вы добавите позже. У существующих ПК остаются свои настройки.",
     "zh-Hans": "这些设置适用于你今后添加的电脑。现有电脑会保留其自己的设置。"
   },
-  "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate.": {
-    "en": "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate.",
-    "es": "Este Mac no confía en el certificado del servidor. Confía en él solo si lo esperabas, como el certificado autofirmado de un servidor.",
-    "fr": "Ce Mac ne fait pas confiance au certificat du serveur. Ne lui faites confiance que si vous vous y attendez, par exemple s’il s’agit du certificat autosigné d’un serveur.",
-    "it": "Questo Mac non considera attendibile il certificato del server. Consideralo attendibile solo se te lo aspetti, ad esempio nel caso del certificato autofirmato di un server.",
-    "ja": "このMacはサーバの証明書を信頼していません。サーバの自己署名証明書など、想定している証明書である場合にのみ信頼してください。",
-    "pt-BR": "Este Mac não confia no certificado do servidor. Confie nele somente se você o esperava, como no caso do certificado autoassinado de um servidor.",
-    "ru": "Этот Mac не доверяет сертификату сервера. Доверяйте ему, только если ожидаете этого, например в случае самоподписанного сертификата сервера.",
-    "zh-Hans": "这台 Mac 不信任服务器的证书。仅当你预期会收到此证书（例如服务器的自签名证书）时才信任它。"
+  "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate. SHA-256: %@": {
+    "en": "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate. SHA-256: %@",
+    "es": "Este Mac no confía en el certificado del servidor. Confía en él solo si lo esperabas, como el certificado autofirmado de un servidor. SHA-256: %@",
+    "fr": "Ce Mac ne fait pas confiance au certificat du serveur. Ne lui faites confiance que si vous vous y attendez, par exemple s’il s’agit du certificat autosigné d’un serveur. SHA-256 : %@",
+    "it": "Questo Mac non considera attendibile il certificato del server. Consideralo attendibile solo se te lo aspetti, ad esempio nel caso del certificato autofirmato di un server. SHA-256: %@",
+    "ja": "このMacはサーバの証明書を信頼していません。サーバの自己署名証明書など、想定している証明書である場合にのみ信頼してください。SHA-256：%@",
+    "pt-BR": "Este Mac não confia no certificado do servidor. Confie nele somente se você o esperava, como no caso do certificado autoassinado de um servidor. SHA-256: %@",
+    "ru": "Этот Mac не доверяет сертификату сервера. Доверяйте ему, только если ожидаете этого, например в случае самоподписанного сертификата сервера. SHA-256: %@",
+    "zh-Hans": "这台 Mac 不信任服务器的证书。仅当你预期会收到此证书（例如服务器的自签名证书）时才信任它。SHA-256：%@"
   },
   "Trust and Connect": {
     "en": "Trust and Connect",

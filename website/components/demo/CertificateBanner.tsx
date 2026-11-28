@@ -28,9 +28,9 @@ export function CertificateBanner() {
                 <p className="text-[12px] font-semibold">{ui("Untrusted Certificate")}</p>
                 <p className="mt-0.5 line-clamp-4 text-[11px] [overflow-wrap:anywhere] text-mac-label-2 [-webkit-user-select:text] [user-select:text]">
                   {ui(
-                    "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate.",
-                  )}{" "}
-                  {ui("SHA-256: %@", FINGERPRINT)}
+                    "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate. SHA-256: %@",
+                    FINGERPRINT,
+                  )}
                 </p>
               </div>
               <button

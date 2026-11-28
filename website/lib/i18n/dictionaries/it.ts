@@ -4,7 +4,7 @@ export const it: Dictionary = {
   meta: {
     title: "RDPeek – Desktop remoto per macOS",
     description:
-      "Un client Desktop remoto per macOS, scritto in Swift. Connettiti a PC Windows e desktop Linux tramite RDP, con video decodificato in hardware, le abbreviazioni del Mac sul computer remoto e le password nel portachiavi. In otto lingue. Gratuito e open source.",
+      "Un client Desktop remoto per macOS, scritto in Swift. Connettiti a PC Windows e desktop Linux tramite RDP, con video decodificato in hardware, le scorciatoie del Mac sul computer remoto e le password nel portachiavi. In otto lingue. Gratuito e open source.",
   },
   skipToContent: "Vai al contenuto",
   header: {
@@ -43,10 +43,10 @@ export const it: Dictionary = {
   sessions: {
     title: "Sessioni",
     paragraphs: [
-      "Una finestra della sessione è il desktop remoto sotto una sottile barra del titolo. La barra del titolo mostra se sei connesso e contiene il menu ⋯: “Disconnetti”, gli interruttori per appunti e audio, la scelta dei monitor da mostrare, “Overlay prestazioni” e “Statistiche per nerd”.",
-      "Il desktop remoto parte dalle dimensioni del tuo schermo e segue la finestra quando la ridimensioni, con supporto HiDPI. Un computer remoto con più monitor mantiene la propria disposizione e scegli tu quali monitor mostrare. Office Desktop, nella griglia qui sopra, ne ha due.",
+      "Una finestra della sessione è il desktop remoto sotto una sottile barra del titolo. La barra del titolo mostra se sei connesso e contiene il menu ⋯: “Disconnetti”, gli interruttori per appunti e audio, la scelta degli schermi da mostrare, “Overlay prestazioni” e “Statistiche per nerd”.",
+      "Il desktop remoto parte dalle dimensioni del tuo schermo e segue la finestra quando la ridimensioni, con supporto HiDPI. Un computer remoto con più schermi mantiene la propria disposizione e scegli tu quali mostrare. Office Desktop, nella griglia qui sopra, ne ha due.",
       "“Risoluzione” stabilisce la nitidezza di un desktop che segue la finestra. “Qualità”, l’impostazione predefinita, richiede al server tutti i pixel della finestra. “Bilanciata” richiede fino a 1,5 volte le dimensioni della finestra in punti e “Veloce” le sue dimensioni in punti; in entrambi i casi RDPeek ingrandisce il desktop per adattarlo. Su un display Retina, ciò corrisponde a poco più della metà dei pixel con “Bilanciata” e a un quarto con “Veloce”, così il server ne ha meno da codificare e inviare.",
-      "Puoi sceglierla per tutti i PC in Impostazioni, che trovi più sotto nella sezione Lingue, oppure per un singolo PC in “Opzioni” nelle sue impostazioni. Una modifica si applica a una sessione aperta senza riconnettersi, non appena il suo desktop segue la finestra. Su un display non Retina, o con un PC che non può ridimensionare il proprio desktop, le tre opzioni sono equivalenti.",
+      "Puoi sceglierla per tutti i PC in Impostazioni, che trovi più sotto nella sezione Lingue, oppure per un singolo PC in “Opzioni” nelle sue impostazioni. Una modifica si applica a una sessione aperta senza bisogno di riconnettersi, non appena il suo desktop segue la finestra. Su un display non Retina, o con un PC che non può ridimensionare il proprio desktop, le tre opzioni sono equivalenti.",
       "Il video arriva in H.264, nei formati AVC420 o AVC444, e viene decodificato in hardware da VideoToolbox. I fotogrammi vengono presentati tramite il display link, al ritmo dell’aggiornamento del tuo schermo.",
     ],
   },
@@ -60,7 +60,7 @@ export const it: Dictionary = {
   keyboard: {
     title: "Tastiera",
     intro:
-      "Mentre una finestra della sessione ha il controllo della tastiera, le abbreviazioni con <kbd>⌘</kbd> o <kbd>⌃</kbd> vanno al computer remoto invece che al tuo Mac. Fai clic sul desktop remoto qui sopra e premi <kbd>⌘R</kbd>: il computer remoto riceve Win + R e apre la finestra di dialogo Esegui.",
+      "Mentre una finestra della sessione ha il controllo della tastiera, le scorciatoie con <kbd>⌘</kbd> o <kbd>⌃</kbd> vanno al computer remoto invece che al tuo Mac. Fai clic sul desktop remoto qui sopra e premi <kbd>⌘R</kbd>: il computer remoto riceve Win + R e apre la finestra di dialogo Esegui.",
     macColumn: "Sul tuo Mac",
     remoteColumn: "Sul computer remoto",
     keys: [
@@ -74,9 +74,9 @@ export const it: Dictionary = {
     ],
     layout:
       "Al computer remoto viene comunicato il layout di tastiera del tuo Mac. I tasti che lì digitano lo stesso carattere vengono inviati come tasti, così i metodi di input sul computer remoto li ricevono, e tutto il resto viene inviato come testo. Quando la finestra non è più attiva, i tasti che stavi tenendo premuti vengono rilasciati sul computer remoto, così nessuno resta bloccato.",
-    shortcutsTitle: "Abbreviazioni da tastiera in RDPeek",
+    shortcutsTitle: "Scorciatoie da tastiera in RDPeek",
     shortcutsNote:
-      "<kbd>⌘?</kbd> apre “Aiuto RDPeek”, dove trovi le altre. Mentre una sessione ha il controllo della tastiera, anche le abbreviazioni ⌘ di RDPeek vanno al computer remoto, quindi i suoi comandi si trovano anche nel menu ⋯ e nel menu Sessione.",
+      "<kbd>⌘?</kbd> apre “Aiuto di RDPeek”, dove trovi le altre. Mentre una sessione ha il controllo della tastiera, anche le scorciatoie ⌘ di RDPeek vanno al computer remoto, quindi i suoi comandi si trovano anche nel menu ⋯ e nel menu Sessione.",
   },
   clipboard: {
     title: "Appunti",
@@ -90,7 +90,7 @@ export const it: Dictionary = {
     paragraphs: [
       "Le password vengono conservate nel tuo portachiavi, un elemento per account, host e porta. Una password viene rimossa quando elimini l’ultimo PC che la usa o smetti di ricordarla. Se preferisci non salvare una password, la finestra della sessione te la chiede quando ti connetti e RDPeek la tiene in memoria finché non esci dall’app. I PC salvati si trovano nelle preferenze dell’app e non contengono mai una password.",
       "Quando il tuo Mac non considera attendibile il certificato di un server, RDPeek si ferma prima di inviare qualsiasi credenziale e mostra un avviso come quello qui sotto. “Considera attendibile e connetti” associa l’impronta digitale SHA-256 del certificato a quell’host e a quella porta. Se in seguito il server presenta un certificato diverso che il tuo Mac non considera attendibile, la connessione si ferma di nuovo e segnala che il certificato è cambiato.",
-      "Un server che esegue l’accesso con una versione obsoleta di Autenticazione a livello di rete, CredSSP senza l’aggiornamento di sicurezza del 2018, viene rifiutato prima dell’invio di qualsiasi password. “Connetti comunque” gli consente di eseguire l’accesso solo per quella connessione, ma non vale per un server a cui la sessione è stata trasferita, ad esempio da un bilanciatore di carico.",
+      "Un server che esegue l’accesso con una versione obsoleta dell’Autenticazione a livello di rete, CredSSP senza l’aggiornamento di sicurezza del 2018, viene rifiutato prima dell’invio di qualsiasi password. “Connetti comunque” gli consente di eseguire l’accesso solo per quella connessione, ma non vale per un server a cui la sessione è stata trasferita, ad esempio da un bilanciatore di carico.",
     ],
   },
   source: {
@@ -112,7 +112,7 @@ export const it: Dictionary = {
       noResultsHint: "Verifica che non ci siano errori di battitura o esegui una nuova ricerca.",
     },
     addPC: {
-      caption: "Digita un host per vedere il riquadro assumerne il nome. “Salva” aggiunge il PC alla griglia in cima alla pagina.",
+      caption: "Digita un host: il riquadro ne prende il nome. “Salva” aggiunge il PC alla griglia in cima alla pagina.",
       added: "Hai aggiunto “{name}” alla griglia in cima alla pagina.",
       addedAndConnecting: "Hai aggiunto “{name}”. La connessione è in corso nella finestra della sessione qui sotto.",
     },
@@ -129,7 +129,7 @@ export const it: Dictionary = {
       closeStats: "Chiudi “Statistiche per nerd”",
       desktop: "Desktop remoto di {name}. I tasti che premi qui vanno al computer remoto.",
       keysWaiting: "I tasti arrivano al desktop remoto dopo la connessione.",
-      keysHint: "Fai clic sul desktop remoto e premi un’abbreviazione, ad esempio ⌘R, per vedere cosa riceve il computer remoto.",
+      keysHint: "Fai clic sul desktop remoto e premi una scorciatoia, ad esempio ⌘R, per vedere cosa riceve il computer remoto.",
       keysFocused: "Il desktop remoto ha il controllo della tastiera. Premi ⌘R o digita qualcosa.",
       keysPressed: "Hai premuto <kbd>{mac}</kbd> e {name} ha ricevuto <kbd>{remote}</kbd>",
       keysReleased: "La finestra non era più attiva mentre alcuni tasti erano premuti, quindi RDPeek li ha rilasciati sul computer remoto.",
@@ -149,7 +149,7 @@ export const it: Dictionary = {
         "Con “{mode}”, una finestra della sessione di {width} × {height} punti su un display Retina richiede al server un desktop di {requestedWidth} × {requestedHeight}, pari al {percent}% dei pixel della finestra, e lo ingrandisce per adattarlo.",
       readoutFast:
         "Con “{mode}”, una finestra della sessione di {width} × {height} punti su un display Retina richiede al server un desktop di {requestedWidth} × {requestedHeight}, un quarto dei pixel della finestra, e lo ingrandisce per adattarlo.",
-      reopenNote: "Nell’app, RDPeek ora si chiuderebbe e si riaprirebbe in {language}.",
+      reopenNote: "Nell’app, RDPeek ora si chiuderebbe e si riaprirebbe in “{language}”.",
     },
   },
 };

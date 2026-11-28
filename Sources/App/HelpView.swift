@@ -29,7 +29,7 @@ struct HelpView: View {
                     )
                 }
 
-                HelpSection(title: "Connecting", systemImage: "play.circle") {
+                HelpSection(title: "Connecting to a PC", systemImage: "play.circle") {
                     HelpBody(
                         """
                         Double-click a card, hover it and press the play button, or \
@@ -143,10 +143,10 @@ struct HelpView: View {
                     Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 7) {
                         HelpShortcutRow("⌘N", "Add PC")
                         HelpShortcutRow(String(localized: "Arrow keys"), "Select another PC")
-                        HelpShortcutRow("Return", "Connect to the selected PC")
+                        HelpShortcutRow("↩", "Connect to the selected PC")
                         HelpShortcutRow("⌘E", "Edit the selected PC")
                         HelpShortcutRow("⌘D", "Duplicate the selected PC")
-                        HelpShortcutRow("Delete", "Delete the selected PC")
+                        HelpShortcutRow("⌫", "Delete the selected PC")
                         HelpShortcutRow("⌘R", "Reconnect a session that ended")
                         HelpShortcutRow("⌘.", "Cancel connecting")
                         HelpShortcutRow("⌘,", "Settings")

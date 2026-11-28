@@ -51,8 +51,8 @@ export const fr: Dictionary = {
       "Une fenêtre de session, c’est le bureau distant sous une fine barre de titre. Celle-ci indique si vous êtes connecté et contient le menu ⋯ : « Déconnecter », l’activation du presse-papiers et de l’audio, le choix des écrans à afficher, la superposition des performances et « Statistiques pour les geeks ».",
       "Le bureau distant démarre à la taille de votre écran et suit la fenêtre lorsque vous la redimensionnez, en tenant compte du HiDPI. Un ordinateur distant doté de plusieurs écrans conserve sa propre disposition, et vous choisissez lesquels afficher. Office Desktop, dans la grille ci-dessus, en a deux.",
       "« Résolution » détermine la netteté d’un bureau qui suit la fenêtre. « Qualité », le réglage par défaut, demande au serveur chaque pixel de la fenêtre. « Équilibré » demande jusqu’à 1,5 fois la taille de la fenêtre en points, et « Rapide » sa taille en points ; dans les deux cas, RDPeek agrandit l’image pour l’ajuster. Sur un écran Retina, cela représente un peu plus de la moitié des pixels avec « Équilibré » et un quart avec « Rapide » : le serveur en a donc moins à encoder et à envoyer.",
-      "Choisissez-la pour tous les PC dans Réglages, présentés plus bas sous Langues, ou pour un seul PC sous « Options » dans ses réglages. Un changement s’applique à une session ouverte, sans reconnexion, dès que son bureau suit la fenêtre. Sur un écran non Retina, ou avec un PC qui ne peut pas redimensionner son bureau, les trois sont identiques.",
-      "La vidéo arrive en H.264, au format AVC420 ou AVC444, et est décodée par le matériel via VideoToolbox. Les images sont présentées sur le display link, au rythme du rafraîchissement de votre écran.",
+      "Choisissez-la pour tous les PC dans la fenêtre Réglages, présentée plus bas sous Langues, ou pour un seul PC sous « Options » dans ses réglages. Un changement s’applique à une session ouverte, sans reconnexion, dès que son bureau suit la fenêtre. Sur un écran non Retina, ou avec un PC qui ne peut pas redimensionner son bureau, les trois sont identiques.",
+      "La vidéo arrive en H.264, au format AVC420 ou AVC444, et est décodée par le matériel via VideoToolbox. Les images sont présentées par le display link, au rythme du rafraîchissement de votre écran.",
     ],
   },
   languages: {
@@ -65,7 +65,7 @@ export const fr: Dictionary = {
   keyboard: {
     title: "Clavier",
     intro:
-      "Tant qu’une fenêtre de session reçoit votre clavier, les raccourcis avec <kbd>⌘</kbd> ou <kbd>⌃</kbd> sont envoyés à l’ordinateur distant au lieu de votre Mac. Cliquez sur le bureau distant ci-dessus et appuyez sur <kbd>⌘R</kbd> : l’ordinateur distant reçoit Win + R et ouvre sa boîte de dialogue Exécuter.",
+      "Tant qu’une fenêtre de session reçoit votre clavier, les raccourcis avec <kbd>⌘</kbd> ou <kbd>⌃</kbd> sont envoyés à l’ordinateur distant plutôt qu’à votre Mac. Cliquez sur le bureau distant ci-dessus et appuyez sur <kbd>⌘R</kbd> : l’ordinateur distant reçoit Win + R et ouvre sa boîte de dialogue Exécuter.",
     macColumn: "Sur votre Mac",
     remoteColumn: "Sur l’ordinateur distant",
     keys: [
@@ -161,7 +161,7 @@ export const fr: Dictionary = {
         "Avec « {mode} », une fenêtre de session de {width} × {height} points sur un écran Retina demande au serveur un bureau de {requestedWidth} × {requestedHeight}, soit {percent} % des pixels de la fenêtre, et l’agrandit pour l’ajuster.",
       readoutFast:
         "Avec « {mode} », une fenêtre de session de {width} × {height} points sur un écran Retina demande au serveur un bureau de {requestedWidth} × {requestedHeight}, soit un quart des pixels de la fenêtre, et l’agrandit pour l’ajuster.",
-      reopenNote: "Dans l’app, RDPeek se fermerait maintenant pour se rouvrir en {language}.",
+      reopenNote: "Dans l’app, RDPeek se fermerait maintenant pour se rouvrir dans la langue choisie : {language}.",
     },
   },
 };

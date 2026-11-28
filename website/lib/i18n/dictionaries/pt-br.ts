@@ -43,8 +43,8 @@ export const ptBr: Dictionary = {
   sessions: {
     title: "Sessões",
     paragraphs: [
-      "Uma janela de sessão é a área de trabalho remota sob uma barra de título fina. A barra de título mostra se você está conectado e contém o menu ⋯: Desconectar, as opções de área de transferência e de áudio, quais monitores mostrar, a sobreposição de desempenho e Estatísticas para Nerds.",
-      "A área de trabalho remota começa com o tamanho da sua tela e acompanha a janela quando você a redimensiona, com suporte a HiDPI. Um computador remoto com vários monitores mantém a própria disposição, e você escolhe quais deles mostrar. O Office Desktop, na grade acima, tem dois.",
+      "Uma janela de sessão é a área de trabalho remota sob uma barra de título fina. A barra de título mostra se você está conectado e contém o menu ⋯: Desconectar, as opções de área de transferência e de áudio, quais telas mostrar, a sobreposição de desempenho e Estatísticas para Nerds.",
+      "A área de trabalho remota começa com o tamanho da sua tela e acompanha a janela quando você a redimensiona, com suporte a HiDPI. Um computador remoto com várias telas mantém a própria disposição, e você escolhe quais delas mostrar. O Office Desktop, na grade acima, tem duas.",
       "Resolução define a nitidez de uma área de trabalho que acompanha a janela. Qualidade, o padrão, pede ao servidor todos os pixels da janela. Equilibrada pede até 1,5 vez o tamanho da janela em pontos, e Rápida, o tamanho dela em pontos; o RDPeek amplia qualquer uma das duas para caber. Em uma tela Retina, isso dá pouco mais da metade dos pixels com Equilibrada e um quarto com Rápida, e assim o servidor tem menos pixels para codificar e enviar.",
       "Escolha a resolução para todos os PCs nos Ajustes, que aparecem na seção Idiomas mais abaixo, ou para um único PC em Opções, nos ajustes dele. Uma alteração chega a uma sessão aberta, sem reconectar, assim que a área de trabalho dela acompanha a janela. Em uma tela que não é Retina, ou com um PC que não consegue redimensionar a área de trabalho, as três são iguais.",
       "O vídeo chega em H.264, no formato AVC420 ou AVC444, e é decodificado em hardware pelo VideoToolbox. Os quadros são apresentados pelo display link, no ritmo da taxa de atualização da sua tela.",
@@ -53,7 +53,7 @@ export const ptBr: Dictionary = {
   languages: {
     title: "Idiomas",
     paragraphs: [
-      "O RDPeek está em chinês simplificado, espanhol, francês, inglês, italiano, japonês, português (Brasil) e russo. Ele segue o idioma do seu Mac. A opção Idioma, nos Ajustes, escolhe um idioma só para o RDPeek, que aparece quando o RDPeek é aberto novamente; um idioma que você definir depois para o RDPeek nos Ajustes do Sistema passa a valer no lugar dele. A janela Estatísticas para Nerds fica em inglês, exceto o status de uma sessão e o motivo pelo qual ela terminou.",
+      "O RDPeek está em chinês simplificado, espanhol, francês, inglês, italiano, japonês, português (Brasil) e russo. Ele segue o idioma do seu Mac. A opção Idioma, nos Ajustes, escolhe um idioma só para o RDPeek, que passa a ser usado quando o RDPeek é aberto novamente; um idioma que você definir depois para o RDPeek nos Ajustes do Sistema passa a valer no lugar dele. A janela Estatísticas para Nerds fica em inglês, exceto o status de uma sessão e o motivo pelo qual ela terminou.",
       "Os Ajustes também contêm a Resolução e os padrões para os PCs que você adicionar. No app, pressione <kbd>⌘,</kbd>.",
     ],
   },
@@ -149,7 +149,7 @@ export const ptBr: Dictionary = {
         "Com a opção {mode}, uma janela de sessão de {width} × {height} pontos em uma tela Retina pede ao servidor uma área de trabalho de {requestedWidth} × {requestedHeight}, {percent}% dos pixels da janela, e a amplia para caber.",
       readoutFast:
         "Com a opção {mode}, uma janela de sessão de {width} × {height} pontos em uma tela Retina pede ao servidor uma área de trabalho de {requestedWidth} × {requestedHeight}, um quarto dos pixels da janela, e a amplia para caber.",
-      reopenNote: "No app, o RDPeek seria encerrado agora e aberto novamente em {language}.",
+      reopenNote: "No app, o RDPeek seria encerrado agora e aberto novamente em “{language}”.",
     },
   },
 };

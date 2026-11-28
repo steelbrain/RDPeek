@@ -23,10 +23,10 @@ import { CHANGELOG_URL, DOWNLOAD_URL, GITHUB_URL, HOMEBREW_URL, LICENSE_URL, RDP
 const appShortcuts: { keys: string | AppKey; localizedKeys?: boolean; action: AppKey }[] = [
   { keys: "⌘N", action: "Add PC" },
   { keys: "Arrow keys", localizedKeys: true, action: "Select another PC" },
-  { keys: "Return", action: "Connect to the selected PC" },
+  { keys: "↩", action: "Connect to the selected PC" },
   { keys: "⌘E", action: "Edit the selected PC" },
   { keys: "⌘D", action: "Duplicate the selected PC" },
-  { keys: "Delete", action: "Delete the selected PC" },
+  { keys: "⌫", action: "Delete the selected PC" },
   { keys: "⌘R", action: "Reconnect a session that ended" },
   { keys: "⌘.", action: "Cancel connecting" },
   { keys: "⌘,", action: "Settings" },

@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Languages
+
+- Corrections in every language other than English. Help names the
+  keychain prompt's Always Allow button as macOS does in Italian,
+  Portuguese (Brazil) and Russian. Italian and Portuguese (Brazil) call
+  displays what current macOS calls them, as do Italian and Spanish for
+  keyboard shortcuts and Simplified Chinese for Save. Sentences that
+  were mistranslated or ambiguous, such as Simplified Chinese text that
+  read as shutting the PC down, are reworded.
+- Help's Keyboard Shortcuts list shows the Return and Delete keys as ↩
+  and ⌫, as menus do, instead of their English names. Its section on
+  connecting is titled Connecting to a PC, so it no longer shares its
+  wording with the Connecting status.
+- The warning for an untrusted certificate, with its SHA-256
+  fingerprint, and the reason a refused certificate ended a connection
+  are each translated as whole sentences, so Simplified Chinese and
+  Japanese no longer show a space after a full stop in them.
+
 ## 1.4.0
 
 Seven more languages, a Resolution choice for the remote desktop, and
