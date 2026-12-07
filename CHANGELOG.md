@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+### Connecting
+
+- xrdp connections no longer end with "The remote computer sent
+  something RDPeek cannot handle." before the desktop shows: RDPKit 0.10.0
+  ignores a length field that xrdp fills in for data that isn't
+  compressed, where Windows leaves it zero. Thanks to @vchaindz, who
+  fixed it in RDPKit.
+- A Windows Server 2008 that answers with CredSSP 5 no longer refuses
+  a correct password with "The remote computer did not accept the
+  sign-in.": RDPKit sends CredSSP 6 in each of its messages, as FreeRDP
+  does, instead of switching to the server's version partway through.
+  Thanks to @BrooklynBanana, who reported, measured and tested it in
+  RDPKit.
+
+### Sessions
+
+- Full-color H.264 (AVC444) frames are rebuilt on the GPU into reused
+  pixel buffers instead of a new one each frame. RDPKit measured one
+  2560 × 1600 AVC444v2 frame at 0.34 ms instead of 0.70 ms on an M5
+  Pro. Thanks to @cioxideru, who made the change in RDPKit.
+
 ### Languages
 
 - Corrections in every language other than English. Help names the
