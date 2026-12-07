@@ -197,6 +197,19 @@ final class RemoteDesktopCanvasViewTests: XCTestCase {
         XCTAssertEqual(canvas.keyboard, german)
     }
 
+    func testTypingWithTheMacsLayoutReachesTheInputView() throws {
+        let canvas = makeCanvas(size: CGSize(width: 1280, height: 800), scale: 1, showing: makeFrameMetadata(width: 1280, height: 800))
+        let input = try XCTUnwrap(inputView(of: canvas))
+        XCTAssertFalse(input.usesMacLayoutForText)
+
+        canvas.usesMacLayoutForText = true
+        XCTAssertTrue(input.usesMacLayoutForText)
+        XCTAssertTrue(canvas.usesMacLayoutForText)
+
+        canvas.usesMacLayoutForText = false
+        XCTAssertFalse(input.usesMacLayoutForText)
+    }
+
     // MARK: - Helpers
 
     /// Three displays side by side, 2560 x 1440 | 1920 x 1080 | 2560 x 1440.

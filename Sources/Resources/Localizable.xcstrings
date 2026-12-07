@@ -5127,48 +5127,48 @@
         }
       }
     },
-    "Letters or shortcuts land on the wrong keys — a remote session keeps the keyboard layout it started with. Sign out of it on the remote computer, not just disconnect, and connect again." : {
+    "Letters or shortcuts land on the wrong keys — a remote session keeps the keyboard layout it started with. Sign out of it on the remote computer, not just disconnect, and connect again. To fix typed text without signing out, turn on “Type with this Mac's keyboard layout” on the PC; shortcuts still follow the session's layout." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las letras o los atajos acaban en teclas equivocadas: una sesión remota conserva la distribución de teclado con la que empezó. Cierra esa sesión en el ordenador remoto, no basta con desconectarte, y vuelve a conectarte."
+            "value" : "Las letras o los atajos acaban en teclas equivocadas: una sesión remota conserva la distribución de teclado con la que empezó. Cierra esa sesión en el ordenador remoto, no basta con desconectarte, y vuelve a conectarte. Para corregir el texto escrito sin cerrar la sesión, activa “Escribir con la distribución de teclado de este Mac” en el PC; los atajos siguen usando la distribución de la sesión."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Des lettres ou des raccourcis tombent sur les mauvaises touches — une session distante conserve la disposition de clavier avec laquelle elle a démarré. Fermez cette session sur l’ordinateur distant, au lieu de simplement vous déconnecter, puis connectez-vous de nouveau."
+            "value" : "Des lettres ou des raccourcis tombent sur les mauvaises touches — une session distante conserve la disposition de clavier avec laquelle elle a démarré. Fermez cette session sur l’ordinateur distant, au lieu de simplement vous déconnecter, puis connectez-vous de nouveau. Pour corriger le texte saisi sans fermer la session, activez « Saisir avec la disposition de clavier de ce Mac » pour le PC ; les raccourcis suivent toujours la disposition de la session."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lettere o scorciatoie finiscono sui tasti sbagliati — una sessione remota mantiene il layout di tastiera con cui è stata avviata. Esci dalla sessione sul computer remoto, invece di disconnetterti soltanto, e connettiti di nuovo."
+            "value" : "Lettere o scorciatoie finiscono sui tasti sbagliati — una sessione remota mantiene il layout di tastiera con cui è stata avviata. Esci dalla sessione sul computer remoto, invece di disconnetterti soltanto, e connettiti di nuovo. Per correggere il testo digitato senza uscire, attiva “Digita con il layout di tastiera di questo Mac” nelle impostazioni del PC; le scorciatoie continuano a seguire il layout della sessione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文字やショートカットが違うキーで入力される場合：リモートセッションは開始時のキーボードレイアウトを使い続けます。接続を解除するだけでなく、リモートコンピュータでサインアウトしてから、もう一度接続してください。"
+            "value" : "文字やショートカットが違うキーで入力される場合：リモートセッションは開始時のキーボードレイアウトを使い続けます。接続を解除するだけでなく、リモートコンピュータでサインアウトしてから、もう一度接続してください。サインアウトせずに入力した文字を直すには、PCの「このMacのキーボードレイアウトで入力」をオンにしてください。ショートカットは引き続きセッションのレイアウトに従います。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Letras ou atalhos não correspondem às teclas pressionadas — uma sessão remota mantém o layout de teclado com que foi iniciada. Encerre a sessão no computador remoto, em vez de apenas desconectar, e conecte novamente."
+            "value" : "Letras ou atalhos não correspondem às teclas pressionadas — uma sessão remota mantém o layout de teclado com que foi iniciada. Encerre a sessão no computador remoto, em vez de apenas desconectar, e conecte novamente. Para corrigir o texto digitado sem encerrar a sessão, ative “Digitar com o layout de teclado deste Mac” no PC; os atalhos continuam seguindo o layout da sessão."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Буквы или сочетания клавиш попадают не на те клавиши — удалённый сеанс сохраняет раскладку клавиатуры, с которой он начался. Выйдите из системы на удалённом компьютере, а не просто отключитесь, и подключитесь снова."
+            "value" : "Буквы или сочетания клавиш попадают не на те клавиши — удалённый сеанс сохраняет раскладку клавиатуры, с которой он начался. Выйдите из системы на удалённом компьютере, а не просто отключитесь, и подключитесь снова. Чтобы исправить вводимый текст без выхода из системы, включите «Вводить в раскладке клавиатуры этого Mac» в разделе «Параметры» настроек ПК; сочетания клавиш по-прежнему следуют раскладке сеанса."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "字母或快捷键对应到错误的按键：远程会话会保留其开始时的键盘布局。请在远程计算机上退出该会话的登录（而不只是断开连接），然后再次连接。"
+            "value" : "字母或快捷键对应到错误的按键：远程会话会保留其开始时的键盘布局。请在远程计算机上退出该会话的登录（而不只是断开连接），然后再次连接。若要在不退出登录的情况下修正键入的文本，请为该电脑打开“使用这台 Mac 的键盘布局输入”；快捷键仍会遵循会话的键盘布局。"
           }
         }
       }
@@ -9043,6 +9043,52 @@
         }
       }
     },
+    "Sends the text you type as this Mac's keyboard layout types it, instead of as keys the remote computer's own layout turns into text. Turn it on when typing gives other characters on the remote desktop, as in a Windows session that kept the layout it started with. Leave it off for an input method on the remote computer, which needs the keys. Shortcuts go as keys either way, and a change applies to this PC's open window at once." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía el texto que escribes tal como lo escribe la distribución de teclado de este Mac, en lugar de como teclas que la distribución propia del ordenador remoto convierte en texto. Actívalo cuando al escribir aparezcan otros caracteres en el escritorio remoto, como en una sesión de Windows que conservó la distribución con la que empezó. Déjalo desactivado para un método de entrada en el ordenador remoto, que necesita las teclas. Los atajos se envían como teclas en ambos casos, y un cambio se aplica al instante a la ventana abierta de este PC."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoie le texte que vous saisissez tel que la disposition de clavier de ce Mac le produit, au lieu de touches que la disposition propre à l’ordinateur distant transforme en texte. Activez cette option quand la saisie produit d’autres caractères sur le bureau distant, comme dans une session Windows qui a conservé la disposition avec laquelle elle a démarré. Laissez-la désactivée pour une méthode de saisie sur l’ordinateur distant, qui a besoin des touches. Les raccourcis sont envoyés comme des touches dans tous les cas, et une modification s’applique aussitôt à la fenêtre ouverte de ce PC."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia il testo che digiti così come lo produce il layout di tastiera di questo Mac, invece che come tasti che il layout del computer remoto trasforma in testo. Attiva l’opzione quando, digitando, sul desktop remoto compaiono caratteri diversi, come in una sessione Windows che ha mantenuto il layout con cui è stata avviata. Lasciala disattivata per un metodo di input sul computer remoto, che ha bisogno dei tasti. Le scorciatoie vengono inviate come tasti in ogni caso, e una modifica si applica subito alla finestra aperta di questo PC."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力したテキストを、リモートコンピュータ側のレイアウトがテキストに変換するキーとしてではなく、このMacのキーボードレイアウトで入力されるとおりに送信します。開始時のレイアウトを使い続けているWindowsセッションのように、リモートデスクトップで違う文字が入力される場合はオンにします。キーを必要とするリモートコンピュータ上の入力メソッドを使う場合はオフのままにしてください。ショートカットはどちらの場合もキーとして送信されます。変更は、このPCの開いているウインドウにすぐに適用されます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia o texto que você digita como o layout de teclado deste Mac o produz, em vez de teclas que o layout do próprio computador remoto transforma em texto. Ative quando a digitação gerar outros caracteres na área de trabalho remota, como em uma sessão do Windows que manteve o layout com que foi iniciada. Deixe desativado para um método de entrada no computador remoto, que precisa das teclas. Os atalhos são enviados como teclas em qualquer caso, e uma alteração se aplica imediatamente à janela aberta deste PC."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляет вводимый текст так, как его вводит раскладка клавиатуры этого Mac, а не как клавиши, которые собственная раскладка удалённого компьютера превращает в текст. Включите, если при вводе на удалённом рабочем столе появляются другие символы, например в сеансе Windows, сохранившем раскладку, с которой он начался. Оставьте выключенным для метода ввода на удалённом компьютере: ему нужны клавиши. Сочетания клавиш в любом случае отправляются как клавиши, а изменение сразу применяется к открытому окну этого ПК."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按这台 Mac 的键盘布局所输入的字符发送你键入的文本，而不是以按键形式发送、再由远程计算机自己的键盘布局转换为文本。如果键入时远程桌面上出现的是其他字符（例如在保留了开始时键盘布局的 Windows 会话中），请打开此选项。如果远程计算机上使用需要按键的输入法，请保持关闭。快捷键在两种情况下都以按键形式发送；更改会立即应用到此电脑已打开的窗口。"
+          }
+        }
+      }
+    },
     "Session" : {
       "localizations" : {
         "es" : {
@@ -12773,6 +12819,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开“在钥匙串中记住密码”以安全地存储密码。未选择记住时，输入的密码只会保留在内存中，直到你退出为止。"
+          }
+        }
+      }
+    },
+    "Type with this Mac's keyboard layout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir con la distribución de teclado de este Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisir avec la disposition de clavier de ce Mac"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digita con il layout di tastiera di questo Mac"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacのキーボードレイアウトで入力"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digitar com o layout de teclado deste Mac"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вводить в раскладке клавиатуры этого Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用这台 Mac 的键盘布局输入"
           }
         }
       }

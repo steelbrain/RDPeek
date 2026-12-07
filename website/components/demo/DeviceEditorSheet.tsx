@@ -37,6 +37,7 @@ export function DeviceEditorSheet({
   const [rememberPassword, setRememberPassword] = useState(initial.rememberPassword);
   const [clipboard, setClipboard] = useState(initial.clipboard);
   const [audio, setAudio] = useState(initial.audio);
+  const [macLayout, setMacLayout] = useState(initial.macLayout);
   const [resolution, setResolution] = useState(initial.resolution);
   const [acceptUntrusted, setAcceptUntrusted] = useState(initial.acceptUntrusted);
   const [timeout, setTimeoutSeconds] = useState(initial.timeout);
@@ -61,6 +62,7 @@ export function DeviceEditorSheet({
       rememberPassword,
       clipboard,
       audio,
+      macLayout,
       acceptUntrusted,
       timeout,
       resolution,
@@ -124,6 +126,14 @@ export function DeviceEditorSheet({
         <FormSection title={ui("Options")}>
           <SwitchRow label={ui("Share clipboard")} checked={clipboard} onChange={setClipboard} />
           <SwitchRow label={ui("Play remote audio")} checked={audio} onChange={setAudio} />
+          <SwitchRow
+            label={ui("Type with this Mac's keyboard layout")}
+            checked={macLayout}
+            onChange={setMacLayout}
+            help={ui(
+              "Sends the text you type as this Mac's keyboard layout types it, instead of as keys the remote computer's own layout turns into text. Turn it on when typing gives other characters on the remote desktop, as in a Windows session that kept the layout it started with. Leave it off for an input method on the remote computer, which needs the keys. Shortcuts go as keys either way, and a change applies to this PC's open window at once.",
+            )}
+          />
           <PopUpRow
             label={ui("Resolution")}
             value={resolution ?? "default"}

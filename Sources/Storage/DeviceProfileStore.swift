@@ -30,6 +30,10 @@ struct DeviceProfile: Codable, Equatable, Identifiable, Sendable {
     /// The PC's own Resolution choice; `nil`, its Default, follows the
     /// one in Settings.
     var qualityMode: SessionQualityMode?
+    /// Whether the session sends typed text as this Mac's keyboard layout
+    /// types it, rather than as keys the server's layout turns into text
+    /// (`RDPRemoteInputView.usesMacLayoutForText`). Off for a new PC.
+    var usesMacLayoutForText = false
     var rememberPassword: Bool
     var accentHue: Double
     // Nothing reads these, but releases up to 1.1 require both keys when
@@ -111,6 +115,7 @@ extension DeviceProfile {
         // Default here rather than a PC this version cannot read.
         qualityMode = (try? container.decodeIfPresent(String.self, forKey: .qualityMode))
             .flatMap(SessionQualityMode.init(rawValue:))
+        usesMacLayoutForText = try container.decodeIfPresent(Bool.self, forKey: .usesMacLayoutForText) ?? false
         rememberPassword = try container.decodeIfPresent(Bool.self, forKey: .rememberPassword) ?? false
         // Derived from the id, so a profile without a hue keeps one color.
         accentHue = try container.decodeIfPresent(Double.self, forKey: .accentHue) ?? Double(id.uuid.0) / 256

@@ -729,6 +729,16 @@
     "ru": "Выбрать другой ПК",
     "zh-Hans": "选择其他电脑"
   },
+  "Sends the text you type as this Mac's keyboard layout types it, instead of as keys the remote computer's own layout turns into text. Turn it on when typing gives other characters on the remote desktop, as in a Windows session that kept the layout it started with. Leave it off for an input method on the remote computer, which needs the keys. Shortcuts go as keys either way, and a change applies to this PC's open window at once.": {
+    "en": "Sends the text you type as this Mac's keyboard layout types it, instead of as keys the remote computer's own layout turns into text. Turn it on when typing gives other characters on the remote desktop, as in a Windows session that kept the layout it started with. Leave it off for an input method on the remote computer, which needs the keys. Shortcuts go as keys either way, and a change applies to this PC's open window at once.",
+    "es": "Envía el texto que escribes tal como lo escribe la distribución de teclado de este Mac, en lugar de como teclas que la distribución propia del ordenador remoto convierte en texto. Actívalo cuando al escribir aparezcan otros caracteres en el escritorio remoto, como en una sesión de Windows que conservó la distribución con la que empezó. Déjalo desactivado para un método de entrada en el ordenador remoto, que necesita las teclas. Los atajos se envían como teclas en ambos casos, y un cambio se aplica al instante a la ventana abierta de este PC.",
+    "fr": "Envoie le texte que vous saisissez tel que la disposition de clavier de ce Mac le produit, au lieu de touches que la disposition propre à l’ordinateur distant transforme en texte. Activez cette option quand la saisie produit d’autres caractères sur le bureau distant, comme dans une session Windows qui a conservé la disposition avec laquelle elle a démarré. Laissez-la désactivée pour une méthode de saisie sur l’ordinateur distant, qui a besoin des touches. Les raccourcis sont envoyés comme des touches dans tous les cas, et une modification s’applique aussitôt à la fenêtre ouverte de ce PC.",
+    "it": "Invia il testo che digiti così come lo produce il layout di tastiera di questo Mac, invece che come tasti che il layout del computer remoto trasforma in testo. Attiva l’opzione quando, digitando, sul desktop remoto compaiono caratteri diversi, come in una sessione Windows che ha mantenuto il layout con cui è stata avviata. Lasciala disattivata per un metodo di input sul computer remoto, che ha bisogno dei tasti. Le scorciatoie vengono inviate come tasti in ogni caso, e una modifica si applica subito alla finestra aperta di questo PC.",
+    "ja": "入力したテキストを、リモートコンピュータ側のレイアウトがテキストに変換するキーとしてではなく、このMacのキーボードレイアウトで入力されるとおりに送信します。開始時のレイアウトを使い続けているWindowsセッションのように、リモートデスクトップで違う文字が入力される場合はオンにします。キーを必要とするリモートコンピュータ上の入力メソッドを使う場合はオフのままにしてください。ショートカットはどちらの場合もキーとして送信されます。変更は、このPCの開いているウインドウにすぐに適用されます。",
+    "pt-BR": "Envia o texto que você digita como o layout de teclado deste Mac o produz, em vez de teclas que o layout do próprio computador remoto transforma em texto. Ative quando a digitação gerar outros caracteres na área de trabalho remota, como em uma sessão do Windows que manteve o layout com que foi iniciada. Deixe desativado para um método de entrada no computador remoto, que precisa das teclas. Os atalhos são enviados como teclas em qualquer caso, e uma alteração se aplica imediatamente à janela aberta deste PC.",
+    "ru": "Отправляет вводимый текст так, как его вводит раскладка клавиатуры этого Mac, а не как клавиши, которые собственная раскладка удалённого компьютера превращает в текст. Включите, если при вводе на удалённом рабочем столе появляются другие символы, например в сеансе Windows, сохранившем раскладку, с которой он начался. Оставьте выключенным для метода ввода на удалённом компьютере: ему нужны клавиши. Сочетания клавиш в любом случае отправляются как клавиши, а изменение сразу применяется к открытому окну этого ПК.",
+    "zh-Hans": "按这台 Mac 的键盘布局所输入的字符发送你键入的文本，而不是以按键形式发送、再由远程计算机自己的键盘布局转换为文本。如果键入时远程桌面上出现的是其他字符（例如在保留了开始时键盘布局的 Windows 会话中），请打开此选项。如果远程计算机上使用需要按键的输入法，请保持关闭。快捷键在两种情况下都以按键形式发送；更改会立即应用到此电脑已打开的窗口。"
+  },
   "Session options": {
     "en": "Session options",
     "es": "Opciones de la sesión",
@@ -899,6 +909,16 @@
     "pt-BR": "Confiar e Conectar",
     "ru": "Доверять и подключиться",
     "zh-Hans": "信任并连接"
+  },
+  "Type with this Mac's keyboard layout": {
+    "en": "Type with this Mac's keyboard layout",
+    "es": "Escribir con la distribución de teclado de este Mac",
+    "fr": "Saisir avec la disposition de clavier de ce Mac",
+    "it": "Digita con il layout di tastiera di questo Mac",
+    "ja": "このMacのキーボードレイアウトで入力",
+    "pt-BR": "Digitar com o layout de teclado deste Mac",
+    "ru": "Вводить в раскладке клавиатуры этого Mac",
+    "zh-Hans": "使用这台 Mac 的键盘布局输入"
   },
   "Untrusted Certificate": {
     "en": "Untrusted Certificate",

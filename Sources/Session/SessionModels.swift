@@ -23,6 +23,8 @@ struct RDPConnectionDraft: Equatable, Sendable {
     var audioPlaybackEnabled: Bool
     /// The PC's own Resolution choice, or `nil` for the one in Settings.
     var qualityMode: SessionQualityMode?
+    /// Whether typed text goes as this Mac's keyboard layout types it.
+    var usesMacLayoutForText: Bool
     var rememberPassword: Bool
 
     /// The password stays empty: the session finds it, or asks for it.
@@ -39,6 +41,7 @@ struct RDPConnectionDraft: Equatable, Sendable {
         clipboardSharingEnabled = device.clipboardSharingEnabled
         audioPlaybackEnabled = device.audioPlaybackEnabled
         qualityMode = device.qualityMode
+        usesMacLayoutForText = device.usesMacLayoutForText
         rememberPassword = device.rememberPassword
     }
 
@@ -85,6 +88,7 @@ struct RDPConnectionDraft: Equatable, Sendable {
         follow(\.clipboardSharingEnabled)
         follow(\.audioPlaybackEnabled)
         follow(\.qualityMode)
+        follow(\.usesMacLayoutForText)
         follow(\.rememberPassword)
         if saved.identity.hasSameConnectionIdentity(as: previous.identity) == false,
            next.identity.hasSameConnectionIdentity(as: saved.identity)

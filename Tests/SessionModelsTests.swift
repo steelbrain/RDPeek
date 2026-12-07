@@ -87,6 +87,7 @@ final class SessionModelsTests: XCTestCase {
         saved.clipboardSharingEnabled.toggle()
         saved.audioPlaybackEnabled.toggle()
         saved.qualityMode = .fast
+        saved.usesMacLayoutForText.toggle()
         saved.rememberPassword.toggle()
         var draft = previous
         draft.password = "secret"
@@ -99,6 +100,13 @@ final class SessionModelsTests: XCTestCase {
         XCTAssertNil(RDPConnectionDraft(device: device).qualityMode)
         device.qualityMode = .balanced
         XCTAssertEqual(RDPConnectionDraft(device: device).qualityMode, .balanced)
+    }
+
+    func testADraftTakesThePCsChoiceOfTypingWithTheMacsLayout() throws {
+        var device = try DeviceProfile.makeNew(defaults: makeIsolatedDefaults())
+        XCTAssertFalse(RDPConnectionDraft(device: device).usesMacLayoutForText)
+        device.usesMacLayoutForText = true
+        XCTAssertTrue(RDPConnectionDraft(device: device).usesMacLayoutForText)
     }
 
     func testADraftNowSigningInAsThePCsAccountTakesItsRemember() {

@@ -364,6 +364,7 @@ final class SessionViewController: NSViewController {
             hasPresentedFrame: hasPresentedFrame,
             inputSession: inputSession
         )
+        canvasView.usesMacLayoutForText = draft.usesMacLayoutForText
 
         hudModel.update(\.deviceName, to: draft.displayName)
         hudModel.update(\.hostLabel, to: draft.hostLabel)
@@ -740,7 +741,8 @@ final class SessionViewController: NSViewController {
     // MARK: - Saved PC
 
     /// The PC was saved, maybe changed. Its name shows at once, and its
-    /// Resolution applies at once, as the one in Settings does; the rest
+    /// Resolution applies at once, as the one in Settings does, as does
+    /// typing with the Mac's layout, from the next key pressed; the rest
     /// applies from the next connection the user starts, so automatic
     /// retries of this one keep the settings it started with.
     func followSavedDevice(_ saved: RDPConnectionDraft) {
@@ -753,6 +755,9 @@ final class SessionViewController: NSViewController {
         if saved.qualityMode != savedDraft.qualityMode {
             draft.qualityMode = saved.qualityMode
             followQualityMode()
+        }
+        if saved.usesMacLayoutForText != savedDraft.usesMacLayoutForText {
+            draft.usesMacLayoutForText = saved.usesMacLayoutForText
         }
         savedDraft = saved
         render()

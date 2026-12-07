@@ -36,6 +36,8 @@ export interface DemoDevice {
   rememberPassword: boolean;
   clipboard: boolean;
   audio: boolean;
+  /** Type with this Mac's keyboard layout (usesMacLayoutForText); off for a new PC. */
+  macLayout: boolean;
   acceptUntrusted: boolean;
   timeout: number;
   /** The PC's own Resolution choice; null, its Default, follows the one in Settings. */
@@ -53,6 +55,7 @@ export type DeviceDraft = Pick<
   | "rememberPassword"
   | "clipboard"
   | "audio"
+  | "macLayout"
   | "acceptUntrusted"
   | "timeout"
   | "resolution"
@@ -72,6 +75,7 @@ export const EMPTY_DRAFT: DeviceDraft = {
   rememberPassword: true,
   clipboard: true,
   audio: false,
+  macLayout: false,
   acceptUntrusted: false,
   timeout: DEFAULT_TIMEOUT,
   resolution: null,
@@ -93,6 +97,7 @@ function device(fields: Partial<DemoDevice> & Pick<DemoDevice, "id" | "name" | "
     rememberPassword: true,
     clipboard: true,
     audio: false,
+    macLayout: false,
     acceptUntrusted: false,
     timeout: DEFAULT_TIMEOUT,
     resolution: null,

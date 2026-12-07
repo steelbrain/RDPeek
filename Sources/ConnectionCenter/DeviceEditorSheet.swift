@@ -17,6 +17,7 @@ struct DeviceEditorSheet: View {
     @State private var rememberPassword: Bool
     @State private var clipboardSharingEnabled: Bool
     @State private var audioPlaybackEnabled: Bool
+    @State private var usesMacLayoutForText: Bool
     @State private var qualityMode: SessionQualityMode?
     @State private var hideCertificateWarnings: Bool
     @State private var timeoutSeconds: Int
@@ -40,6 +41,7 @@ struct DeviceEditorSheet: View {
         _rememberPassword = State(initialValue: device.rememberPassword)
         _clipboardSharingEnabled = State(initialValue: device.clipboardSharingEnabled)
         _audioPlaybackEnabled = State(initialValue: device.audioPlaybackEnabled)
+        _usesMacLayoutForText = State(initialValue: device.usesMacLayoutForText)
         _qualityMode = State(initialValue: device.qualityMode)
         _hideCertificateWarnings = State(initialValue: device.hideCertificateWarnings)
         _timeoutSeconds = State(initialValue: device.timeoutSeconds)
@@ -72,6 +74,15 @@ struct DeviceEditorSheet: View {
                 Section("Options") {
                     Toggle("Share clipboard", isOn: $clipboardSharingEnabled)
                     Toggle("Play remote audio", isOn: $audioPlaybackEnabled)
+                    Toggle("Type with this Mac's keyboard layout", isOn: $usesMacLayoutForText)
+                        .help("""
+                        Sends the text you type as this Mac's keyboard layout types it, instead of \
+                        as keys the remote computer's own layout turns into text. Turn it on when \
+                        typing gives other characters on the remote desktop, as in a Windows \
+                        session that kept the layout it started with. Leave it off for an input \
+                        method on the remote computer, which needs the keys. Shortcuts go as keys \
+                        either way, and a change applies to this PC's open window at once.
+                        """)
                     Picker("Resolution", selection: $qualityMode) {
                         Text("Default").tag(SessionQualityMode?.none)
                         ForEach(SessionQualityMode.allCases) { mode in
@@ -247,6 +258,7 @@ struct DeviceEditorSheet: View {
             device.rememberPassword = rememberPassword
             device.clipboardSharingEnabled = clipboardSharingEnabled
             device.audioPlaybackEnabled = audioPlaybackEnabled
+            device.usesMacLayoutForText = usesMacLayoutForText
             device.qualityMode = qualityMode
             device.hideCertificateWarnings = hideCertificateWarnings
             device.timeoutSeconds = timeoutSeconds

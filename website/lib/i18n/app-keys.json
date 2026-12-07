@@ -72,6 +72,7 @@
   "Save & Connect",
   "Search devices",
   "Select another PC",
+  "Sends the text you type as this Mac's keyboard layout types it, instead of as keys the remote computer's own layout turns into text. Turn it on when typing gives other characters on the remote desktop, as in a Windows session that kept the layout it started with. Leave it off for an input method on the remote computer, which needs the keys. Shortcuts go as keys either way, and a change applies to this PC's open window at once.",
   "Session options",
   "Settings",
   "Share Clipboard",
@@ -87,6 +88,7 @@
   "These apply to PCs you add from now on. Existing PCs keep their own settings.",
   "This Mac does not trust the server's certificate. Trust it only if you expect it, such as a server's self-signed certificate. SHA-256: %@",
   "Trust and Connect",
+  "Type with this Mac's keyboard layout",
   "Untrusted Certificate",
   "Username",
   "hostname or IP address"

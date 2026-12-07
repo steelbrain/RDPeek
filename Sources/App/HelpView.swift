@@ -210,7 +210,10 @@ struct HelpView: View {
                         """
                         Letters or shortcuts land on the wrong keys — a remote session \
                         keeps the keyboard layout it started with. Sign out of it on \
-                        the remote computer, not just disconnect, and connect again.
+                        the remote computer, not just disconnect, and connect again. \
+                        To fix typed text without signing out, turn on “Type with this \
+                        Mac's keyboard layout” on the PC; shortcuts still follow the \
+                        session's layout.
                         """
                     )
                     HelpBody(

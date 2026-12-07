@@ -18,6 +18,14 @@
 
 ### Sessions
 
+- A PC's Options have “Type with this Mac's keyboard layout”, off by
+  default. It sends typed text as the Mac's layout types it, for a
+  remote session that types other characters, such as a Windows session
+  that kept the layout it started with. An input method on the remote
+  computer needs it off, and shortcuts with ⌘ or ⌃ go as keys either
+  way. A change applies to the PC's open window at once. Help's
+  Troubleshooting names it for letters that land on the wrong keys.
+  Thanks to @cioxideru, who added it to RDPKit.
 - Full-color H.264 (AVC444) frames are rebuilt on the GPU into reused
   pixel buffers instead of a new one each frame. RDPKit measured one
   2560 × 1600 AVC444v2 frame at 0.34 ms instead of 0.70 ms on an M5

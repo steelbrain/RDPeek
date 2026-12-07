@@ -28,6 +28,14 @@ final class RemoteDesktopCanvasNSView: NSView {
         set { inputView.keyboard = newValue }
     }
 
+    /// Whether the input layer sends typed text as this Mac's keyboard
+    /// layout types it, even where `keyboard` would type it with a
+    /// scancode; a change applies from the next key pressed.
+    var usesMacLayoutForText: Bool {
+        get { inputView.usesMacLayoutForText }
+        set { inputView.usesMacLayoutForText = newValue }
+    }
+
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         configure()

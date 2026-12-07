@@ -59,6 +59,7 @@ final class DeviceProfileStoreTests: XCTestCase {
         XCTAssertEqual(fallback.hideCertificateWarnings, NewDeviceDefaults.hideCertificateWarnings)
         XCTAssertEqual(fallback.timeoutSeconds, NewDeviceDefaults.timeoutSeconds)
         XCTAssertNil(fallback.qualityMode)
+        XCTAssertFalse(fallback.usesMacLayoutForText)
 
         defaults.set(false, forKey: NewDeviceDefaults.clipboardSharingKey)
         defaults.set(true, forKey: NewDeviceDefaults.audioPlaybackKey)
@@ -87,6 +88,19 @@ final class DeviceProfileStoreTests: XCTestCase {
         device.qualityMode = nil
         try store.save(device)
         XCTAssertNil(try store.devices().first?.qualityMode)
+    }
+
+    func testTypingWithTheMacsLayoutIsSavedAndReadBack() throws {
+        let store = DeviceProfileStore(defaults: defaults)
+        var device = DeviceProfile.makeNew(defaults: defaults)
+        device.host = "desk.example"
+        device.usesMacLayoutForText = true
+        try store.save(device)
+        XCTAssertEqual(try store.devices().first?.usesMacLayoutForText, true)
+
+        device.usesMacLayoutForText = false
+        try store.save(device)
+        XCTAssertEqual(try store.devices().first?.usesMacLayoutForText, false)
     }
 
     func testAResolutionThisVersionDoesNotKnowIsDefault() throws {
@@ -161,6 +175,8 @@ final class DeviceProfileStoreTests: XCTestCase {
         XCTAssertEqual(device.clipboardSharingEnabled, NewDeviceDefaults.clipboardSharingEnabled)
         XCTAssertEqual(device.audioPlaybackEnabled, NewDeviceDefaults.audioPlaybackEnabled)
         XCTAssertNil(device.qualityMode)
+        // PCs saved before the option existed keep sending keys as before.
+        XCTAssertFalse(device.usesMacLayoutForText)
         XCTAssertFalse(device.rememberPassword)
         XCTAssertTrue((0 ..< 1).contains(device.accentHue))
         XCTAssertNil(device.lastConnectedAt)
