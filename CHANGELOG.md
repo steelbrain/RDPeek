@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Security
+
+- RDPeek runs in the App Sandbox. It can reach the network, its own
+  data, the Keychain items it is allowed to read and files copied to the
+  clipboard, but not the rest of your files.
+- Saved PCs, settings and trusted certificates move into the sandbox the
+  first time this version opens. They are copied once: an older RDPeek
+  opened later shows them as they were before, and changes made in it do
+  not come over. A language set for RDPeek in System Settings has to be
+  set again; one picked in RDPeek's Settings is kept.
+- macOS refuses to run a script copied from a remote computer until its
+  quarantine is removed, as with files from other sandboxed apps.
+
 ### Connecting
 
 - xrdp connections no longer end with "The remote computer sent

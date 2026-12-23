@@ -96,6 +96,12 @@ reference implementation.
   then puts the catalogs back as they were: the export re-sorts them,
   and their committed key order stays. It builds into `DerivedData`, so
   clean that up as after a build.
+- App Sandbox: the entitlements are in `project.yml`, and
+  `Scripts/check-entitlements.sh <app>` fails when a signed build has
+  others, as CI checks. Add one only for a feature that cannot work
+  without it, in both places. An unsigned build
+  (`CODE_SIGNING_ALLOWED=NO`) is not sandboxed, so run a signed one when
+  a change touches files, the clipboard, the network or the Keychain.
 - App icon: the master artwork is `Sources/Resources/AppIcon.svg`
   (excluded from the app bundle); regenerate the asset catalog with
   `Sources/Resources/build-app-icon.sh`. The glyph is a custom path on

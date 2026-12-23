@@ -22,6 +22,8 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     /// again only when the app wrote it, so a language System Settings set
     /// for the app stays.
     static let systemLanguagesKey = "AppleLanguages"
+    /// Set once `restoreAfterSandboxMigration` has run.
+    static let sandboxMigrationKey = "app-language-sandbox-migrated"
 
     var id: String { rawValue }
 
@@ -66,6 +68,29 @@ enum AppLanguage: String, CaseIterable, Identifiable {
             defaults.set([rawValue], forKey: AppLanguage.systemLanguagesKey)
             defaults.set(rawValue, forKey: AppLanguage.defaultsKey)
         }
+    }
+
+    /// Puts back the picked language once, on the first launch in the App
+    /// Sandbox: macOS copies the app's preferences into its container
+    /// without `AppleLanguages`. Only once, as later a missing one means
+    /// System Settings removed it, which `current(defaults:)` follows.
+    static func restoreAfterSandboxMigration(
+        defaults: UserDefaults = .standard,
+        domainName: String? = Bundle.main.bundleIdentifier
+    ) {
+        guard defaults.bool(forKey: sandboxMigrationKey) == false else {
+            return
+        }
+        defaults.set(true, forKey: sandboxMigrationKey)
+        // The app's own value only: a plain read falls through to the Mac's.
+        guard let domainName,
+              defaults.persistentDomain(forName: domainName)?[systemLanguagesKey] == nil,
+              let picked = defaults.string(forKey: defaultsKey).flatMap(AppLanguage.init(rawValue:)),
+              picked != .system
+        else {
+            return
+        }
+        picked.store(in: defaults)
     }
 
     /// The localization out of `localizations` the app would start in with

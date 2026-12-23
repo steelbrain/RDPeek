@@ -100,6 +100,15 @@ jobs:
             exit 1
           fi
 
+      # The build above is unsigned, so it has no entitlements. Signing it ad
+      # hoc shows that it runs in the App Sandbox with those listed only.
+      - name: Entitlements
+        run: |
+          app="$RUNNER_TEMP/RDPeek.app"
+          ditto DerivedData/Build/Products/Debug/RDPeek.app "$app"
+          codesign --force --sign - --entitlements Generated/RDPeek.entitlements "$app"
+          Scripts/check-entitlements.sh "$app"
+
       - name: Test
         run: |
           set -o pipefail

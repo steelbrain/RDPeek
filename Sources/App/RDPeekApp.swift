@@ -10,6 +10,8 @@ struct RDPeekApp: App {
     @StateObject private var deviceList: DeviceListModel
 
     init() {
+        // Before any text is looked up, so this launch shows the language.
+        AppLanguage.restoreAfterSandboxMigration()
         let launchStore = SessionLaunchStore()
         let deviceList = DeviceListModel()
         // Sessions record each connection and saved credential on the

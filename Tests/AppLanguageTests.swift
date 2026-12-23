@@ -55,6 +55,40 @@ final class AppLanguageTests: XCTestCase {
         XCTAssertEqual(storedLanguages(in: suite), ["de"])
     }
 
+    // MARK: - Moving into the App Sandbox
+
+    func testAPickedLanguageComesBackAfterTheSandboxMigration() throws {
+        // What macOS copies into the container: the pick, without the
+        // AppleLanguages it goes by.
+        let suite = try makeIsolatedSuite()
+        suite.defaults.set("ru", forKey: AppLanguage.defaultsKey)
+        AppLanguage.restoreAfterSandboxMigration(defaults: suite.defaults, domainName: suite.name)
+        XCTAssertEqual(storedLanguages(in: suite), ["ru"])
+        XCTAssertEqual(AppLanguage.current(defaults: suite.defaults), .russian)
+    }
+
+    func testTheSandboxMigrationRestoresALanguageOnlyOnce() throws {
+        // System Settings removes the language on a later launch.
+        let suite = try makeIsolatedSuite()
+        suite.defaults.set("ru", forKey: AppLanguage.defaultsKey)
+        AppLanguage.restoreAfterSandboxMigration(defaults: suite.defaults, domainName: suite.name)
+        suite.defaults.removeObject(forKey: AppLanguage.systemLanguagesKey)
+        AppLanguage.restoreAfterSandboxMigration(defaults: suite.defaults, domainName: suite.name)
+        XCTAssertNil(storedLanguages(in: suite))
+    }
+
+    func testTheSandboxMigrationLeavesOtherLanguagesAlone() throws {
+        let unpicked = try makeIsolatedSuite()
+        AppLanguage.restoreAfterSandboxMigration(defaults: unpicked.defaults, domainName: unpicked.name)
+        XCTAssertNil(storedLanguages(in: unpicked))
+
+        let replaced = try makeIsolatedSuite()
+        replaced.defaults.set("ru", forKey: AppLanguage.defaultsKey)
+        replaced.defaults.set(["de"], forKey: AppLanguage.systemLanguagesKey)
+        AppLanguage.restoreAfterSandboxMigration(defaults: replaced.defaults, domainName: replaced.name)
+        XCTAssertEqual(storedLanguages(in: replaced), ["de"])
+    }
+
     // MARK: - The language RDPeek would start in
 
     func testAPickedLanguageIsTheOneRDPeekStartsIn() throws {

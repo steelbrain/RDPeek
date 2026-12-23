@@ -48,6 +48,14 @@ targets:
         NSHumanReadableCopyright: Copyright © 2026 Anees Iqbal.
         NSLocalNetworkUsageDescription: RDPeek connects to the remote desktops you add on your local network.
         ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: Generated/RDPeek.entitlements
+      # Everything the app may do outside its container. Files the user
+      # copies need no entitlement: the pasteboard grants access to them.
+      # Scripts/check-entitlements.sh lists the same keys.
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ai.aneesiqbal.rdpeek

@@ -28,6 +28,8 @@ lightweight, and Mac-first.
 - **Credentials done right** — passwords live in your Keychain (or in
   memory for the current run only), and sessions that need a password
   ask with an in-window sign-in instead of failing
+- **Sandboxed** — RDPeek runs in the App Sandbox with outgoing network
+  access only, and reaches just the files you copy to the clipboard
 - **Stats for Nerds** — a full protocol and rendering diagnostics window,
   plus an in-session performance overlay chip
 
