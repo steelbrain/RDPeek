@@ -44,6 +44,13 @@ RDPKit 0.11.0.
 
 ### Sessions
 
+- Shared Folders, in a PC's settings, gives its sessions folders of this
+  Mac. Windows lists them in File Explorer under This PC, and the
+  settings show the `\\tsclient` name of each. While connected, the
+  remote computer can read, change and delete everything in a shared
+  folder, and nothing outside it. A change applies from the next
+  connection, and a message says when a folder was not found on the Mac
+  or the remote computer refused it.
 - Alt chords reach a full-screen Microsoft Remote Desktop inside the
   session: RDPeek sends what follows a newly pressed Alt at least 50 ms
   after it, as that client's keyboard hook loses an Alt that arrives with

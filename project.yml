@@ -99,6 +99,7 @@ targets:
       - path: Sources/Storage/KeychainQueue.swift
       - path: Sources/Storage/KeychainService.swift
       - path: Sources/Storage/SessionQualityMode.swift
+      - path: Sources/Storage/SharedFolder.swift
       - path: Sources/Storage/TrustedCertificateStore.swift
     dependencies:
       - package: RDPKit

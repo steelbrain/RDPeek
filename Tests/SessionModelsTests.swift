@@ -88,6 +88,7 @@ final class SessionModelsTests: XCTestCase {
         saved.audioPlaybackEnabled.toggle()
         saved.qualityMode = .fast
         saved.usesMacLayoutForText.toggle()
+        saved.sharedFolders = [SharedFolder(path: "/Users/me/Shared")]
         saved.rememberPassword.toggle()
         var draft = previous
         draft.password = "secret"
@@ -387,6 +388,7 @@ final class SessionModelsTests: XCTestCase {
         func configuration(
             legacyCredSSP: Bool = false,
             audioPlaybackEnabled: Bool = false,
+            sharedFolders: [SharedFolder] = [],
             computerName: String? = "Studio"
         ) -> RDPConnectionConfiguration {
             .sessionAttempt(
@@ -398,6 +400,7 @@ final class SessionModelsTests: XCTestCase {
                 keyboard: japanese,
                 audioPlaybackEnabled: audioPlaybackEnabled,
                 legacyCredSSP: legacyCredSSP,
+                sharedFolders: sharedFolders,
                 computerName: computerName
             )
         }
@@ -433,8 +436,25 @@ final class SessionModelsTests: XCTestCase {
         XCTAssertEqual(attempt.keyboard, japanese)
         XCTAssertFalse(attempt.audioPlaybackEnabled)
         XCTAssertTrue(configuration(audioPlaybackEnabled: true).audioPlaybackEnabled)
+        XCTAssertEqual(attempt.sharedDrives, [])
+        XCTAssertEqual(
+            configuration(sharedFolders: [SharedFolder(path: "/Users/me/Shared")]).sharedDrives,
+            [RDPSharedDrive(name: "Shared", url: URL(fileURLWithPath: "/Users/me/Shared", isDirectory: true))]
+        )
         XCTAssertEqual(attempt.clientName, "Studio")
         XCTAssertEqual(configuration(computerName: nil).clientName, "RDPeek")
+    }
+
+    // MARK: - Shared folders
+
+    func testAFolderTheServerDidNotGetIsTold() {
+        let missing = RDPConnectionWarning(code: "shared-drive-unavailable", message: "Work: the shared folder does not exist")
+        let refused = RDPConnectionWarning(code: "shared-drive-rejected", message: "Work: refused")
+        let other = RDPConnectionWarning(code: "certificate-untrusted", message: "")
+
+        XCTAssertEqual(SessionSharedFolderNotice.notices(in: [other]), [])
+        XCTAssertEqual(SessionSharedFolderNotice.notices(in: [other, missing, missing]), [.missing])
+        XCTAssertEqual(SessionSharedFolderNotice.notices(in: [refused, missing]), [.missing, .refused])
     }
 
     // MARK: - Attempt outcomes
@@ -871,6 +891,7 @@ final class SessionModelsTests: XCTestCase {
             keyboard: .unitedStates,
             audioPlaybackEnabled: false,
             legacyCredSSP: false,
+            sharedFolders: [],
             computerName: nil
         )
         // The end handler takes the server from the report RDPKit fills

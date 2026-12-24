@@ -24,6 +24,8 @@ lightweight, and Mac-first.
   Win+R), and modifier state survives focus changes without sticking
 - **Clipboard both ways** — text and files, shared for the whole session or
   for 30 seconds at a time
+- **Shared folders** — folders of your Mac, chosen for each PC, that its
+  sessions can open as drives
 - **Remote audio** — optional RDPSND playback
 - **Credentials done right** — passwords live in your Keychain (or in
   memory for the current run only), and sessions that need a password

@@ -112,6 +112,14 @@ struct HelpView: View {
                     )
                     HelpBody(
                         """
+                        Shared Folders, in a PC's settings, gives its sessions folders \
+                        of this Mac. Windows lists them in File Explorer under This PC. \
+                        While connected, the remote computer can read, change and \
+                        delete everything in them, and nothing outside them.
+                        """
+                    )
+                    HelpBody(
+                        """
                         A certificate this Mac does not trust stops the connection \
                         before any credential is sent. Trust and Connect pins that \
                         certificate for that host and port; a different certificate \

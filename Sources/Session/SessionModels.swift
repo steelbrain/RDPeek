@@ -25,6 +25,8 @@ struct RDPConnectionDraft: Equatable, Sendable {
     var qualityMode: SessionQualityMode?
     /// Whether typed text goes as this Mac's keyboard layout types it.
     var usesMacLayoutForText: Bool
+    /// The folders of this Mac the session shares.
+    var sharedFolders: [SharedFolder]
     var rememberPassword: Bool
 
     /// The password stays empty: the session finds it, or asks for it.
@@ -42,6 +44,7 @@ struct RDPConnectionDraft: Equatable, Sendable {
         audioPlaybackEnabled = device.audioPlaybackEnabled
         qualityMode = device.qualityMode
         usesMacLayoutForText = device.usesMacLayoutForText
+        sharedFolders = device.sharedFolders
         rememberPassword = device.rememberPassword
     }
 
@@ -89,6 +92,7 @@ struct RDPConnectionDraft: Equatable, Sendable {
         follow(\.audioPlaybackEnabled)
         follow(\.qualityMode)
         follow(\.usesMacLayoutForText)
+        follow(\.sharedFolders)
         follow(\.rememberPassword)
         if saved.identity.hasSameConnectionIdentity(as: previous.identity) == false,
            next.identity.hasSameConnectionIdentity(as: saved.identity)
@@ -523,6 +527,7 @@ extension RDPConnectionConfiguration {
         keyboard: RDPKeyboard,
         audioPlaybackEnabled: Bool,
         legacyCredSSP: Bool,
+        sharedFolders: [SharedFolder],
         computerName: String?
     ) -> RDPConnectionConfiguration {
         var configuration = RDPConnectionConfiguration(
@@ -558,6 +563,7 @@ extension RDPConnectionConfiguration {
             // sending any credential, and the ended session asks the user.
             // A redirection's target is refused either way.
             legacyCredSSP: legacyCredSSP,
+            sharedDrives: SharedFolder.drives(for: sharedFolders),
             // Servers list the session, and count per-device licenses, under
             // the Mac's name; RDPKit cuts it to 15 characters.
             clientName: computerName ?? "RDPeek"
@@ -568,6 +574,31 @@ extension RDPConnectionConfiguration {
         configuration.connectAttempts = SessionConnectRetry.attempts
         configuration.connectRetryDelay = SessionConnectRetry.delay
         return configuration
+    }
+}
+
+/// What the user is told of folders the remote computer did not get, once
+/// per connection for each kind; Stats for Nerds names them.
+enum SessionSharedFolderNotice: String, CaseIterable {
+    /// The folder is gone from this Mac, or its disk is not connected.
+    case missing = "shared-drive-unavailable"
+    /// The server refused the drive.
+    case refused = "shared-drive-rejected"
+
+    /// The notices RDPKit's warnings so far call for.
+    static func notices(in warnings: [RDPConnectionWarning]) -> [SessionSharedFolderNotice] {
+        allCases.filter { notice in
+            warnings.contains { $0.code == notice.rawValue }
+        }
+    }
+
+    var text: String {
+        switch self {
+        case .missing:
+            String(localized: "A shared folder was not found on this Mac")
+        case .refused:
+            String(localized: "The remote computer refused a shared folder")
+        }
     }
 }
 

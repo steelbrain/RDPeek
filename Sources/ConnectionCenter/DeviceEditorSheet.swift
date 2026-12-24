@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Add/edit sheet for a saved PC.
 struct DeviceEditorSheet: View {
@@ -19,6 +20,8 @@ struct DeviceEditorSheet: View {
     @State private var audioPlaybackEnabled: Bool
     @State private var usesMacLayoutForText: Bool
     @State private var qualityMode: SessionQualityMode?
+    @State private var sharedFolders: [SharedFolder]
+    @State private var isChoosingFolders = false
     @State private var hideCertificateWarnings: Bool
     @State private var timeoutSeconds: Int
     @State private var validationMessage: String?
@@ -43,6 +46,7 @@ struct DeviceEditorSheet: View {
         _audioPlaybackEnabled = State(initialValue: device.audioPlaybackEnabled)
         _usesMacLayoutForText = State(initialValue: device.usesMacLayoutForText)
         _qualityMode = State(initialValue: device.qualityMode)
+        _sharedFolders = State(initialValue: device.sharedFolders)
         _hideCertificateWarnings = State(initialValue: device.hideCertificateWarnings)
         _timeoutSeconds = State(initialValue: device.timeoutSeconds)
         _isLoadingPassword = State(initialValue: device.rememberPassword)
@@ -103,14 +107,59 @@ struct DeviceEditorSheet: View {
                         step: 1
                     )
                 }
+
+                sharedFoldersSection
             }
             .formStyle(.grouped)
+            .fileImporter(
+                isPresented: $isChoosingFolders,
+                allowedContentTypes: [.folder],
+                allowsMultipleSelection: true
+            ) { result in
+                addSharedFolders(result)
+            }
 
             footer
         }
         .frame(width: 460, height: 540)
         .task {
             await loadSavedPassword()
+        }
+    }
+
+    private var sharedFoldersSection: some View {
+        Section {
+            let drives = SharedFolder.drives(for: sharedFolders)
+            ForEach(Array(zip(sharedFolders, drives)), id: \.0.id) { folder, drive in
+                SharedFolderRow(folder: folder, driveName: drive.name) {
+                    sharedFolders.removeAll { $0 == folder }
+                }
+            }
+            Button("Share a Folder…") {
+                isChoosingFolders = true
+            }
+        } header: {
+            Text("Shared Folders")
+        } footer: {
+            Text("""
+            While connected, the remote computer can read, change and delete everything in these \
+            folders. Windows lists them in File Explorer under This PC. A change applies from the \
+            next connection.
+            """)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func addSharedFolders(_ result: Result<[URL], any Error>) {
+        switch result {
+        case let .success(urls):
+            for folder in urls.map(SharedFolder.init(url:)) where sharedFolders.contains(folder) == false {
+                sharedFolders.append(folder)
+            }
+        case let .failure(error):
+            validationMessage = error.localizedDescription
         }
     }
 
@@ -260,6 +309,7 @@ struct DeviceEditorSheet: View {
             device.audioPlaybackEnabled = audioPlaybackEnabled
             device.usesMacLayoutForText = usesMacLayoutForText
             device.qualityMode = qualityMode
+            device.sharedFolders = sharedFolders
             device.hideCertificateWarnings = hideCertificateWarnings
             device.timeoutSeconds = timeoutSeconds
 
@@ -273,6 +323,42 @@ struct DeviceEditorSheet: View {
         } catch {
             validationMessage = String(describing: error)
             return nil
+        }
+    }
+}
+
+/// One shared folder in the editor: where it is on this Mac, and the name
+/// the remote computer finds it under.
+private struct SharedFolderRow: View {
+    var folder: SharedFolder
+    var driveName: String
+    var onRemove: () -> Void
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "folder")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(verbatim: folder.displayPath)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .help(Text(verbatim: folder.path))
+                Text(verbatim: "\\\\tsclient\\\(driveName)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+            }
+            .accessibilityElement(children: .combine)
+            Spacer()
+            Button {
+                onRemove()
+            } label: {
+                Image(systemName: "minus.circle")
+            }
+            .buttonStyle(.borderless)
+            .help("Stop sharing this folder")
+            .accessibilityLabel(Text("Stop sharing this folder"))
         }
     }
 }

@@ -1125,6 +1125,52 @@
         }
       }
     },
+    "A shared folder was not found on this Mac" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha encontrado una carpeta compartida en este Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dossier partagé est introuvable sur ce Mac"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una cartella condivisa non è stata trovata su questo Mac"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有フォルダがこのMacで見つかりませんでした"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma pasta compartilhada não foi encontrada neste Mac"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общая папка не найдена на этом Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在这台 Mac 上找不到某个共享文件夹"
+          }
+        }
+      }
+    },
     "A username is required to remember the password in Keychain." : {
       "localizations" : {
         "es" : {
@@ -9181,6 +9227,52 @@
         }
       }
     },
+    "Share a Folder…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir una carpeta…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager un dossier…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi una cartella…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを共有…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar uma Pasta…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться папкой…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共享文件夹…"
+          }
+        }
+      }
+    },
     "Share Clipboard" : {
       "localizations" : {
         "es" : {
@@ -9411,6 +9503,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "共享剪贴板"
+          }
+        }
+      }
+    },
+    "Shared Folders" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carpetas compartidas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossiers partagés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartelle condivise"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有フォルダ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pastas Compartilhadas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общие папки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共享文件夹"
+          }
+        }
+      }
+    },
+    "Shared Folders, in a PC's settings, gives its sessions folders of this Mac. Windows lists them in File Explorer under This PC. While connected, the remote computer can read, change and delete everything in them, and nothing outside them." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Carpetas compartidas”, en los ajustes de un PC, da a sus sesiones acceso a carpetas de este Mac. Windows las muestra en el Explorador de archivos, en “Este equipo”. Durante la conexión, el ordenador remoto puede leer, modificar y eliminar todo lo que contienen, y nada fuera de ellas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Dossiers partagés », dans les réglages d’un PC, donne à ses sessions accès à des dossiers de ce Mac. Windows les affiche dans l’Explorateur de fichiers, sous « Ce PC ». Pendant la connexion, l’ordinateur distant peut lire, modifier et supprimer tout ce qu’ils contiennent, et rien en dehors."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Cartelle condivise”, nelle impostazioni di un PC, dà alle sue sessioni accesso a cartelle di questo Mac. Windows le mostra in Esplora file, sotto “Questo PC”. Durante la connessione, il computer remoto può leggere, modificare ed eliminare tutto il loro contenuto, e nulla al di fuori di esse."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PCの設定にある「共有フォルダ」では、このMacのフォルダをそのPCのセッションで使えるようにします。Windowsでは、エクスプローラーの「PC」に表示されます。接続中、リモートコンピュータはフォルダ内のすべてを読み取り、変更、削除できますが、フォルダの外にはアクセスできません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pastas Compartilhadas, nos ajustes de um PC, dá às sessões dele acesso a pastas deste Mac. O Windows as mostra no Explorador de Arquivos, em “Este Computador”. Durante a conexão, o computador remoto pode ler, alterar e apagar tudo o que há nelas, e nada fora delas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Общие папки» в настройках ПК дают его сеансам доступ к папкам этого Mac. Windows показывает их в Проводнике, в разделе «Этот компьютер». Во время подключения удалённый компьютер может читать, изменять и удалять всё их содержимое, но ничего за их пределами."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "电脑设置中的“共享文件夹”可让其会话访问这台 Mac 上的文件夹。Windows 会在文件资源管理器的“此电脑”下列出它们。连接期间，远程计算机可以读取、更改和删除其中的所有内容，但无法访问文件夹之外的内容。"
           }
         }
       }
@@ -10059,6 +10243,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "详细统计信息"
+          }
+        }
+      }
+    },
+    "Stop sharing this folder" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de compartir esta carpeta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne plus partager ce dossier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompi la condivisione di questa cartella"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダの共有を停止"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar de compartilhar esta pasta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прекратить общий доступ к этой папке"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止共享此文件夹"
           }
         }
       }
@@ -11255,6 +11485,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "远程计算机内存不足。"
+          }
+        }
+      }
+    },
+    "The remote computer refused a shared folder" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ordenador remoto ha rechazado una carpeta compartida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ordinateur distant a refusé un dossier partagé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il computer remoto ha rifiutato una cartella condivisa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リモートコンピュータが共有フォルダを拒否しました"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O computador remoto recusou uma pasta compartilhada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённый компьютер отклонил общую папку"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "远程计算机拒绝了某个共享文件夹"
           }
         }
       }

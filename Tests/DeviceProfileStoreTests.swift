@@ -117,6 +117,59 @@ final class DeviceProfileStoreTests: XCTestCase {
         XCTAssertEqual(devices.map(\.qualityMode), [nil, nil])
     }
 
+    func testWhatThisVersionCannotReadOfAKnownSettingSurvivesASave() throws {
+        let id = UUID()
+        storeJSON("""
+        [{"id": "\(id.uuidString)", "host": "a.example", "qualityMode": "ultra",
+          "sharedFolders": [{"path": "/Users/me/Work", "isReadOnly": true}]}]
+        """)
+        func stored() throws -> [String: Any] {
+            let data = try XCTUnwrap(defaults.data(forKey: storageKey))
+            let list = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [[String: Any]])
+            return try XCTUnwrap(list.first)
+        }
+
+        let store = DeviceProfileStore(defaults: defaults)
+        var device = try XCTUnwrap(store.touchLastConnected(id: id).first)
+        XCTAssertEqual(device.sharedFolders, [SharedFolder(path: "/Users/me/Work")])
+        XCTAssertEqual(try stored()["qualityMode"] as? String, "ultra")
+        let folder = try XCTUnwrap((stored()["sharedFolders"] as? [[String: Any]])?.first)
+        XCTAssertEqual(folder["isReadOnly"] as? Bool, true)
+
+        // The user's own choice replaces it, and Default then drops it.
+        device.qualityMode = .fast
+        try store.save(device)
+        XCTAssertEqual(try stored()["qualityMode"] as? String, "fast")
+        device.qualityMode = nil
+        try store.save(device)
+        XCTAssertNil(try stored()["qualityMode"])
+    }
+
+    func testSharedFoldersAreSavedAndReadBack() throws {
+        let store = DeviceProfileStore(defaults: defaults)
+        var device = DeviceProfile.makeNew(defaults: defaults)
+        XCTAssertEqual(device.sharedFolders, [])
+        device.host = "desk.example"
+        device.sharedFolders = [SharedFolder(path: "/Users/me/Work"), SharedFolder(path: "/Volumes/Disk")]
+        try store.save(device)
+        XCTAssertEqual(try store.devices().first?.sharedFolders, device.sharedFolders)
+
+        device.sharedFolders = []
+        try store.save(device)
+        XCTAssertEqual(try store.devices().first?.sharedFolders, [])
+    }
+
+    func testNamesSortAsFinderSortsThem() throws {
+        let store = DeviceProfileStore(defaults: defaults)
+        for name in ["PC 10", "pc 2", "PC 1"] {
+            var device = DeviceProfile.makeNew(defaults: defaults)
+            device.name = name
+            device.host = "desk.example"
+            try store.save(device)
+        }
+        XCTAssertEqual(try store.devices().map(\.name), ["PC 1", "pc 2", "PC 10"])
+    }
+
     func testTouchLastConnectedWithUnknownIDReturnsSortedList() throws {
         let store = DeviceProfileStore(defaults: defaults)
         for name in ["Zulu", "Alpha"] {
@@ -177,6 +230,7 @@ final class DeviceProfileStoreTests: XCTestCase {
         XCTAssertNil(device.qualityMode)
         // PCs saved before the option existed keep sending keys as before.
         XCTAssertFalse(device.usesMacLayoutForText)
+        XCTAssertEqual(device.sharedFolders, [])
         XCTAssertFalse(device.rememberPassword)
         XCTAssertTrue((0 ..< 1).contains(device.accentHue))
         XCTAssertNil(device.lastConnectedAt)

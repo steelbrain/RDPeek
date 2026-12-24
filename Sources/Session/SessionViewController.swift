@@ -71,6 +71,8 @@ final class SessionViewController: NSViewController {
     private var autoRetryTask: Task<Void, Never>?
     private var connectionRequestsAudio = false
     private var didReportAudioFailure = false
+    /// The shared folder notices this connection has shown.
+    private var shownSharedFolderNotices: [SessionSharedFolderNotice] = []
     /// The attempt under way. Cancelling it drops whatever it has still to
     /// deliver, so a session the window left changes nothing. Quitting
     /// waits for it to end once closing the window cancelled it.
@@ -617,6 +619,7 @@ final class SessionViewController: NSViewController {
                 }
 
                 clipboard.poll()
+                reportSharedFolderNotices()
                 render()
             }
         }
@@ -920,6 +923,7 @@ final class SessionViewController: NSViewController {
 
         report = nil
         liveReport = nil
+        shownSharedFolderNotices = []
         liveCertificate = nil
         previewFrame = nil
         latestPresentedFrame = nil
@@ -954,6 +958,7 @@ final class SessionViewController: NSViewController {
             keyboard: keyboard,
             audioPlaybackEnabled: audioPlaybackEnabled,
             legacyCredSSP: legacyCredSSP,
+            sharedFolders: draft.sharedFolders,
             computerName: SCDynamicStoreCopyComputerName(nil, nil) as String?
         )
     }
@@ -1573,6 +1578,24 @@ final class SessionViewController: NSViewController {
             toast(String(localized: "Audio starts on the next connection"), systemImage: "speaker.wave.2")
         }
         render()
+    }
+
+    // MARK: - Shared folders
+
+    /// The server gets the folders once the user has signed in to it, some
+    /// time after the desktop can show, and nothing tells when: the
+    /// clipboard poll looks at the live report's warnings.
+    private func reportSharedFolderNotices() {
+        guard isConnecting, draft.sharedFolders.isEmpty == false, let liveReport else {
+            return
+        }
+        let notices = SessionSharedFolderNotice.notices(in: liveReport.snapshot?.warnings ?? [])
+        // One toast at a time; the next poll shows the other.
+        guard let notice = notices.first(where: { shownSharedFolderNotices.contains($0) == false }) else {
+            return
+        }
+        shownSharedFolderNotices.append(notice)
+        toast(notice.text, systemImage: "folder.badge.questionmark")
     }
 
     // MARK: - Outdated CredSSP

@@ -34,6 +34,8 @@ struct DeviceProfile: Codable, Equatable, Identifiable, Sendable {
     /// types it, rather than as keys the server's layout turns into text
     /// (`RDPRemoteInputView.usesMacLayoutForText`). Off for a new PC.
     var usesMacLayoutForText = false
+    /// The folders of this Mac the PC's sessions share. None for a new PC.
+    var sharedFolders: [SharedFolder] = []
     var rememberPassword: Bool
     var accentHue: Double
     // Nothing reads these, but releases up to 1.1 require both keys when
@@ -121,6 +123,7 @@ extension DeviceProfile {
         qualityMode = (try? container.decodeIfPresent(String.self, forKey: .qualityMode))
             .flatMap(SessionQualityMode.init(rawValue:))
         usesMacLayoutForText = try container.decodeIfPresent(Bool.self, forKey: .usesMacLayoutForText) ?? false
+        sharedFolders = (try? container.decodeIfPresent([SharedFolder].self, forKey: .sharedFolders)) ?? []
         rememberPassword = try container.decodeIfPresent(Bool.self, forKey: .rememberPassword) ?? false
         // Derived from the id, so a profile without a hue keeps one color.
         accentHue = try container.decodeIfPresent(Double.self, forKey: .accentHue) ?? Double(id.uuid.0) / 256
