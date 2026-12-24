@@ -23,6 +23,9 @@ final class SessionToastPanelTests: XCTestCase {
         // Longer than the panel waits: it stays while the toast does.
         try await Task.sleep(nanoseconds: 700_000_000)
         XCTAssertTrue(panel.isVisible)
+        // Centered, however wide the toast is.
+        XCTAssertEqual(panel.frame.midX, screen.visibleFrame.midX, accuracy: 1)
+        XCTAssertGreaterThan(panel.frame.width, 600)
         model.toast = nil
         try await Task.sleep(nanoseconds: 900_000_000)
         XCTAssertFalse(panel.isVisible)

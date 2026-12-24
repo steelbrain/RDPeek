@@ -29,7 +29,13 @@ final class SessionToastPanel: NSPanel {
         appearance = NSAppearance(named: .darkAqua)
         let host = NSHostingView(rootView: SessionToastRoot(model: model, isOverDesktop: true))
         host.sizingOptions = []
-        contentView = host
+        // Not the content view itself: as that, it can shrink the panel to
+        // the toast, which then shows off the screen's center.
+        let container = NSView(frame: NSRect(origin: .zero, size: Self.size))
+        host.frame = container.bounds
+        host.autoresizingMask = [.width, .height]
+        container.addSubview(host)
+        contentView = container
         toastSubscription = model.$toast
             // After the toast's own way out.
             .debounce(for: .seconds(0.4), scheduler: DispatchQueue.main)
