@@ -262,12 +262,34 @@ struct RDPSessionEndReason: Equatable {
             return String(localized: "RDPeek failed on this Mac; the remote computer was not at fault.")
         case .graphicsFrameHandler:
             return String(localized: "RDPeek could not show the remote desktop.")
+        case .serverRedirectionHandler:
+            // RDPeek leaves redirections to RDPKit, so nothing of its own
+            // can fail here.
+            return String(localized: "RDPeek failed on this Mac; the remote computer was not at fault.")
         case let .noFramePresented(framesReceived, _):
             // The session activated, but no desktop showed in time: none
             // came, or none of the frames that came decoded.
             return framesReceived == 0
                 ? String(localized: "The remote computer did not show the desktop in time.")
                 : String(localized: "RDPeek could not show the remote desktop.")
+        case .remoteAppNotSupported:
+            return String(localized: "The remote computer cannot open a program without its desktop (RemoteApp).")
+        case let .remoteAppLaunch(result):
+            return remoteAppLaunchMessage(result.code)
+        }
+    }
+
+    /// Why the server did not open the PC's program ([MS-RDPERP] 2.2.2.3.2).
+    private static func remoteAppLaunchMessage(_ code: RDPRemoteAppLaunchCode) -> String {
+        switch code {
+        case .notInAllowlist:
+            String(localized: "The remote computer does not allow this program as a RemoteApp. Its administrator has to publish it.")
+        case .fileNotFound:
+            String(localized: "The remote computer has no such program. Check its path, or the alias it is published under.")
+        case .sessionLocked, .hookNotLoaded:
+            String(localized: "The remote computer could not open the program: its session was locked or still signing in.")
+        default:
+            String(localized: "The remote computer could not open the program.")
         }
     }
 

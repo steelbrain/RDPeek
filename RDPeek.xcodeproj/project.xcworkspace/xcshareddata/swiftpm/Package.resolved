@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/steelbrain/RDPKit.git",
       "state" : {
-        "revision" : "e5494d8091bd1f7666a6cd1cad4be1d8596c08ad",
-        "version" : "0.10.0"
+        "revision" : "bd2091c9c7229c1a6995be5026b5600c4e0140aa",
+        "version" : "0.11.0"
       }
     },
     {

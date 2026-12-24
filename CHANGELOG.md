@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+RDPKit 0.11.0.
+
 ### Security
 
 - RDPeek runs in the App Sandbox. It can reach the network, its own
@@ -17,6 +19,15 @@
 
 ### Connecting
 
+- A connection lost while RDPeek was sending, during the TLS handshake or
+  just after the credentials went out is reported as lost, rather than as
+  the server ending the session or refusing the sign-in, and the server's
+  own reason for ending a session is no longer lost when it closes the
+  connection at once.
+- A server that passes the session on to its session 0, as Azure Virtual
+  Desktop's do, no longer gets asked for that session, which it refuses to
+  a user who isn't an administrator. Thanks to @mcuelenaere, who fixed it
+  in RDPKit.
 - xrdp connections no longer end with "The remote computer sent
   something RDPeek cannot handle." before the desktop shows: RDPKit 0.10.0
   ignores a length field that xrdp fills in for data that isn't
@@ -31,6 +42,22 @@
 
 ### Sessions
 
+- Alt chords reach a full-screen Microsoft Remote Desktop inside the
+  session: RDPeek sends what follows a newly pressed Alt at least 50 ms
+  after it, as that client's keyboard hook loses an Alt that arrives with
+  the next key. Thanks to @BrooklynBanana, who reported it and found the
+  fix in RDPKit.
+- A key or mouse button let go while the server resizes the desktop no
+  longer stays down on the server.
+- The desktop no longer goes black around an update, or misses video,
+  when the server moves video between surfaces, and a keyframe RDPeek asks
+  for too soon after another is asked for once it is due.
+- A click on the edge of a remote pixel lands on that pixel, and the top
+  row of the desktop takes the mouse at every window size.
+- Match Window Size works with servers built on Weston, which refused
+  every size sent without the display's physical size.
+- A session whose frames come faster than this Mac shows them no longer
+  fills its memory.
 - A PC's Options have “Type with this Mac's keyboard layout”, off by
   default. It sends typed text as the Mac's layout types it, for a
   remote session that types other characters, such as a Windows session

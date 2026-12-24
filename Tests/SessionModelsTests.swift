@@ -351,6 +351,32 @@ final class SessionModelsTests: XCTestCase {
         )
     }
 
+    func testARemoteAppThatDidNotOpenSaysWhy() {
+        func message(_ code: RDPRemoteAppLaunchCode) -> String {
+            let result = RDPRemoteAppLaunchResult(program: "||WordPad", code: code)
+            return endReason(makeReport(failure: .remoteAppLaunch(result: result))).message
+        }
+        XCTAssertEqual(
+            message(.notInAllowlist),
+            "The remote computer does not allow this program as a RemoteApp. Its administrator has to publish it."
+        )
+        XCTAssertEqual(
+            message(.fileNotFound),
+            "The remote computer has no such program. Check its path, or the alias it is published under."
+        )
+        for code in [RDPRemoteAppLaunchCode.sessionLocked, .hookNotLoaded] {
+            XCTAssertEqual(
+                message(code),
+                "The remote computer could not open the program: its session was locked or still signing in."
+            )
+        }
+        XCTAssertEqual(message(.failed), "The remote computer could not open the program.")
+        XCTAssertEqual(
+            endReason(makeReport(failure: .remoteAppNotSupported)).message,
+            "The remote computer cannot open a program without its desktop (RemoteApp)."
+        )
+    }
+
     // MARK: - Connection configuration
 
     func testEachAttemptAsksRDPKitForRDPeeksChoices() throws {

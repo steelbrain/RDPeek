@@ -10477,6 +10477,52 @@
         }
       }
     },
+    "The remote computer cannot open a program without its desktop (RemoteApp)." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ordenador remoto no puede abrir un programa sin su escritorio (RemoteApp)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ordinateur distant ne peut pas ouvrir un programme sans son bureau (RemoteApp)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il computer remoto non può aprire un programma senza la sua scrivania (RemoteApp)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リモートコンピュータは、デスクトップなしでプログラムを開くこと（RemoteApp）ができません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O computador remoto não consegue abrir um programa sem a área de trabalho (RemoteApp)."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённый компьютер не может открыть программу без рабочего стола (RemoteApp)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "远程计算机无法在不显示桌面的情况下打开程序（RemoteApp）。"
+          }
+        }
+      }
+    },
     "The remote computer chose a security protocol RDPeek does not support, such as Standard RDP Security." : {
       "localizations" : {
         "es" : {
@@ -10611,6 +10657,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "远程计算机无法为此连接授予许可证。"
+          }
+        }
+      }
+    },
+    "The remote computer could not open the program." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ordenador remoto no pudo abrir el programa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ordinateur distant n’a pas pu ouvrir le programme."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il computer remoto non ha potuto aprire il programma."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リモートコンピュータはプログラムを開けませんでした。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O computador remoto não conseguiu abrir o programa."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённому компьютеру не удалось открыть программу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "远程计算机无法打开该程序。"
+          }
+        }
+      }
+    },
+    "The remote computer could not open the program: its session was locked or still signing in." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ordenador remoto no pudo abrir el programa: su sesión estaba bloqueada o aún se estaba iniciando."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ordinateur distant n’a pas pu ouvrir le programme : sa session était verrouillée ou encore en cours d’ouverture."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il computer remoto non ha potuto aprire il programma: la sua sessione era bloccata o l’accesso era ancora in corso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リモートコンピュータはプログラムを開けませんでした。セッションがロックされていたか、サインインの途中でした。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O computador remoto não conseguiu abrir o programa: a sessão estava bloqueada ou ainda sendo iniciada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённому компьютеру не удалось открыть программу: сеанс был заблокирован или вход ещё не завершился."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "远程计算机无法打开该程序：其会话已锁定或仍在登录。"
           }
         }
       }
@@ -10799,6 +10937,52 @@
         }
       }
     },
+    "The remote computer does not allow this program as a RemoteApp. Its administrator has to publish it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ordenador remoto no permite este programa como RemoteApp. Su administrador tiene que publicarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ordinateur distant n’autorise pas ce programme en tant que RemoteApp. Son administrateur doit le publier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il computer remoto non consente questo programma come RemoteApp. Il suo amministratore deve pubblicarlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リモートコンピュータは、このプログラムをRemoteAppとして許可していません。管理者が公開する必要があります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O computador remoto não permite este programa como RemoteApp. O administrador dele precisa publicá-lo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённый компьютер не разрешает запускать эту программу как RemoteApp. Её должен опубликовать администратор."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "远程计算机不允许将此程序作为 RemoteApp 运行，需要由其管理员发布。"
+          }
+        }
+      }
+    },
     "The remote computer ended the session." : {
       "localizations" : {
         "es" : {
@@ -10887,6 +11071,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "远程计算机没有用于安全连接的证书。"
+          }
+        }
+      }
+    },
+    "The remote computer has no such program. Check its path, or the alias it is published under." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ordenador remoto no tiene ese programa. Comprueba su ruta o el alias con el que está publicado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ordinateur distant n’a pas ce programme. Vérifiez son chemin ou l’alias sous lequel il est publié."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il computer remoto non ha questo programma. Controlla il percorso o l’alias con cui è pubblicato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リモートコンピュータにこのプログラムはありません。パス、または公開されているエイリアスを確認してください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O computador remoto não tem esse programa. Verifique o caminho ou o alias com que ele foi publicado."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На удалённом компьютере нет такой программы. Проверьте путь к ней или псевдоним, под которым она опубликована."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "远程计算机上没有此程序。请检查其路径或发布时使用的别名。"
           }
         }
       }
