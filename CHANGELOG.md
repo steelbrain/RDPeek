@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-RDPKit 0.11.0.
+Shared folders, single programs as RemoteApps and the App Sandbox, on
+RDPKit 0.11.1.
 
 ### Security
 
