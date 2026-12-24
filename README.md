@@ -34,7 +34,8 @@ lightweight, and Mac-first.
   memory for the current run only), and sessions that need a password
   ask with an in-window sign-in instead of failing
 - **Sandboxed** — RDPeek runs in the App Sandbox with outgoing network
-  access only, and reaches just the files you copy to the clipboard
+  access only, and reaches just the files you copy to the clipboard and
+  the folders you share with a PC
 - **Stats for Nerds** — a full protocol and rendering diagnostics window,
   plus an in-session performance overlay chip
 

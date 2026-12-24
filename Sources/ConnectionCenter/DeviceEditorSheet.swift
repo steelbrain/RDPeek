@@ -135,7 +135,7 @@ struct DeviceEditorSheet: View {
             let drives = SharedFolder.drives(for: sharedFolders)
             ForEach(Array(zip(sharedFolders, drives)), id: \.0.id) { folder, drive in
                 SharedFolderRow(folder: folder, driveName: drive.name) {
-                    sharedFolders.removeAll { $0 == folder }
+                    sharedFolders.removeAll { $0.id == folder.id }
                 }
             }
             Button("Share a Folder…") {
@@ -180,8 +180,17 @@ struct DeviceEditorSheet: View {
     private func addSharedFolders(_ result: Result<[URL], any Error>) {
         switch result {
         case let .success(urls):
-            for folder in urls.map(SharedFolder.init(url:)) where sharedFolders.contains(folder) == false {
-                sharedFolders.append(folder)
+            do {
+                for folder in try urls.map(SharedFolder.init(chosen:)) {
+                    // Choosing one again renews the access to it.
+                    if let index = sharedFolders.firstIndex(where: { $0.id == folder.id }) {
+                        sharedFolders[index] = folder
+                    } else {
+                        sharedFolders.append(folder)
+                    }
+                }
+            } catch {
+                validationMessage = error.localizedDescription
             }
         case let .failure(error):
             validationMessage = error.localizedDescription

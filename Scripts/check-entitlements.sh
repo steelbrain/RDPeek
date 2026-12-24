@@ -1,10 +1,13 @@
 #!/bin/sh
 # Fails unless the signed app at $1 has exactly the entitlements below, so
 # one is never gained or lost unnoticed. A debug build signed by Xcode also
-# has get-task-allow, which lets a debugger attach.
+# has get-task-allow, which lets a debugger attach. Check it after a build:
+# `xcodebuild test` signs the app with entitlements for the test runner.
 set -eu
 
 expected="com.apple.security.app-sandbox
+com.apple.security.files.bookmarks.app-scope
+com.apple.security.files.user-selected.read-write
 com.apple.security.network.client"
 
 actual=$(codesign --display --entitlements - --xml "$1" 2>/dev/null |

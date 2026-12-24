@@ -6,6 +6,10 @@ import RDPKit
 struct SharedFolder: Codable, Equatable, Hashable, Identifiable, Sendable {
     /// The folder's absolute path.
     var path: String
+    /// Keeps the access to the folder that choosing it gave the app, which
+    /// the App Sandbox otherwise ends when the app quits. Without one, a
+    /// sandboxed app can't open the folder.
+    var bookmark: Data?
 
     init(path: String) {
         self.path = path
@@ -19,6 +23,18 @@ struct SharedFolder: Codable, Equatable, Hashable, Identifiable, Sendable {
         }
     }
 
+    /// The folder the user chose in the open panel, with the access to it.
+    init(chosen url: URL) throws {
+        self.init(url: url)
+        let isAccessing = url.startAccessingSecurityScopedResource()
+        defer {
+            if isAccessing {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        bookmark = try url.bookmarkData(options: .withSecurityScope)
+    }
+
     var id: String {
         path
     }
@@ -29,8 +45,24 @@ struct SharedFolder: Codable, Equatable, Hashable, Identifiable, Sendable {
 
     /// The path as macOS shows it, the home folder as `~`.
     var displayPath: String {
-        (path as NSString).abbreviatingWithTildeInPath
+        displayPath(home: Self.userHome)
     }
+
+    func displayPath(home: String) -> String {
+        if path == home {
+            return "~"
+        }
+        return path.hasPrefix(home + "/") ? "~" + path.dropFirst(home.count) : path
+    }
+
+    /// The user's home folder. In the App Sandbox, Foundation's is the
+    /// app's container.
+    private static let userHome: String = {
+        guard let home = getpwuid(getuid())?.pointee.pw_dir else {
+            return NSHomeDirectory()
+        }
+        return String(cString: home)
+    }()
 
     /// The drives a session shares the folders as, each under a name of its
     /// own, in the folders' order.
@@ -67,5 +99,43 @@ struct SharedFolder: Codable, Equatable, Hashable, Identifiable, Sendable {
         let driveName = String(characters)
         // The whole disk, or a name with nothing left to read.
         return driveName.allSatisfy { $0 == "_" } ? "Mac" : driveName
+    }
+}
+
+/// The access to folders a session shares, from its start until it is
+/// released. A folder whose bookmark leads elsewhere, as after it was moved,
+/// is not opened: what is shared is what the PC's settings show.
+final class SharedFolderAccess: Sendable {
+    private let urls: [URL]
+
+    init(to folders: [SharedFolder]) {
+        urls = folders.compactMap(Self.startAccessing)
+    }
+
+    deinit {
+        for url in urls {
+            url.stopAccessingSecurityScopedResource()
+        }
+    }
+
+    private static func startAccessing(_ folder: SharedFolder) -> URL? {
+        var isStale = false
+        guard let bookmark = folder.bookmark,
+              // Neither mounts a disk nor asks for its password: a disk
+              // that is not connected is reported as a missing folder.
+              let url = try? URL(
+                  resolvingBookmarkData: bookmark,
+                  options: [.withSecurityScope, .withoutUI, .withoutMounting],
+                  bookmarkDataIsStale: &isStale
+              ),
+              url.startAccessingSecurityScopedResource()
+        else {
+            return nil
+        }
+        guard url.resolvingSymlinksInPath().path == folder.url.resolvingSymlinksInPath().path else {
+            url.stopAccessingSecurityScopedResource()
+            return nil
+        }
+        return url
     }
 }

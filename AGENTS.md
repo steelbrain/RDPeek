@@ -104,6 +104,10 @@ reference implementation.
   without it, in both places. An unsigned build
   (`CODE_SIGNING_ALLOWED=NO`) is not sandboxed, so run a signed one when
   a change touches files, the clipboard, the network or the Keychain.
+  Check the app after `build`, as `test` signs it with entitlements for
+  the test runner. macOS moves the preferences into the container once,
+  the first time a sandboxed build runs, so on a Mac whose RDPeek is not
+  sandboxed yet, give a build you try out another bundle identifier.
 - App icon: the master artwork is `Sources/Resources/AppIcon.svg`
   (excluded from the app bundle); regenerate the asset catalog with
   `Sources/Resources/build-app-icon.sh`. The glyph is a custom path on

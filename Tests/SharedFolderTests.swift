@@ -31,6 +31,33 @@ final class SharedFolderTests: XCTestCase {
         XCTAssertEqual(driveNames("/a/Work_2", "/a/Work", "/b/Work"), ["Work_2", "Work", "Work_3"])
     }
 
+    func testAPathInTheHomeFolderShowsItAsATilde() {
+        func shown(_ path: String) -> String {
+            SharedFolder(path: path).displayPath(home: "/Users/me")
+        }
+        XCTAssertEqual(shown("/Users/me/Shared"), "~/Shared")
+        XCTAssertEqual(shown("/Users/me"), "~")
+        XCTAssertEqual(shown("/Users/meg/Shared"), "/Users/meg/Shared")
+        XCTAssertEqual(shown("/Volumes/Disk"), "/Volumes/Disk")
+    }
+
+    func testAChosenFolderKeepsABookmarkThatIsSavedWithIt() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        defer {
+            try? FileManager.default.removeItem(at: url)
+        }
+        let folder = try SharedFolder(chosen: url)
+        XCTAssertNotNil(folder.bookmark)
+        XCTAssertEqual(folder.id, SharedFolder(url: url).id)
+        XCTAssertEqual(try JSONDecoder().decode(SharedFolder.self, from: JSONEncoder().encode(folder)), folder)
+    }
+
+    func testChoosingAFolderThatIsGoneFails() {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        XCTAssertThrowsError(try SharedFolder(chosen: url))
+    }
+
     func testAFolderHasOneSpelling() {
         let folder = SharedFolder(url: URL(fileURLWithPath: "/Users/me/Shared/", isDirectory: true))
         XCTAssertEqual(folder.path, "/Users/me/Shared")

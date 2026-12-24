@@ -52,9 +52,14 @@ targets:
       path: Generated/RDPeek.entitlements
       # Everything the app may do outside its container. Files the user
       # copies need no entitlement: the pasteboard grants access to them.
-      # Scripts/check-entitlements.sh lists the same keys.
+      # The folders a PC's sessions share are chosen in the open panel,
+      # and a bookmark keeps the access it grants for later launches; the
+      # two files entitlements are for these. Scripts/check-entitlements.sh
+      # lists the same keys.
       properties:
         com.apple.security.app-sandbox: true
+        com.apple.security.files.bookmarks.app-scope: true
+        com.apple.security.files.user-selected.read-write: true
         com.apple.security.network.client: true
     settings:
       base:
