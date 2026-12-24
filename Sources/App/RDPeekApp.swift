@@ -161,6 +161,8 @@ private struct DeviceCommands: Commands {
                     deviceList.addNewDevice()
                 }
                 .keyboardShortcut("n", modifiers: [.command])
+                // Known at launch, and for good.
+                .disabled(deviceList.loadFailed)
 
                 Button("Edit PC…") {
                     if let selectedDevice {

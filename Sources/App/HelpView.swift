@@ -46,8 +46,9 @@ struct HelpView: View {
                         permission prompt — retry automatically. Connecting to a PC that \
                         already has a session focuses its window, and connects again if \
                         that session ended. Changes saved to a PC apply to its open \
-                        window from the next connection, except its Resolution, which \
-                        applies at once.
+                        window from the next connection, except its name, its \
+                        Resolution and “Type with this Mac's keyboard layout”, which \
+                        apply at once.
                         """
                     )
                 }
@@ -243,13 +244,8 @@ struct HelpView: View {
                     .foregroundStyle(.white)
             }
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text("RDPeek Help")
-                    .font(.title.weight(.semibold))
-                Text("Remote desktops, the Mac way.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            }
+            Text("RDPeek Help")
+                .font(.title.weight(.semibold))
         }
     }
 

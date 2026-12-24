@@ -102,11 +102,9 @@ final class SessionHUDModel: ObservableObject {
         }
     }
 
-    /// SessionToastRoot animates the toast in and out. VoiceOver announces
-    /// it, as it is gone before VoiceOver could reach it.
-    func showToast(_ text: String, systemImage: String) {
-        let nextToast = SessionToast(text: text, systemImage: systemImage)
-        toast = nextToast
+    /// Has VoiceOver say what shows without taking the focus: a toast, why
+    /// the sign-in asks again, or why the session ended.
+    func announce(_ text: String) {
         NSAccessibility.post(
             element: NSApp.mainWindow ?? NSApp as Any,
             notification: .announcementRequested,
@@ -115,6 +113,14 @@ final class SessionHUDModel: ObservableObject {
                 .priority: NSAccessibilityPriorityLevel.high.rawValue,
             ]
         )
+    }
+
+    /// SessionToastRoot animates the toast in and out. VoiceOver announces
+    /// it, as it is gone before VoiceOver could reach it.
+    func showToast(_ text: String, systemImage: String) {
+        let nextToast = SessionToast(text: text, systemImage: systemImage)
+        toast = nextToast
+        announce(text)
         toastDismissTask?.cancel()
         toastDismissTask = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: 2_600_000_000)
@@ -567,8 +573,10 @@ private struct SessionCertificateBanner: View {
                 Text(verbatim: notice.message)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(4)
                     .frame(maxWidth: 380, alignment: .leading)
+                    // All of it, however long the language makes it: the
+                    // fingerprint to compare comes last.
+                    .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
             }
 

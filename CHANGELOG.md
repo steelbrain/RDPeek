@@ -28,6 +28,8 @@ RDPKit 0.11.0.
   Desktop's do, no longer gets asked for that session, which it refuses to
   a user who isn't an administrator. Thanks to @mcuelenaere, who fixed it
   in RDPKit.
+- “Network hiccup — retrying” goes away once the server answers. It stayed
+  until the desktop showed.
 - xrdp connections no longer end with "The remote computer sent
   something RDPeek cannot handle." before the desktop shows: RDPKit 0.10.0
   ignores a length field that xrdp fills in for data that isn't
@@ -71,8 +73,28 @@ RDPKit 0.11.0.
   2560 × 1600 AVC444v2 frame at 0.34 ms instead of 0.70 ms on an M5
   Pro. Thanks to @cioxideru, who made the change in RDPKit.
 
+### Connection Center and Settings
+
+- Reopen Now, after choosing another language in Settings, no longer
+  leaves the old RDPeek hanging when a session is open.
+- A PC's card says “Last used 1 sec. ago” rather than “in 0 sec.” right
+  after connecting, and the time goes on counting while the window is
+  open.
+- PCs sort by name as Finder sorts files, so “PC 2” comes before “PC 10”.
+- Search finds a PC by all that its card shows, the port included.
+- Add PC is disabled while the saved PC list can't be read, as the new PC
+  could not be saved.
+- A Resolution choice that only a newer RDPeek knows is kept when this
+  one saves the PC.
+
+### Accessibility
+
+- VoiceOver says why the sign-in asks again and why a session ended.
+
 ### Languages
 
+- The certificate warning shows the whole SHA-256 fingerprint. In French,
+  Italian, Portuguese (Brazil) and Russian its end was cut off.
 - Corrections in every language other than English. Help names the
   keychain prompt's Always Allow button as macOS does in Italian,
   Portuguese (Brazil) and Russian. Italian and Portuguese (Brazil) call

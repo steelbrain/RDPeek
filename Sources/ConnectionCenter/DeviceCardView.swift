@@ -14,6 +14,13 @@ struct DeviceCardView: View {
     @State private var isHovering = false
 
     var body: some View {
+        // "Last used" ages while nothing else redraws the card.
+        TimelineView(.everyMinute) { _ in
+            card
+        }
+    }
+
+    private var card: some View {
         VStack(alignment: .leading, spacing: 0) {
             thumbnail
             details
@@ -177,7 +184,10 @@ struct DeviceCardView: View {
     /// "Last used 5 min. ago", or nil for a PC never connected to.
     private var lastUsedText: String? {
         device.lastConnectedAt.map { lastConnectedAt in
-            let relative = Self.relativeFormatter.localizedString(for: lastConnectedAt, relativeTo: Date())
+            // At least a second ago: the formatter words less as the future,
+            // "in 0 sec.".
+            let now = max(Date(), lastConnectedAt.addingTimeInterval(1))
+            let relative = Self.relativeFormatter.localizedString(for: lastConnectedAt, relativeTo: now)
             return String(localized: "Last used \(relative)")
         }
     }

@@ -6096,6 +6096,98 @@
         }
       }
     },
+    "Password not removed from Keychain: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha eliminado la contraseña del llavero: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe non supprimé du trousseau : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password non rimossa dal portachiavi: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワードをキーチェーンから削除できませんでした：%@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senha não removida das Chaves: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароль не удалён из Связки ключей: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未能从钥匙串中移除密码：%@"
+          }
+        }
+      }
+    },
+    "Password not saved to Keychain: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha guardado la contraseña en el llavero: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe non enregistré dans le trousseau : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password non salvata nel portachiavi: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワードをキーチェーンに保存できませんでした：%@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senha não salva nas Chaves: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароль не сохранён в Связке ключей: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未能将密码保存到钥匙串：%@"
+          }
+        }
+      }
+    },
     "PC" : {
       "localizations" : {
         "es" : {
@@ -6322,98 +6414,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未记住密码：此服务器不会确认登录。请将密码保存在该电脑的设置中。"
-          }
-        }
-      }
-    },
-    "Password not removed from Keychain" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se ha eliminado la contraseña del llavero"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mot de passe non supprimé du trousseau"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Password non rimossa dal portachiavi"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "パスワードをキーチェーンから削除できませんでした"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Senha não removida das Chaves"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пароль не удалён из Связки ключей"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未能从钥匙串中移除密码"
-          }
-        }
-      }
-    },
-    "Password not saved to Keychain" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se ha guardado la contraseña en el llavero"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mot de passe non enregistré dans le trousseau"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Password non salvata nel portachiavi"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "パスワードをキーチェーンに保存できませんでした"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Senha não salva nas Chaves"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пароль не сохранён в Связке ключей"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未能将密码保存到钥匙串"
           }
         }
       }
@@ -7797,52 +7797,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "远程拷贝的内容超过 %@ 个文件"
-          }
-        }
-      }
-    },
-    "Remote desktops, the Mac way." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escritorios remotos al estilo Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Des bureaux distants, à la manière du Mac."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desktop remoti, in stile Mac."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Macらしいリモートデスクトップ。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Áreas de trabalho remotas, do jeito do Mac."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалённые рабочие столы в стиле Mac."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "以 Mac 的方式使用远程桌面。"
           }
         }
       }
@@ -10494,7 +10448,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il computer remoto non può aprire un programma senza la sua scrivania (RemoteApp)."
+            "value" : "Il computer remoto non può aprire un programma senza il suo desktop (RemoteApp)."
           }
         },
         "ja" : {
@@ -12823,48 +12777,48 @@
         }
       }
     },
-    "Transient network failures — like the first-time local-network permission prompt — retry automatically. Connecting to a PC that already has a session focuses its window, and connects again if that session ended. Changes saved to a PC apply to its open window from the next connection, except its Resolution, which applies at once." : {
+    "Transient network failures — like the first-time local-network permission prompt — retry automatically. Connecting to a PC that already has a session focuses its window, and connects again if that session ended. Changes saved to a PC apply to its open window from the next connection, except its name, its Resolution and “Type with this Mac's keyboard layout”, which apply at once." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los fallos de red pasajeros, como la primera solicitud de permiso de red local, se reintentan automáticamente. Al conectarte a un PC que ya tiene una sesión, su ventana pasa al frente, y se vuelve a conectar si esa sesión ha finalizado. Los cambios guardados en un PC se aplican a su ventana abierta a partir de la siguiente conexión, salvo su “Resolución”, que se aplica al instante."
+            "value" : "Los fallos de red pasajeros, como la primera solicitud de permiso de red local, se reintentan automáticamente. Al conectarte a un PC que ya tiene una sesión, su ventana pasa al frente, y se vuelve a conectar si esa sesión ha finalizado. Los cambios guardados en un PC se aplican a su ventana abierta a partir de la siguiente conexión, salvo su nombre, su “Resolución” y “Escribir con la distribución de teclado de este Mac”, que se aplican al instante."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les échecs réseau passagers — comme lors de la première demande d’autorisation d’accès au réseau local — donnent lieu à de nouveaux essais automatiques. Se connecter à un PC qui a déjà une session met sa fenêtre au premier plan, et le reconnecte si cette session est terminée. Les modifications enregistrées pour un PC s’appliquent à sa fenêtre ouverte à partir de la prochaine connexion, sauf son réglage « Résolution », qui s’applique aussitôt."
+            "value" : "Les échecs réseau passagers — comme lors de la première demande d’autorisation d’accès au réseau local — donnent lieu à de nouveaux essais automatiques. Se connecter à un PC qui a déjà une session met sa fenêtre au premier plan, et le reconnecte si cette session est terminée. Les modifications enregistrées pour un PC s’appliquent à sa fenêtre ouverte à partir de la prochaine connexion, sauf son nom et ses réglages « Résolution » et « Saisir avec la disposition de clavier de ce Mac », qui s’appliquent aussitôt."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In caso di errori di rete temporanei, come la prima richiesta di autorizzazione per la rete locale, la connessione viene ritentata automaticamente. Se ti connetti a un PC che ha già una sessione, la sua finestra viene portata in primo piano e, se quella sessione è terminata, RDPeek si riconnette. Le modifiche salvate in un PC si applicano alla sua finestra aperta dalla connessione successiva, tranne “Risoluzione”, che si applica subito."
+            "value" : "In caso di errori di rete temporanei, come la prima richiesta di autorizzazione per la rete locale, la connessione viene ritentata automaticamente. Se ti connetti a un PC che ha già una sessione, la sua finestra viene portata in primo piano e, se quella sessione è terminata, RDPeek si riconnette. Le modifiche salvate in un PC si applicano alla sua finestra aperta dalla connessione successiva, tranne il nome, “Risoluzione” e “Digita con il layout di tastiera di questo Mac”, che si applicano subito."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "初回のローカルネットワークへのアクセス許可を求めるダイアログなど、一時的なネットワークの障害では自動的に再試行します。すでにセッションがあるPCに接続すると、そのウインドウが前面に表示され、そのセッションが終了している場合は再接続します。PCに保存した変更は、開いているウインドウには次回の接続から適用されます。ただし「解像度」はすぐに適用されます。"
+            "value" : "初回のローカルネットワークへのアクセス許可を求めるダイアログなど、一時的なネットワークの障害では自動的に再試行します。すでにセッションがあるPCに接続すると、そのウインドウが前面に表示され、そのセッションが終了している場合は再接続します。PCに保存した変更は、開いているウインドウには次回の接続から適用されます。ただし、名前、「解像度」、「このMacのキーボードレイアウトで入力」はすぐに適用されます。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em falhas temporárias de rede — como o pedido de permissão de rede local da primeira vez —, a conexão é tentada novamente de forma automática. Conectar a um PC que já tem uma sessão coloca a janela dela em foco e conecta novamente se essa sessão tiver terminado. As alterações salvas em um PC se aplicam à janela aberta dele a partir da próxima conexão, exceto a Resolução, que se aplica imediatamente."
+            "value" : "Em falhas temporárias de rede — como o pedido de permissão de rede local da primeira vez —, a conexão é tentada novamente de forma automática. Conectar a um PC que já tem uma sessão coloca a janela dela em foco e conecta novamente se essa sessão tiver terminado. As alterações salvas em um PC se aplicam à janela aberta dele a partir da próxima conexão, exceto o nome, a Resolução e Digitar com o layout de teclado deste Mac, que se aplicam imediatamente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "При временных сбоях сети — например, из-за первого запроса разрешения для локальной сети — подключение автоматически повторяется. Если подключиться к ПК, у которого уже есть сеанс, его окно станет активным, а если этот сеанс завершён, RDPeek подключится снова. Изменения, сохранённые для ПК, применяются в его открытом окне со следующего подключения, кроме параметра «Разрешение», который применяется сразу."
+            "value" : "При временных сбоях сети — например, из-за первого запроса разрешения для локальной сети — подключение автоматически повторяется. Если подключиться к ПК, у которого уже есть сеанс, его окно станет активным, а если этот сеанс завершён, RDPeek подключится снова. Изменения, сохранённые для ПК, применяются в его открытом окне со следующего подключения, кроме имени и параметров «Разрешение» и «Вводить в раскладке клавиатуры этого Mac», которые применяются сразу."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "遇到暂时性的网络故障（例如首次出现的本地网络权限提示）时会自动重试。连接到已有会话的电脑时会切换到其窗口；如果该会话已结束，则会再次连接。保存到电脑的更改会从下次连接起应用到其已打开的窗口，但“分辨率”除外，它会立即应用。"
+            "value" : "遇到暂时性的网络故障（例如首次出现的本地网络权限提示）时会自动重试。连接到已有会话的电脑时会切换到其窗口；如果该会话已结束，则会再次连接。保存到电脑的更改会从下次连接起应用到其已打开的窗口，但名称、“分辨率”和“使用这台 Mac 的键盘布局输入”除外，它们会立即应用。"
           }
         }
       }
@@ -13233,6 +13187,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "用户名"
+          }
+        }
+      }
+    },
+    "While connected, the remote computer can read, change and delete everything in these folders. Windows lists them in File Explorer under This PC. A change applies from the next connection." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante la conexión, el ordenador remoto puede leer, modificar y eliminar todo lo que hay en estas carpetas. Windows las muestra en el Explorador de archivos, en “Este equipo”. Un cambio se aplica a partir de la siguiente conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant la connexion, l’ordinateur distant peut lire, modifier et supprimer tout ce que contiennent ces dossiers. Windows les affiche dans l’Explorateur de fichiers, sous « Ce PC ». Une modification s’applique à partir de la prochaine connexion."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante la connessione, il computer remoto può leggere, modificare ed eliminare tutto il contenuto di queste cartelle. Windows le mostra in Esplora file, sotto “Questo PC”. Una modifica si applica dalla connessione successiva."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続中、リモートコンピュータはこれらのフォルダ内のすべてを読み取り、変更、削除できます。Windowsでは、エクスプローラーの「PC」に表示されます。変更は次回の接続から適用されます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante a conexão, o computador remoto pode ler, alterar e apagar tudo o que há nestas pastas. O Windows as mostra no Explorador de Arquivos, em “Este Computador”. Uma alteração se aplica a partir da próxima conexão."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Во время подключения удалённый компьютер может читать, изменять и удалять всё содержимое этих папок. Windows показывает их в Проводнике, в разделе «Этот компьютер». Изменение применяется со следующего подключения."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接期间，远程计算机可以读取、更改和删除这些文件夹中的所有内容。Windows 会在文件资源管理器的“此电脑”下列出它们。更改从下次连接起生效。"
           }
         }
       }

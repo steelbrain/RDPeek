@@ -27,6 +27,10 @@ final class DeviceListModelTests: XCTestCase {
         XCTAssertNotNil(model.errorMessage)
         XCTAssertEqual(model.unreadableDeviceCount, 0)
         XCTAssertTrue(model.loadFailed)
+
+        // Saving a new PC would fail, so no editor opens for one.
+        model.addNewDevice()
+        XCTAssertNil(model.editorState)
     }
 
     func testInitWithNothingStoredHasNoPCsAndNoFailure() throws {
@@ -93,6 +97,18 @@ final class DeviceListModelTests: XCTestCase {
         XCTAssertEqual(matches("  lab \n"), [lab.id], "Surrounding whitespace is ignored")
         XCTAssertEqual(matches(".example"), [build.id, desk.id, lab.id])
         XCTAssertEqual(matches("nobody"), [])
+    }
+
+    func testFilteredDevicesMatchThePortTheCardShows() throws {
+        var first = makeDevice(name: "First", host: "10.0.1.7", username: "jordan")
+        first.port = 3390
+        let second = makeDevice(name: "Second", host: "10.0.1.7", username: "jordan")
+        let harness = try makeHarness(devices: [first, second])
+
+        harness.model.searchText = "10.0.1.7:3390"
+        XCTAssertEqual(harness.model.filteredDevices.map(\.id), [first.id])
+        harness.model.searchText = "jordan @ 10.0"
+        XCTAssertEqual(harness.model.filteredDevices.map(\.id), [first.id, second.id])
     }
 
     func testFilteredDevicesByRecentPutNewestFirstThenTheRestByName() throws {

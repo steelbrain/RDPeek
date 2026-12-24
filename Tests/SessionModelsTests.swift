@@ -451,10 +451,11 @@ final class SessionModelsTests: XCTestCase {
     func testRDPKitTriesTheConnectAgainAndTheOverlaySaysWhichTry() {
         XCTAssertEqual(SessionConnectRetry.attempts, 3)
         XCTAssertEqual(SessionConnectRetry.delay, 1.3)
-        func detail(_ connectAttempt: Int?, waits: Bool = false) -> String? {
+        func detail(_ connectAttempt: Int?, waits: Bool = false, serverAnswered: Bool = false) -> String? {
             SessionConnectRetry.statusDetail(
                 connectAttempt: connectAttempt,
-                nextConnectAttemptDate: waits ? Date(timeIntervalSinceReferenceDate: 1.3) : nil
+                nextConnectAttemptDate: waits ? Date(timeIntervalSinceReferenceDate: 1.3) : nil,
+                serverAnswered: serverAnswered
             )
         }
         XCTAssertNil(detail(nil))
@@ -465,6 +466,8 @@ final class SessionModelsTests: XCTestCase {
         XCTAssertEqual(detail(2), "Network hiccup — retrying (2 of 3)…")
         XCTAssertEqual(detail(2, waits: true), "Network hiccup — retrying (3 of 3)…")
         XCTAssertEqual(detail(3), "Network hiccup — retrying (3 of 3)…")
+        // The try that connected stays in the report: nothing is retried.
+        XCTAssertNil(detail(2, serverAnswered: true))
     }
 
     func testRedirectTargetFailuresBlameThePassingServerAndTheAppDoesNotRetryThem() {

@@ -64,6 +64,7 @@ struct ConnectionCenterView: View {
                 } label: {
                     Label("Add PC", systemImage: "plus")
                 }
+                .disabled(deviceList.loadFailed)
                 .help("Add a PC (⌘N)")
             }
 

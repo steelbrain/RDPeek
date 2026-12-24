@@ -84,6 +84,11 @@ struct DeviceProfile: Codable, Equatable, Identifiable, Sendable {
         return trimmedName.isEmpty ? identity.displayName : trimmedName
     }
 
+    /// By name, as Finder sorts: “PC 2” comes before “PC 10”.
+    func isListedBefore(_ other: DeviceProfile) -> Bool {
+        displayName.localizedStandardCompare(other.displayName) == .orderedAscending
+    }
+
     var subtitle: String {
         let trimmedUsername = username.trimmingCharacters(in: .whitespacesAndNewlines)
         let target = port == 3389 ? host : "\(host):\(port)"
@@ -216,7 +221,7 @@ struct DeviceProfileStore {
 
     private func sorted(_ devices: [DeviceProfile]) -> [DeviceProfile] {
         devices.sorted { lhs, rhs in
-            lhs.displayName.localizedCaseInsensitiveCompare(rhs.displayName) == .orderedAscending
+            lhs.isListedBefore(rhs)
         }
     }
 }
@@ -229,39 +234,46 @@ struct DeviceProfileStore {
 private struct StoredDevice: Codable {
     /// The element as stored; an empty object for a profile new to the list.
     private let json: JSONValue
+    /// The profile as read from the element; nil for one new to the list, or
+    /// one this version cannot read.
+    private let storedDevice: DeviceProfile?
     /// The profile in the element, or nil when this version cannot read it.
     var device: DeviceProfile?
 
     init(device: DeviceProfile) {
         json = .object([:])
+        storedDevice = nil
         self.device = device
     }
 
     init(from decoder: Decoder) throws {
         json = try JSONValue(from: decoder)
         device = try? DeviceProfile(from: decoder)
+        storedDevice = device
     }
 
     func encode(to encoder: Encoder) throws {
-        guard let device else {
+        guard let device, case let .object(stored) = json else {
             try json.encode(to: encoder)
             return
         }
-        // Both write into the same object: first the keys this version
-        // doesn't know, then the profile's own. A known key the profile now
-        // leaves out, such as a nil date, is dropped rather than kept stale.
-        if case let .object(fields) = json {
-            var container = encoder.container(keyedBy: JSONValue.Key.self)
-            for (key, value) in fields where DeviceProfile.isKnownKey(key) == false {
-                try container.encode(value, forKey: JSONValue.Key(stringValue: key))
-            }
+        var fields = try JSONValue.fields(of: device)
+        let fieldsAsRead = try storedDevice.map(JSONValue.fields(of:)) ?? [:]
+        // The keys this version doesn't know stay, and so does a value of
+        // one it knows that the profile has not changed since: a newer
+        // version's may say more than was read of it, such as a Resolution
+        // mode only that version has. A known key the profile changed to
+        // leave out, such as a mode set back to Default, is dropped rather
+        // than kept stale.
+        for (key, value) in stored where DeviceProfile.isKnownKey(key) == false || fields[key] == fieldsAsRead[key] {
+            fields[key] = value
         }
-        try device.encode(to: encoder)
+        try fields.encode(to: encoder)
     }
 }
 
 /// Any JSON value, decoded and re-encoded without interpretation.
-private enum JSONValue: Codable {
+private enum JSONValue: Codable, Equatable {
     case null
     case bool(Bool)
     case number(Double)
@@ -269,21 +281,9 @@ private enum JSONValue: Codable {
     case array([JSONValue])
     case object([String: JSONValue])
 
-    /// An object key of any name.
-    struct Key: CodingKey {
-        let stringValue: String
-
-        var intValue: Int? {
-            nil
-        }
-
-        init(stringValue: String) {
-            self.stringValue = stringValue
-        }
-
-        init?(intValue _: Int) {
-            nil
-        }
+    /// What `device` is stored as, by key.
+    static func fields(of device: DeviceProfile) throws -> [String: JSONValue] {
+        try JSONDecoder().decode([String: JSONValue].self, from: JSONEncoder().encode(device))
     }
 
     init(from decoder: Decoder) throws {

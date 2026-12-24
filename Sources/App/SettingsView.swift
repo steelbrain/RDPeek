@@ -102,7 +102,14 @@ struct SettingsView: View {
         Task {
             do {
                 _ = try await NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration)
-                NSApp.terminate(nil)
+                // From the run loop, not this task: with a session open,
+                // terminate(_:) waits inside for the app delegate's reply,
+                // which comes on the main queue this task still occupies.
+                RunLoop.main.perform {
+                    MainActor.assumeIsolated {
+                        NSApp.terminate(nil)
+                    }
+                }
             } catch {
                 relaunchFailed = true
             }

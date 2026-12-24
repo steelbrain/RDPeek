@@ -394,6 +394,9 @@ final class SessionViewController: NSViewController {
         if hudModel.phase != nextPhase {
             hudModel.phase = nextPhase
             updateOverlayVisibility(for: nextPhase)
+            if case let .ended(reason) = nextPhase, reason.kind != .cancelled {
+                hudModel.announce(reason.message)
+            }
             startMetricsOverlayLoopIfNeeded()
         }
         hudModel.update(\.connectingStatusDetail, to: nextPhase == .connecting ? connectingStatusDetail : nil)
@@ -470,7 +473,8 @@ final class SessionViewController: NSViewController {
         let connection = isConnecting ? liveReport?.snapshot : nil
         return SessionConnectRetry.statusDetail(
             connectAttempt: connection?.connectAttempt,
-            nextConnectAttemptDate: connection?.nextConnectAttemptDate
+            nextConnectAttemptDate: connection?.nextConnectAttemptDate,
+            serverAnswered: connection?.responseHex != nil
         ) ?? autoRetryReason?.statusDetail
     }
 
@@ -685,6 +689,9 @@ final class SessionViewController: NSViewController {
         didPromptForCredentials = true
         isAwaitingCredentials = true
         render()
+        if let errorMessage {
+            hudModel.announce(errorMessage)
+        }
     }
 
     /// A password the server rejected is offered neither by Reconnect nor,
@@ -1793,11 +1800,12 @@ final class SessionViewController: NSViewController {
                 keychainMayHoldPassword = false
             }
         case let .failure(error):
-            let action = switch request {
-            case .save: String(localized: "Password not saved to Keychain")
-            case .delete: String(localized: "Password not removed from Keychain")
+            let reason = String(describing: error)
+            let text = switch request {
+            case .save: String(localized: "Password not saved to Keychain: \(reason)")
+            case .delete: String(localized: "Password not removed from Keychain: \(reason)")
             }
-            toast("\(action): \(error)", systemImage: "exclamationmark.triangle")
+            toast(text, systemImage: "exclamationmark.triangle")
         }
     }
 }

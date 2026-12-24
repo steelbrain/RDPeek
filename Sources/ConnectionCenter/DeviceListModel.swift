@@ -93,8 +93,7 @@ final class DeviceListModel: ObservableObject {
         if query.isEmpty == false {
             result = result.filter { device in
                 device.displayName.localizedCaseInsensitiveContains(query)
-                    || device.host.localizedCaseInsensitiveContains(query)
-                    || device.username.localizedCaseInsensitiveContains(query)
+                    || device.subtitle.localizedCaseInsensitiveContains(query)
             }
         }
         switch sortOrder {
@@ -110,7 +109,7 @@ final class DeviceListModel: ObservableObject {
                 case (nil, .some):
                     false
                 case (nil, nil):
-                    lhs.displayName.localizedCaseInsensitiveCompare(rhs.displayName) == .orderedAscending
+                    lhs.isListedBefore(rhs)
                 }
             }
         }
@@ -120,8 +119,9 @@ final class DeviceListModel: ObservableObject {
 
     func addNewDevice() {
         // ⌘N stays enabled while the editor is open; replacing the state
-        // would dismiss the sheet and discard the edit in progress.
-        guard editorState == nil else {
+        // would dismiss the sheet and discard the edit in progress. A list
+        // that could not be read takes no new PC: saving it would fail.
+        guard editorState == nil, loadFailed == false else {
             return
         }
         editorState = DeviceEditorState(device: .makeNew(defaults: defaults), isNew: true)

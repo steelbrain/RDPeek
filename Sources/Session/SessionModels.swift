@@ -493,9 +493,11 @@ enum SessionConnectRetry {
     /// What the connecting overlay says while RDPKit tries the connect
     /// again, from the live report: the try under way, `connectAttempt`,
     /// or the next one once RDPKit waits for it (`nextConnectAttemptDate`),
-    /// rather than the one that failed; nothing on the first try.
-    static func statusDetail(connectAttempt: Int?, nextConnectAttemptDate: Date?) -> String? {
-        guard let connectAttempt else {
+    /// rather than the one that failed; nothing on the first try, nor once
+    /// `serverAnswered`, as `connectAttempt` then stays at the try that
+    /// connected.
+    static func statusDetail(connectAttempt: Int?, nextConnectAttemptDate: Date?, serverAnswered: Bool) -> String? {
+        guard let connectAttempt, serverAnswered == false else {
             return nil
         }
         let attempt = nextConnectAttemptDate == nil ? connectAttempt : connectAttempt + 1
