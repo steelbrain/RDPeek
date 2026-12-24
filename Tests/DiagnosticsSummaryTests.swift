@@ -2,6 +2,27 @@ import RDPKit
 import RDPKitAppKit
 import XCTest
 
+final class RemoteAppSummaryTests: XCTestCase {
+    func testItSaysHowTheServerRunsTheProgram() {
+        let configuration = RDPConnectionConfiguration(host: "winbox", credentials: nil)
+        var report = RDPSessionClient().dryRun(configuration: configuration)
+        XCTAssertEqual(remoteAppSummary(report), "none")
+
+        report.rdpRemoteAppEnhanced = true
+        report.rdpRemoteAppServerBuild = 26100
+        report.rdpRemoteAppLaunchResults = [RDPRemoteAppLaunchResult(program: "||WordPad", code: .notInAllowlist)]
+        XCTAssertEqual(
+            remoteAppSummary(report),
+            "a picture for each window, server build 26100\n||WordPad: RAIL_EXEC_E_NOT_IN_ALLOWLIST"
+        )
+
+        report.rdpRemoteAppEnhanced = false
+        report.rdpRemoteAppServerBuild = nil
+        report.rdpRemoteAppLaunchResults = nil
+        XCTAssertEqual(remoteAppSummary(report), "parts of the desktop's picture")
+    }
+}
+
 final class ViewerMetricsSummaryTests: XCTestCase {
     private let start = Date(timeIntervalSinceReferenceDate: 1000)
     private let displayLink = RDPFramePacingState(displayLinkDuration: 1.0 / 120)

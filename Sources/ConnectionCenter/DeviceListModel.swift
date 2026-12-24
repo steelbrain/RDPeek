@@ -216,6 +216,7 @@ final class DeviceListModel: ObservableObject {
         device.name = device.name.trimmingCharacters(in: .whitespacesAndNewlines)
         device.username = device.username.trimmingCharacters(in: .whitespacesAndNewlines)
         device.domain = device.domain.trimmingCharacters(in: .whitespacesAndNewlines)
+        device.remoteApp = try device.remoteApp.validated()
         device.updatedAt = Date()
 
         // Reading first stops an unreadable store before any keychain

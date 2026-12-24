@@ -98,6 +98,7 @@ targets:
       - path: Sources/Storage/KeychainCredentialStore.swift
       - path: Sources/Storage/KeychainQueue.swift
       - path: Sources/Storage/KeychainService.swift
+      - path: Sources/Storage/RemoteAppSettings.swift
       - path: Sources/Storage/SessionQualityMode.swift
       - path: Sources/Storage/SharedFolder.swift
       - path: Sources/Storage/TrustedCertificateStore.swift

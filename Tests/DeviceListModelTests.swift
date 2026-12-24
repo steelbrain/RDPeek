@@ -613,6 +613,27 @@ final class DeviceListModelTests: XCTestCase {
         XCTAssertEqual(harness.model.devices.first?.lastConnectedAt, connectedAt)
     }
 
+    func testSaveOfARemoteAppWithoutAProgramChangesNothing() async throws {
+        let device = makeDevice(rememberPassword: true)
+        let harness = try makeHarness(devices: [device])
+        var edited = device
+        edited.name = "Renamed"
+        edited.remoteApp.isEnabled = true
+
+        await assertSaveThrows(
+            try await harness.model.save(
+                editor: DeviceEditorState(device: device, isNew: false),
+                editedDevice: edited,
+                password: "pw",
+                loadedPassword: nil,
+                hadRememberedPassword: false
+            )
+        )
+        XCTAssertEqual(harness.model.devices, [device])
+        XCTAssertEqual(harness.credentials.savedAccounts, [])
+        XCTAssertEqual(harness.credentials.deletedAccounts, [])
+    }
+
     func testSaveRequiresUsernameAndPasswordToRemember() async throws {
         let device = makeDevice(rememberPassword: true)
         let harness = try makeHarness(devices: [device])

@@ -1769,6 +1769,52 @@
         }
       }
     },
+    "Arguments" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Argumentos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arguments"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Argomenti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "引数"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Argumentos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аргументы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "参数"
+          }
+        }
+      }
+    },
     "Arrow keys" : {
       "localizations" : {
         "es" : {
@@ -4529,6 +4575,52 @@
         }
       }
     },
+    "Enter the program to open, or turn off “Open a program instead of the desktop”." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce el programa que se debe abrir o desactiva “Abrir un programa en lugar del escritorio”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indiquez le programme à ouvrir ou désactivez « Ouvrir un programme au lieu du bureau »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci il programma da aprire o disattiva “Apri un programma invece del desktop”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開くプログラムを入力するか、「デスクトップの代わりにプログラムを開く」をオフにしてください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite o programa a ser aberto ou desative “Abrir um programa em vez da área de trabalho”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Укажите программу или выключите «Открывать программу вместо рабочего стола»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请输入要打开的程序，或关闭“打开程序而不是桌面”。"
+          }
+        }
+      }
+    },
     "Failed" : {
       "localizations" : {
         "es" : {
@@ -6004,6 +6096,52 @@
         }
       }
     },
+    "Open a program instead of the desktop" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir un programa en lugar del escritorio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir un programme au lieu du bureau"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri un programma invece del desktop"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デスクトップの代わりにプログラムを開く"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir um programa em vez da área de trabalho"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывать программу вместо рабочего стола"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开程序而不是桌面"
+          }
+        }
+      }
+    },
     "Optional" : {
       "localizations" : {
         "es" : {
@@ -6693,6 +6831,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按下 ⌘N 或点按“添加电脑”。只有主机为必填项；名称、凭证、剪贴板和音频均为可选项，以后也可以编辑。"
+          }
+        }
+      }
+    },
+    "Program" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programme"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programma"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プログラム"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Программа"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "程序"
           }
         }
       }
@@ -9787,6 +9971,52 @@
         }
       }
     },
+    "Show Session Window" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar ventana de la sesión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la fenêtre de la session"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra finestra della sessione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セッションウインドウを表示"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar Janela da Sessão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать окно сеанса"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示会话窗口"
+          }
+        }
+      }
+    },
     "Showing all displays" : {
       "localizations" : {
         "es" : {
@@ -9829,6 +10059,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在显示所有显示器"
+          }
+        }
+      }
+    },
+    "Shows the program's windows among this Mac's own. Enter its path on the PC, or || and the alias it is published under. Windows opens only programs its administrator has allowed. If the windows are half their size, as with xrdp, set Resolution to Fast." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra las ventanas del programa entre las de este Mac. Introduce su ruta en el PC, o || y el alias con el que está publicado. Windows solo abre programas que su administrador ha permitido. Si las ventanas aparecen a la mitad de su tamaño, como con xrdp, elige “Rápida” en “Resolución”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche les fenêtres du programme parmi celles de ce Mac. Saisissez son chemin sur le PC, ou || suivi de l’alias sous lequel il est publié. Windows n’ouvre que les programmes autorisés par son administrateur. Si les fenêtres ont la moitié de leur taille, comme avec xrdp, réglez « Résolution » sur « Rapide »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra le finestre del programma tra quelle di questo Mac. Inserisci il suo percorso sul PC, oppure || e l’alias con cui è pubblicato. Windows apre solo i programmi consentiti dal suo amministratore. Se le finestre hanno metà delle loro dimensioni, come con xrdp, imposta “Risoluzione” su “Veloce”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プログラムのウインドウを、このMacのウインドウと並べて表示します。PC上のパス、または || に続けて公開時のエイリアスを入力してください。Windowsが開くのは、管理者が許可したプログラムだけです。xrdpのようにウインドウが半分の大きさで表示される場合は、「解像度」を「高速」にしてください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra as janelas do programa entre as deste Mac. Digite o caminho dele no PC, ou || e o alias com que foi publicado. O Windows só abre programas permitidos pelo administrador. Se as janelas aparecerem com metade do tamanho, como no xrdp, defina Resolução como Rápida."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывает окна программы среди окон этого Mac. Введите путь к ней на ПК или || и псевдоним, под которым она опубликована. Windows открывает только программы, разрешённые администратором. Если окна вдвое меньше нужного, как с xrdp, выберите для параметра «Разрешение» значение «Скорость»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将程序的窗口与这台 Mac 自己的窗口一起显示。请输入程序在电脑上的路径，或 || 加上发布时使用的别名。Windows 只会打开其管理员允许的程序。如果窗口只有一半大小（例如使用 xrdp 时），请将“分辨率”设为“快速”。"
           }
         }
       }
@@ -10661,6 +10937,52 @@
         }
       }
     },
+    "The program, its arguments or its working directory is too long. A path can have 260 characters, and the arguments 8000." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El programa, sus argumentos o su directorio de trabajo son demasiado largos. Una ruta puede tener 260 caracteres y los argumentos, 8000."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le programme, ses arguments ou son répertoire de travail sont trop longs. Un chemin peut compter 260 caractères et les arguments, 8000."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il programma, i suoi argomenti o la sua directory di lavoro sono troppo lunghi. Un percorso può avere 260 caratteri e gli argomenti 8000."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プログラム、引数、または作業ディレクトリが長すぎます。パスは260文字まで、引数は8000文字までです。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O programa, os argumentos ou o diretório de trabalho são longos demais. Um caminho pode ter 260 caracteres, e os argumentos, 8000."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком длинный путь к программе, аргументы или рабочий каталог. Путь может содержать до 260 символов, а аргументы — до 8000."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "程序、参数或工作目录过长。路径最多可包含 260 个字符，参数最多可包含 8000 个字符。"
+          }
+        }
+      }
+    },
     "The remote computer cannot open a program without its desktop (RemoteApp)." : {
       "localizations" : {
         "es" : {
@@ -11301,6 +11623,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "远程计算机上没有此程序。请检查其路径或发布时使用的别名。"
+          }
+        }
+      }
+    },
+    "The remote computer has sent no picture of this window. Minimize it and bring it back to get one." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El ordenador remoto no ha enviado ninguna imagen de esta ventana. Minimízala y vuelve a mostrarla para obtenerla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’ordinateur distant n’a envoyé aucune image de cette fenêtre. Réduisez-la puis réaffichez-la pour en obtenir une."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il computer remoto non ha inviato alcuna immagine di questa finestra. Contraila e riaprila per ottenerla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リモートコンピュータからこのウインドウの画像が送信されていません。いったんしまってから元に戻すと表示されます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O computador remoto não enviou nenhuma imagem desta janela. Minimize-a e traga-a de volta para obter uma."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённый компьютер не прислал изображение этого окна. Сверните его и разверните снова, чтобы получить изображение."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "远程计算机没有发送此窗口的画面。将其最小化后再恢复即可获取。"
           }
         }
       }
@@ -13605,6 +13973,52 @@
         }
       }
     },
+    "Working Directory" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directorio de trabajo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Répertoire de travail"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directory di lavoro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作業ディレクトリ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diretório de Trabalho"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рабочий каталог"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工作目录"
+          }
+        }
+      }
+    },
     "You signed out of the remote computer." : {
       "localizations" : {
         "es" : {
@@ -13880,6 +14294,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@”未响应。请检查主机名和端口，并确保没有防火墙阻止该连接。"
+          }
+        }
+      }
+    },
+    "“%@” has no window open. The session ends if none opens soon." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” no tiene ninguna ventana abierta. La sesión finaliza si no se abre ninguna pronto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » n’a aucune fenêtre ouverte. La session se termine si aucune ne s’ouvre bientôt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” non ha finestre aperte. La sessione termina se non se ne apre una a breve."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」の開いているウインドウはありません。まもなく開かない場合、セッションは終了します。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” não tem nenhuma janela aberta. A sessão termina se nenhuma for aberta em breve."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У программы «%@» нет открытых окон. Если в ближайшее время ни одно не откроется, сеанс завершится."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”没有打开的窗口。如果短时间内没有窗口打开，会话将结束。"
+          }
+        }
+      }
+    },
+    "“%@” is open in windows of its own. Closing this window leaves it open." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” está abierto en sus propias ventanas. Al cerrar esta ventana, sigue abierto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » est ouvert dans ses propres fenêtres. Fermer cette fenêtre le laisse ouvert."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” è aperto in finestre proprie. Se chiudi questa finestra, resta aperto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」は独自のウインドウで開いています。このウインドウを閉じても開いたままです。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” está aberto em janelas próprias. Fechar esta janela o mantém aberto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Программа «%@» открыта в собственных окнах. Если закрыть это окно, она останется открытой."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”已在其自己的窗口中打开。关闭此窗口后，它仍会保持打开。"
           }
         }
       }
@@ -14524,6 +15030,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@”在连接建立之前停止了响应；它可能已达到连接数上限，或者防火墙可能阻止了远程桌面。"
+          }
+        }
+      }
+    },
+    "“Open a program instead of the desktop”, in a PC's settings, shows one program's windows among this Mac's own (RemoteApp). The session's window comes back when the PC needs you at its desktop, such as to sign in or unlock it, and otherwise with Show Session Window in the Session menu. The session ends shortly after the program's last window closes. The Resolution it starts with stays until the next connection." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Abrir un programa en lugar del escritorio”, en los ajustes de un PC, muestra las ventanas de un solo programa entre las de este Mac (RemoteApp). La ventana de la sesión vuelve cuando el PC te necesita en su escritorio, por ejemplo para iniciar sesión o desbloquearlo, y también con “Mostrar ventana de la sesión” en el menú “Sesión”. La sesión finaliza poco después de cerrarse la última ventana del programa. La “Resolución” con la que empieza se mantiene hasta la siguiente conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Ouvrir un programme au lieu du bureau », dans les réglages d’un PC, affiche les fenêtres d’un seul programme parmi celles de ce Mac (RemoteApp). La fenêtre de la session revient quand le PC a besoin de vous sur son bureau, par exemple pour vous identifier ou le déverrouiller, et sinon avec « Afficher la fenêtre de la session » dans le menu Session. La session se termine peu après la fermeture de la dernière fenêtre du programme. La « Résolution » avec laquelle elle commence reste la même jusqu’à la prochaine connexion."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Apri un programma invece del desktop”, nelle impostazioni di un PC, mostra le finestre di un solo programma tra quelle di questo Mac (RemoteApp). La finestra della sessione ritorna quando il PC ha bisogno di te sul suo desktop, ad esempio per accedere o sbloccarlo, oppure con “Mostra finestra della sessione” nel menu Sessione. La sessione termina poco dopo la chiusura dell’ultima finestra del programma. La “Risoluzione” con cui inizia resta fino alla connessione successiva."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PCの設定にある「デスクトップの代わりにプログラムを開く」では、1つのプログラムのウインドウをこのMacのウインドウと並べて表示します（RemoteApp）。サインインやロック解除など、PCのデスクトップでの操作が必要なときはセッションのウインドウが戻ります。それ以外のときは、「セッション」メニューの「セッションウインドウを表示」で表示できます。プログラムの最後のウインドウが閉じると、まもなくセッションは終了します。開始時の「解像度」は次回の接続まで変わりません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Abrir um programa em vez da área de trabalho”, nos ajustes de um PC, mostra as janelas de um único programa entre as deste Mac (RemoteApp). A janela da sessão volta quando o PC precisa de você na área de trabalho dele, como para iniciar a sessão ou desbloqueá-lo, e também com Mostrar Janela da Sessão no menu Sessão. A sessão termina pouco depois que a última janela do programa é fechada. A Resolução com que ela começa permanece até a próxima conexão."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Открывать программу вместо рабочего стола» в настройках ПК показывает окна одной программы среди окон этого Mac (RemoteApp). Окно сеанса возвращается, когда ПК требует вашего участия на рабочем столе, например для входа или разблокировки, а в остальное время — по команде «Показать окно сеанса» в меню «Сеанс». Сеанс завершается вскоре после закрытия последнего окна программы. «Разрешение», с которым он начался, действует до следующего подключения."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "电脑设置中的“打开程序而不是桌面”会将单个程序的窗口与这台 Mac 自己的窗口一起显示（RemoteApp）。当电脑需要你在其桌面上操作（例如登录或解锁）时，会话窗口会重新出现；其他时候可以使用“会话”菜单中的“显示会话窗口”。程序的最后一个窗口关闭后不久，会话就会结束。会话开始时的“分辨率”会保持到下次连接。"
           }
         }
       }

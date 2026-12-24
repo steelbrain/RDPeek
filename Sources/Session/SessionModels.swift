@@ -27,6 +27,9 @@ struct RDPConnectionDraft: Equatable, Sendable {
     var usesMacLayoutForText: Bool
     /// The folders of this Mac the session shares.
     var sharedFolders: [SharedFolder]
+    /// The program the session opens in place of the desktop, when turned
+    /// on.
+    var remoteApp: RemoteAppSettings
     var rememberPassword: Bool
 
     /// The password stays empty: the session finds it, or asks for it.
@@ -45,6 +48,7 @@ struct RDPConnectionDraft: Equatable, Sendable {
         qualityMode = device.qualityMode
         usesMacLayoutForText = device.usesMacLayoutForText
         sharedFolders = device.sharedFolders
+        remoteApp = device.remoteApp
         rememberPassword = device.rememberPassword
     }
 
@@ -93,6 +97,7 @@ struct RDPConnectionDraft: Equatable, Sendable {
         follow(\.qualityMode)
         follow(\.usesMacLayoutForText)
         follow(\.sharedFolders)
+        follow(\.remoteApp)
         follow(\.rememberPassword)
         if saved.identity.hasSameConnectionIdentity(as: previous.identity) == false,
            next.identity.hasSameConnectionIdentity(as: saved.identity)
@@ -517,17 +522,21 @@ extension RDPConnectionConfiguration {
     /// handlers it runs the session with, for the certificate, the client
     /// license, the clipboard and audio. `legacyCredSSP` accepts an
     /// outdated CredSSP, for the attempt the user agreed to only.
-    /// `computerName` is the Mac's, or nil when it has none.
+    /// `computerName` is the Mac's, or nil when it has none. `scaleFactors`
+    /// are the desktop's: 100% but for a `remoteApp`, whose windows are laid
+    /// out at the screen's scale from the start.
     static func sessionAttempt(
         target: RDPConnectionTarget,
         credentials: RDPCredentials?,
         timeoutSeconds: Int,
         hideCertificateWarnings: Bool,
         desktopSize: RDPDesktopSize,
+        scaleFactors: RDPDisplayScaleFactors = RDPDisplayScaleFactors(backingScaleFactor: 1),
         keyboard: RDPKeyboard,
         audioPlaybackEnabled: Bool,
         legacyCredSSP: Bool,
         sharedFolders: [SharedFolder],
+        remoteApp: RDPRemoteApp?,
         computerName: String?
     ) -> RDPConnectionConfiguration {
         var configuration = RDPConnectionConfiguration(
@@ -566,9 +575,11 @@ extension RDPConnectionConfiguration {
             sharedDrives: SharedFolder.drives(for: sharedFolders),
             // Servers list the session, and count per-device licenses, under
             // the Mac's name; RDPKit cuts it to 15 characters.
-            clientName: computerName ?? "RDPeek"
+            clientName: computerName ?? "RDPeek",
+            remoteApp: remoteApp
         )
         configuration.keyboard = keyboard
+        configuration.scaleFactors = scaleFactors
         // While macOS asks to allow local network access, the first
         // connection into the local network fails as unreachable.
         configuration.connectAttempts = SessionConnectRetry.attempts

@@ -120,6 +120,17 @@ struct HelpView: View {
                     )
                     HelpBody(
                         """
+                        “Open a program instead of the desktop”, in a PC's settings, \
+                        shows one program's windows among this Mac's own (RemoteApp). \
+                        The session's window comes back when the PC needs you at its \
+                        desktop, such as to sign in or unlock it, and otherwise with \
+                        Show Session Window in the Session menu. The session ends \
+                        shortly after the program's last window closes. The Resolution \
+                        it starts with stays until the next connection.
+                        """
+                    )
+                    HelpBody(
+                        """
                         A certificate this Mac does not trust stops the connection \
                         before any credential is sent. Trust and Connect pins that \
                         certificate for that host and port; a different certificate \

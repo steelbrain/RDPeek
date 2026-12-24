@@ -1,4 +1,5 @@
 import AppKit
+import RDPKitAppKit
 import SwiftUI
 
 @main
@@ -78,6 +79,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The longest quitting waits for the sessions' threads to tell their
     /// servers and close the connections; they wait together.
     private static let sessionEndTimeout: TimeInterval = 2
+
+    /// A click on the Dock icon brings back the window of a remote program
+    /// used last when all of them are in the Dock.
+    func applicationShouldHandleReopen(_: NSApplication, hasVisibleWindows _: Bool) -> Bool {
+        RDPRemoteAppWindowsController.shouldHandleReopen()
+    }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         let sessionWindows = sender.windows.compactMap { $0.delegate as? SessionWindowController }
@@ -184,9 +191,9 @@ private struct DeviceCommands: Commands {
     }
 }
 
-/// Session commands target the key window's session controller, so they work
-/// for every open remote desktop window. The menu exists only while a session
-/// window is key.
+/// Session commands target the session with the keyboard, so they work for
+/// every open remote desktop window and the windows of remote programs. The
+/// menu exists only while one of them is key.
 private struct SessionCommands: Commands {
     @ObservedObject var launchStore: SessionLaunchStore
 
@@ -207,7 +214,9 @@ private struct SessionCommands: Commands {
             Button("Disconnect") {
                 sessionController?.cancelConnection()
             }
-            .keyboardShortcut(".", modifiers: [.command])
+            // Not in a program's window, where ⌘. is what one types to
+            // cancel something in the program.
+            .keyboardShortcut(commands.isProgramOpen ? nil : KeyboardShortcut(".", modifiers: [.command]))
             .disabled(commands.canCancel == false)
 
             Divider()
@@ -259,6 +268,16 @@ private struct SessionCommands: Commands {
                 }
             }
 
+            if commands.isProgramOpen {
+                Toggle(
+                    "Show Session Window",
+                    isOn: Binding(
+                        get: { commands.isSessionWindowShown },
+                        set: { sessionController?.setSessionWindowShown($0) }
+                    )
+                )
+            }
+
             Divider()
 
             Toggle(
@@ -277,6 +296,6 @@ private struct SessionCommands: Commands {
     }
 
     private var sessionController: SessionViewController? {
-        NSApp.keyWindow?.contentViewController as? SessionViewController
+        launchStore.keySession
     }
 }

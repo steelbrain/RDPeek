@@ -3,23 +3,31 @@ import AppKit
 /// Frame placement for a session window, kept off the window controller so
 /// it can be unit-tested without building the session stack.
 enum SessionWindowPlacement {
+    /// `fillsScreen` is false for a PC that opens a program: its windows
+    /// take the place of this one.
     @MainActor
-    static func applyInitialFrame(to window: NSWindow, preferredScreen: NSScreen?) {
+    static func applyInitialFrame(to window: NSWindow, preferredScreen: NSScreen?, fillsScreen: Bool) {
         applyInitialFrame(
             to: window,
-            visibleFrame: (preferredScreen ?? NSScreen.main)?.visibleFrame
+            visibleFrame: (preferredScreen ?? NSScreen.main)?.visibleFrame,
+            fillsScreen: fillsScreen
         )
     }
 
     @MainActor
-    static func applyInitialFrame(to window: NSWindow, visibleFrame: NSRect?) {
+    static func applyInitialFrame(to window: NSWindow, visibleFrame: NSRect?, fillsScreen: Bool = true) {
         guard let visibleFrame else {
             window.setContentSize(NSSize(width: 1280, height: 820))
             window.center()
             return
         }
 
-        window.setFrame(visibleFrame, display: false)
+        window.setFrame(
+            fillsScreen
+                ? visibleFrame
+                : visibleFrame.insetBy(dx: visibleFrame.width / 6, dy: visibleFrame.height / 6),
+            display: false
+        )
     }
 }
 
@@ -38,16 +46,5 @@ struct SessionWindowFirstShowGuard {
         }
         hasShownWindow = true
         return true
-    }
-}
-
-/// Close-time decision for the key session's published menu state: the
-/// traffic-light close button works on background windows without making
-/// them key, so only a key window may clear it — otherwise closing window B
-/// would kill the Session menu for the still-key window A.
-enum SessionWindowKeyFlagPolicy {
-    @MainActor
-    static func shouldClearOnClose(of window: NSWindow?) -> Bool {
-        window?.isKeyWindow == true
     }
 }

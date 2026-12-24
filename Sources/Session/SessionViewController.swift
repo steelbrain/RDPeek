@@ -125,6 +125,12 @@ final class SessionViewController: NSViewController {
     private var clipboardPollingTask: Task<Void, Never>?
     private var overlayVisibilityTask: Task<Void, Never>?
     private var didClose = false
+    /// The windows of the program the PC opens in place of its desktop,
+    /// made anew for each attempt; nil for an attempt that shows the
+    /// desktop. While they show, this window is hidden, and it comes back
+    /// for a sign-in screen, a lock or an administrator prompt on the
+    /// server, and once the session ends.
+    private var remoteAppWindows: RDPRemoteAppWindowsController?
 
     private let canvasView = RemoteDesktopCanvasNSView()
     /// Shows the first frame of a session at once and paces the rest to the
@@ -214,6 +220,8 @@ final class SessionViewController: NSViewController {
         }
         qualityModeObserver = nil
         launchStore?.unregisterDiagnostics(for: sessionID)
+        // This window stays closed as the program's windows go.
+        remoteAppWindows?.sessionWindow = nil
         cancelConnection(shouldRecordCancellation: false)
     }
 
@@ -363,10 +371,14 @@ final class SessionViewController: NSViewController {
         canvasView.update(
             frame: previewFrame,
             visibleRects: displaySelection.visibleRects(in: displayLayout),
-            hasPresentedFrame: hasPresentedFrame,
+            // The program's own windows take the input while they show.
+            hasPresentedFrame: hasPresentedFrame && openProgram == nil,
             inputSession: inputSession
         )
         canvasView.usesMacLayoutForText = draft.usesMacLayoutForText
+        if let remoteAppWindows, remoteAppWindows.usesMacLayoutForText != draft.usesMacLayoutForText {
+            remoteAppWindows.usesMacLayoutForText = draft.usesMacLayoutForText
+        }
 
         hudModel.update(\.deviceName, to: draft.displayName)
         hudModel.update(\.hostLabel, to: draft.hostLabel)
@@ -431,17 +443,19 @@ final class SessionViewController: NSViewController {
     }
 
     /// Pushes this session's menu-relevant state to the launch store while
-    /// its window is key, so the Session menu enables and titles its items
-    /// from live state.
+    /// its window, or one of its program's, is key, so the Session menu
+    /// enables and titles its items from live state.
     func publishSessionCommandStateIfKey() {
         publishSessionCommandStateIfKey(sessionCommandState)
     }
 
     private func publishSessionCommandStateIfKey(_ commands: SessionCommandState) {
-        guard didClose == false, view.window?.isKeyWindow == true else {
+        guard didClose == false,
+              view.window?.isKeyWindow == true || remoteAppWindows?.hasKeyWindow == true
+        else {
             return
         }
-        launchStore?.updateKeySessionCommands(commands)
+        launchStore?.publishKeySession(self, commands: commands)
     }
 
     private var sessionCommandState: SessionCommandState {
@@ -450,7 +464,7 @@ final class SessionViewController: NSViewController {
             isResolvingStoredCredentials: isResolvingStoredCredentials,
             isAutoRetryPending: isAutoRetryPending,
             isAwaitingCredentials: isAwaitingCredentials,
-            hasFrame: previewFrame != nil,
+            hasFrame: previewFrame != nil || openProgram != nil,
             hasReport: report != nil,
             hasEndReason: sessionEndReason != nil,
             hostIsEmpty: draft.host.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
@@ -463,7 +477,10 @@ final class SessionViewController: NSViewController {
             reportedMonitors: displayControl.serverMonitors,
             displayLayout: displayLayout,
             displaySelection: displaySelection,
-            isMetricsOverlayVisible: isMetricsOverlayVisible
+            isMetricsOverlayVisible: isMetricsOverlayVisible,
+            opensProgram: isConnecting && remoteAppWindows != nil,
+            openProgram: openProgram,
+            isSessionWindowRequested: remoteAppWindows?.isSessionWindowRequested == true
         )
     }
 
@@ -483,6 +500,9 @@ final class SessionViewController: NSViewController {
     private var currentPhase: SessionPhase {
         if isAwaitingCredentials {
             return .credentials
+        }
+        if let openProgram {
+            return .program(openProgram)
         }
         if isConnecting, hasPresentedFrame {
             return .active
@@ -886,11 +906,11 @@ final class SessionViewController: NSViewController {
         // Only the attempt Connect Anyway leads to accepts an outdated
         // CredSSP, and it is not retried; starting forgets that agreement.
         let acceptsLegacyCredSSP = legacyCredSSPConsent.connect(to: target)
-        let desktopSize = initialDesktopSize()
+        let programDesktop = prepareRemoteAppWindows()
         let configuration = makeConnectionConfiguration(
             target: target,
             credentials: credentials,
-            desktopSize: desktopSize,
+            programDesktop: programDesktop,
             legacyCredSSP: acceptsLegacyCredSSP
         )
         recordSentSettings(configuration)
@@ -934,12 +954,14 @@ final class SessionViewController: NSViewController {
         certificateRefusal = nil
     }
 
-    /// `legacyCredSSP` accepts an outdated CredSSP, for the attempt the
-    /// user agreed to only.
+    /// `programDesktop` is the desktop the program's windows are laid out
+    /// for, or nil for a session that shows the desktop. `legacyCredSSP`
+    /// accepts an outdated CredSSP, for the attempt the user agreed to
+    /// only.
     private func makeConnectionConfiguration(
         target: RDPConnectionTarget,
         credentials: RDPCredentials?,
-        desktopSize: RDPDesktopSize,
+        programDesktop: RDPDisplayRequest?,
         legacyCredSSP: Bool
     ) -> RDPConnectionConfiguration {
         // Announce the Mac's keyboard layout, and a Japanese keyboard's type
@@ -948,17 +970,20 @@ final class SessionViewController: NSViewController {
         // by the keyboard this session announced.
         let keyboard = RDPMacKeyboardLayout.current()
         canvasView.keyboard = keyboard
+        remoteAppWindows?.keyboard = keyboard
         connectionRequestsAudio = audioPlaybackEnabled
         return .sessionAttempt(
             target: target,
             credentials: credentials,
             timeoutSeconds: draft.timeoutSeconds,
             hideCertificateWarnings: draft.hideCertificateWarnings,
-            desktopSize: desktopSize,
+            desktopSize: programDesktop.map(RDPDesktopSize.init) ?? initialDesktopSize(),
+            scaleFactors: programDesktop?.scaleFactors ?? RDPDisplayScaleFactors(backingScaleFactor: 1),
             keyboard: keyboard,
             audioPlaybackEnabled: audioPlaybackEnabled,
             legacyCredSSP: legacyCredSSP,
             sharedFolders: draft.sharedFolders,
+            remoteApp: remoteAppWindows == nil ? nil : draft.remoteApp.launch,
             computerName: SCDynamicStoreCopyComputerName(nil, nil) as String?
         )
     }
@@ -997,6 +1022,9 @@ final class SessionViewController: NSViewController {
                         force: shouldForceMetricsSnapshot,
                         at: decodedAt
                     )
+                    // A program's windows show frames of their own, or
+                    // their parts of the desktop's.
+                    controller.remoteAppWindows?.present(presentation)
                     // The presenter renders for a frame it shows that
                     // changes what the window shows.
                     let skipChangedMetrics = controller.presentDecodedFrame(presentation)
@@ -1029,6 +1057,7 @@ final class SessionViewController: NSViewController {
                 // Ahead of the first frame, and of each whose layout
                 // changed, also one that fails to decode.
                 onServerLayout: { [weak self] layout in
+                    self?.remoteAppWindows?.updateLayout(layout)
                     self?.followServerLayout(layout)
                 },
                 // Not called for a session the window cancelled, or whose
@@ -1060,6 +1089,16 @@ final class SessionViewController: NSViewController {
                 onDisplayControlReady: { session in
                     recipient.deliver { controller in
                         controller.displayControlReady(session)
+                    }
+                },
+                onRemoteAppReady: { session in
+                    recipient.deliver { controller in
+                        controller.remoteAppWindows?.attach(session)
+                    }
+                },
+                onRemoteAppEvent: { event in
+                    recipient.deliver { controller in
+                        controller.remoteAppWindows?.handle(event)
                     }
                 },
                 onClipboardReady: { session in
@@ -1157,6 +1196,7 @@ final class SessionViewController: NSViewController {
     private func sessionActivated(_ session: RDPInputSession) {
         let context = session.connectionContext
         inputSession = session
+        remoteAppWindows?.inputSession = session
         // Display Control from before a redirection has ended with its
         // connection.
         if displayControl.dropSessionIfEnded() {
@@ -1193,6 +1233,12 @@ final class SessionViewController: NSViewController {
     private func finishConnection(_ finishedReport: RDPConnectionReport, configuration: RDPConnectionConfiguration) {
         framePresenter.flush()
         publishRenderMetricsSnapshotIfNeeded(force: true)
+        if finishedReport.failure == nil, remoteAppWindows?.phase == .noWindow {
+            // The program's last window had closed, and the server ended
+            // the session for it: there is nothing left to say.
+            view.window?.close()
+            return
+        }
         let outcome = attemptBudget.outcome(after: finishedReport, host: configuration.host)
         attemptBudget.record(outcome)
         // Offered for the server the report's connection went to, which is
@@ -1279,6 +1325,7 @@ final class SessionViewController: NSViewController {
         cancelPendingDisplayResize()
         displayControl = SessionDisplayControl()
         inputSession = nil
+        endRemoteAppWindows()
         clipboard.detach()
         remoteAudioPlayer.reset()
         didReportAudioFailure = false
@@ -1452,7 +1499,8 @@ final class SessionViewController: NSViewController {
     /// this alone, never by what the HUD last showed.
     private var isWindowMatchingInEffect: Bool {
         displayControl.isWindowMatchingInEffect(
-            followsWindowSize: followsWindowSize,
+            // A program's desktop has the screen's size, not this window's.
+            followsWindowSize: followsWindowSize && remoteAppWindows == nil,
             isConnecting: isConnecting,
             hasViewerPixelSize: viewerSurface.pixelSize != nil
         )
@@ -1509,9 +1557,25 @@ final class SessionViewController: NSViewController {
         }
     }
 
+    /// Asks the server for the desktop the program's windows are laid out
+    /// for, unless it is the one asked for last: the screen can change
+    /// before Display Control is ready, and a redirection's target was
+    /// asked for the desktop the connection started with.
+    private func sendProgramDesktop() {
+        guard isConnecting,
+              let request = remoteAppWindows?.desktop,
+              let session = displayControl.session,
+              request.monitorLayout != session.lastSentLayout ?? session.connectLayout
+        else {
+            return
+        }
+        applyDisplayRequestToActiveSession(request)
+    }
+
     private func displayControlReady(_ session: RDPDisplayControlSession) {
         displayControl.ready(session)
         scheduleAutoDisplaySizeUpdate()
+        sendProgramDesktop()
         render()
     }
 
@@ -1534,6 +1598,117 @@ final class SessionViewController: NSViewController {
             cancelPendingDisplayResize()
         }
         render()
+    }
+
+    // MARK: - RemoteApp
+
+    /// The program whose windows show in place of the desktop, or did: one
+    /// the session opened, from its first window on, but for while the
+    /// server needs the user at its desktop.
+    private var openProgram: SessionProgram? {
+        guard isConnecting, let phase = remoteAppWindows?.phase else {
+            return nil
+        }
+        return switch phase {
+        case .windows: SessionProgram(name: draft.remoteApp.name, hasWindow: true)
+        case .noWindow: SessionProgram(name: draft.remoteApp.name, hasWindow: false)
+        case .starting, .desktop: nil
+        }
+    }
+
+    /// Makes the windows' controller for an attempt that opens a program,
+    /// and returns the desktop to connect with: the screen's, at its scale.
+    /// Fast asks for 100%, also for a server that draws no other, as xrdp
+    /// does, whose windows would show at half their size on a Retina
+    /// display. The scale stays for the whole session: Windows leaves
+    /// programs that read it only as they start out of step with a change.
+    private func prepareRemoteAppWindows() -> RDPDisplayRequest? {
+        let window = view.window
+        guard draft.remoteApp.launch != nil, let screen = window?.screen ?? NSScreen.main else {
+            remoteAppWindows = nil
+            window?.collectionBehavior.remove(.fullScreenNone)
+            window?.collectionBehavior.insert(.fullScreenPrimary)
+            return nil
+        }
+        // This window goes once the program's come, which would leave an
+        // empty full screen behind.
+        if window?.styleMask.contains(.fullScreen) == true {
+            window?.toggleFullScreen(nil)
+        }
+        window?.collectionBehavior.remove(.fullScreenPrimary)
+        window?.collectionBehavior.insert(.fullScreenNone)
+
+        // Its windows are windows of the Mac: the menus keep their ⌘
+        // shortcuts, such as Close and Minimize, which go to the server.
+        let windows = RDPRemoteAppWindowsController(untitledWindowTitle: draft.remoteApp.name)
+        windows.sessionWindow = window
+        windows.usesMacLayoutForText = draft.usesMacLayoutForText
+        windows.missingPictureText = String(localized: "The remote computer has sent no picture of this window. Minimize it and bring it back to get one.")
+        windows.onPhaseChange = { [weak self] in
+            guard let self else {
+                return
+            }
+            if openProgram != nil {
+                hasEverPresentedFrame = true
+            }
+            render()
+        }
+        windows.onKeyWindowChange = { [weak self] in
+            self?.programKeyWindowChanged()
+        }
+        windows.onDisplayChange = { [weak self] _ in
+            self?.sendProgramDesktop()
+        }
+        windows.onFinish = { [weak self] in
+            self?.view.window?.close()
+        }
+        remoteAppWindows = windows
+        return windows.show(on: screen, isAtScreenScale: viewerSurface.mode != .fast)
+    }
+
+    /// Closes the program's windows and brings this one back. The
+    /// controller stays until the next attempt: while the app is hidden, it
+    /// brings the window back once it shows again.
+    private func endRemoteAppWindows() {
+        guard let remoteAppWindows else {
+            return
+        }
+        // What the windows do as they close is not the session's news.
+        remoteAppWindows.onPhaseChange = nil
+        remoteAppWindows.onKeyWindowChange = nil
+        remoteAppWindows.onDisplayChange = nil
+        remoteAppWindows.onFinish = nil
+        remoteAppWindows.reset()
+    }
+
+    /// The Session menu is this session's while one of the program's
+    /// windows is key, as while its own is.
+    private func programKeyWindowChanged() {
+        if remoteAppWindows?.hasKeyWindow == true || view.window?.isKeyWindow == true {
+            publishSessionCommandStateIfKey()
+        } else {
+            launchStore?.withdrawKeySession(self)
+        }
+    }
+
+    /// Shows this window beside the program's, or hides it again. Without
+    /// a program open, this window shows anyway.
+    func setSessionWindowShown(_ isShown: Bool) {
+        guard openProgram != nil else {
+            return
+        }
+        remoteAppWindows?.isSessionWindowRequested = isShown
+        render()
+    }
+
+    /// Hides this window when it shows beside the program's; returns
+    /// whether it did.
+    func hidesSessionWindow() -> Bool {
+        guard openProgram?.hasWindow == true, remoteAppWindows?.isSessionWindowRequested == true else {
+            return false
+        }
+        setSessionWindowShown(false)
+        return true
     }
 
     // MARK: - Clipboard

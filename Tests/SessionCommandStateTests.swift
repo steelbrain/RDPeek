@@ -72,6 +72,40 @@ final class SessionCommandStateTests: XCTestCase {
         XCTAssertFalse(state.canCancel)
     }
 
+    // MARK: - RemoteApp
+
+    func testAProgramsDesktopNeitherFollowsTheWindowNorShowsByDisplay() {
+        let state = makeState(
+            isConnecting: true,
+            hasFrame: true,
+            displayLayout: sideBySideLayout(),
+            opensProgram: true
+        )
+        XCTAssertFalse(state.isFollowWindowSizeEnabled)
+        XCTAssertFalse(state.canFollowWindowSize)
+        XCTAssertEqual(state.displays, [])
+    }
+
+    func testTheSessionWindowCanShowOnlyBesideAProgramsWindows() {
+        let starting = makeState(isConnecting: true, opensProgram: true, isSessionWindowRequested: true)
+        XCTAssertFalse(starting.isProgramOpen)
+        XCTAssertFalse(starting.isSessionWindowShown)
+
+        let program = SessionProgram(name: "WordPad", hasWindow: true)
+        let open = makeState(isConnecting: true, opensProgram: true, openProgram: program)
+        XCTAssertTrue(open.isProgramOpen)
+        XCTAssertFalse(open.isSessionWindowShown)
+        XCTAssertTrue(makeState(
+            isConnecting: true,
+            opensProgram: true,
+            openProgram: program,
+            isSessionWindowRequested: true
+        ).isSessionWindowShown)
+
+        let closed = SessionProgram(name: "WordPad", hasWindow: false)
+        XCTAssertFalse(makeState(isConnecting: true, opensProgram: true, openProgram: closed).isProgramOpen)
+    }
+
     // MARK: - Invariant
 
     func testEveryPhaseOffersAWayForward() {
@@ -102,7 +136,10 @@ final class SessionCommandStateTests: XCTestCase {
                 reportedMonitors: [],
                 displayLayout: RemoteDisplayLayout(frameSize: .zero, monitors: []),
                 displaySelection: .all,
-                isMetricsOverlayVisible: false
+                isMetricsOverlayVisible: false,
+                opensProgram: false,
+                openProgram: nil,
+                isSessionWindowRequested: false
             )
             let isIdle = !isConnecting && !isResolving && !isAutoRetryPending
             XCTAssertTrue(
@@ -288,7 +325,10 @@ final class SessionCommandStateTests: XCTestCase {
         followsWindowSize: Bool = SessionDisplayControlPolicy.followsWindowSizeByDefault,
         reportedMonitors: [RDPRemoteMonitor] = [],
         displayLayout: RemoteDisplayLayout = RemoteDisplayLayout(frameSize: .zero, monitors: []),
-        isMetricsOverlayVisible: Bool = false
+        isMetricsOverlayVisible: Bool = false,
+        opensProgram: Bool = false,
+        openProgram: SessionProgram? = nil,
+        isSessionWindowRequested: Bool = false
     ) -> SessionCommandState {
         SessionCommandState.make(
             isConnecting: isConnecting,
@@ -308,7 +348,10 @@ final class SessionCommandStateTests: XCTestCase {
             reportedMonitors: reportedMonitors,
             displayLayout: displayLayout,
             displaySelection: .all,
-            isMetricsOverlayVisible: isMetricsOverlayVisible
+            isMetricsOverlayVisible: isMetricsOverlayVisible,
+            opensProgram: opensProgram,
+            openProgram: openProgram,
+            isSessionWindowRequested: isSessionWindowRequested
         )
     }
 

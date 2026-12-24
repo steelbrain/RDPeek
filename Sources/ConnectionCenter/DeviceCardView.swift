@@ -82,7 +82,7 @@ struct DeviceCardView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: device.displayName))
-        .accessibilityValue(Text(verbatim: [device.subtitle, lastUsedText].compactMap(\.self).joined(separator: ", ")))
+        .accessibilityValue(Text(verbatim: [programName, device.subtitle, lastUsedText].compactMap(\.self).joined(separator: ", ")))
         .accessibilityHint(Text("Connects to this PC."))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         // The default action is VoiceOver's VO-Space; the rest mirror the
@@ -106,7 +106,7 @@ struct DeviceCardView: View {
             AppTheme.deviceGradient(hue: device.accentHue)
 
             // A faint oversized glyph gives the tile some depth.
-            Image(systemName: "display")
+            Image(systemName: device.remoteApp.launch == nil ? "display" : "macwindow")
                 .font(.system(size: 92, weight: .ultraLight))
                 .foregroundStyle(.white.opacity(0.14))
                 .offset(x: 28, y: 16)
@@ -179,6 +179,12 @@ struct DeviceCardView: View {
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The program the PC opens in place of its desktop, if it does: the
+    /// tile's window glyph tells it apart only to the eye.
+    private var programName: String? {
+        device.remoteApp.launch == nil ? nil : device.remoteApp.name
     }
 
     /// "Last used 5 min. ago", or nil for a PC never connected to.

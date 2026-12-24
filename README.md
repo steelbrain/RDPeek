@@ -26,6 +26,9 @@ lightweight, and Mac-first.
   for 30 seconds at a time
 - **Shared folders** — folders of your Mac, chosen for each PC, that its
   sessions can open as drives
+- **RemoteApp** — a PC can open one program instead of its desktop, with
+  the program's windows among your Mac's own; off until you turn it on in
+  the PC's settings
 - **Remote audio** — optional RDPSND playback
 - **Credentials done right** — passwords live in your Keychain (or in
   memory for the current run only), and sessions that need a password

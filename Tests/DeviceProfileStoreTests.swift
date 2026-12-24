@@ -145,6 +145,23 @@ final class DeviceProfileStoreTests: XCTestCase {
         XCTAssertNil(try stored()["qualityMode"])
     }
 
+    func testAProgramIsOffUntilTurnedOnAndKeepsWhatWasTyped() throws {
+        let store = DeviceProfileStore(defaults: defaults)
+        var device = DeviceProfile.makeNew(defaults: defaults)
+        XCTAssertFalse(device.remoteApp.isEnabled)
+        XCTAssertNil(device.remoteApp.launch)
+        device.host = "desk.example"
+        device.remoteApp = RemoteAppSettings(isEnabled: true, program: "||WordPad", arguments: "/p a.rtf")
+        try store.save(device)
+        XCTAssertEqual(try store.devices().first?.remoteApp, device.remoteApp)
+
+        device.remoteApp.isEnabled = false
+        try store.save(device)
+        let saved = try XCTUnwrap(store.devices().first?.remoteApp)
+        XCTAssertEqual(saved.program, "||WordPad")
+        XCTAssertNil(saved.launch)
+    }
+
     func testSharedFoldersAreSavedAndReadBack() throws {
         let store = DeviceProfileStore(defaults: defaults)
         var device = DeviceProfile.makeNew(defaults: defaults)
@@ -231,6 +248,7 @@ final class DeviceProfileStoreTests: XCTestCase {
         // PCs saved before the option existed keep sending keys as before.
         XCTAssertFalse(device.usesMacLayoutForText)
         XCTAssertEqual(device.sharedFolders, [])
+        XCTAssertEqual(device.remoteApp, RemoteAppSettings())
         XCTAssertFalse(device.rememberPassword)
         XCTAssertTrue((0 ..< 1).contains(device.accentHue))
         XCTAssertNil(device.lastConnectedAt)

@@ -22,6 +22,7 @@ struct DeviceEditorSheet: View {
     @State private var qualityMode: SessionQualityMode?
     @State private var sharedFolders: [SharedFolder]
     @State private var isChoosingFolders = false
+    @State private var remoteApp: RemoteAppSettings
     @State private var hideCertificateWarnings: Bool
     @State private var timeoutSeconds: Int
     @State private var validationMessage: String?
@@ -47,6 +48,7 @@ struct DeviceEditorSheet: View {
         _usesMacLayoutForText = State(initialValue: device.usesMacLayoutForText)
         _qualityMode = State(initialValue: device.qualityMode)
         _sharedFolders = State(initialValue: device.sharedFolders)
+        _remoteApp = State(initialValue: device.remoteApp)
         _hideCertificateWarnings = State(initialValue: device.hideCertificateWarnings)
         _timeoutSeconds = State(initialValue: device.timeoutSeconds)
         _isLoadingPassword = State(initialValue: device.rememberPassword)
@@ -109,6 +111,7 @@ struct DeviceEditorSheet: View {
                 }
 
                 sharedFoldersSection
+                remoteAppSection
             }
             .formStyle(.grouped)
             .fileImporter(
@@ -145,6 +148,28 @@ struct DeviceEditorSheet: View {
             While connected, the remote computer can read, change and delete everything in these \
             folders. Windows lists them in File Explorer under This PC. A change applies from the \
             next connection.
+            """)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var remoteAppSection: some View {
+        Section {
+            Toggle("Open a program instead of the desktop", isOn: $remoteApp.isEnabled)
+            if remoteApp.isEnabled {
+                TextField("Program", text: $remoteApp.program, prompt: Text(verbatim: "||WordPad"))
+                TextField("Arguments", text: $remoteApp.arguments, prompt: Text("Optional"))
+                TextField("Working Directory", text: $remoteApp.workingDirectory, prompt: Text("Optional"))
+            }
+        } header: {
+            Text(verbatim: "RemoteApp")
+        } footer: {
+            Text("""
+            Shows the program's windows among this Mac's own. Enter its path on the PC, or || and \
+            the alias it is published under. Windows opens only programs its administrator has \
+            allowed. If the windows are half their size, as with xrdp, set Resolution to Fast.
             """)
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -310,6 +335,7 @@ struct DeviceEditorSheet: View {
             device.usesMacLayoutForText = usesMacLayoutForText
             device.qualityMode = qualityMode
             device.sharedFolders = sharedFolders
+            device.remoteApp = remoteApp
             device.hideCertificateWarnings = hideCertificateWarnings
             device.timeoutSeconds = timeoutSeconds
 

@@ -18,10 +18,11 @@ Layer boundaries:
   controller, the canvas that hosts RDPKitAppKit's video and input
   views, SwiftUI HUD overlays.
 - `Sources/Diagnostics` — the Stats for Nerds window.
-- `Sources/Storage` — device profiles (UserDefaults), credentials and
-  client licenses (Keychain), the in-memory cache of passwords signed
-  in with or saved this app run, trusted certificates and the
-  Resolution choice (UserDefaults).
+- `Sources/Storage` — device profiles, with each PC's shared folders and
+  RemoteApp settings (UserDefaults), credentials and client licenses
+  (Keychain), the in-memory cache of passwords signed in with or saved
+  this app run, trusted certificates and the Resolution choice
+  (UserDefaults).
 
 The session core (`SessionViewController`) is adapted from RDPKit's
 example client; it runs each connection attempt on RDPKit's
@@ -92,10 +93,11 @@ reference implementation.
 - Localization gate: `Scripts/check-localizations.sh` (after `xcodegen
   generate`) must pass, as CI checks. It runs Xcode's string export and
   fails on a string missing any of the app's languages, an entry for
-  text or an Info.plist key that is gone, or an entry added by hand,
-  then puts the catalogs back as they were: the export re-sorts them,
-  and their committed key order stays. It builds into `DerivedData`, so
-  clean that up as after a build.
+  text or an Info.plist key that is gone, an entry added by hand, or a
+  translation that is empty, unfinished or has other placeholders than
+  its English, then puts the catalogs back as they were: the export
+  re-sorts them, and their committed key order stays. It builds into
+  `DerivedData`, so clean that up as after a build.
 - App Sandbox: the entitlements are in `project.yml`, and
   `Scripts/check-entitlements.sh <app>` fails when a signed build has
   others, as CI checks. Add one only for a feature that cannot work

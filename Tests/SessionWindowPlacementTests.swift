@@ -14,6 +14,15 @@ final class SessionWindowPlacementTests: XCTestCase {
         XCTAssertEqual(window.frame, visibleFrame)
     }
 
+    func testAPCThatOpensAProgramGetsASmallerWindow() {
+        let window = TestWindow()
+        let visibleFrame = NSRect(x: 0, y: 0, width: 1200, height: 900)
+
+        SessionWindowPlacement.applyInitialFrame(to: window, visibleFrame: visibleFrame, fillsScreen: false)
+
+        XCTAssertEqual(window.frame, NSRect(x: 200, y: 150, width: 800, height: 600))
+    }
+
     func testApplyInitialFrameFallsBackToDefaultSizeWithoutScreen() {
         let window = TestWindow()
 
@@ -32,22 +41,5 @@ final class SessionWindowPlacementTests: XCTestCase {
         XCTAssertTrue(showGuard.claimFirstShow())
         XCTAssertFalse(showGuard.claimFirstShow())
         XCTAssertFalse(showGuard.claimFirstShow())
-    }
-
-    // MARK: - Key flag clearing on close
-
-    func testKeyFlagIsNotClearedWithoutAWindow() {
-        XCTAssertFalse(SessionWindowKeyFlagPolicy.shouldClearOnClose(of: nil))
-    }
-
-    func testKeyFlagIsNotClearedForBackgroundWindow() {
-        // The traffic-light close button closes background windows without
-        // making them key; clearing the flag here would kill the Session
-        // menu for the still-key window.
-        XCTAssertFalse(SessionWindowKeyFlagPolicy.shouldClearOnClose(of: TestWindow()))
-    }
-
-    func testKeyFlagIsClearedForKeyWindow() {
-        XCTAssertTrue(SessionWindowKeyFlagPolicy.shouldClearOnClose(of: TestWindow(isKey: true)))
     }
 }

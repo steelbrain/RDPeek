@@ -89,6 +89,7 @@ final class SessionModelsTests: XCTestCase {
         saved.qualityMode = .fast
         saved.usesMacLayoutForText.toggle()
         saved.sharedFolders = [SharedFolder(path: "/Users/me/Shared")]
+        saved.remoteApp = RemoteAppSettings(isEnabled: true, program: "||WordPad")
         saved.rememberPassword.toggle()
         var draft = previous
         draft.password = "secret"
@@ -389,6 +390,7 @@ final class SessionModelsTests: XCTestCase {
             legacyCredSSP: Bool = false,
             audioPlaybackEnabled: Bool = false,
             sharedFolders: [SharedFolder] = [],
+            remoteApp: RDPRemoteApp? = nil,
             computerName: String? = "Studio"
         ) -> RDPConnectionConfiguration {
             .sessionAttempt(
@@ -401,6 +403,7 @@ final class SessionModelsTests: XCTestCase {
                 audioPlaybackEnabled: audioPlaybackEnabled,
                 legacyCredSSP: legacyCredSSP,
                 sharedFolders: sharedFolders,
+                remoteApp: remoteApp,
                 computerName: computerName
             )
         }
@@ -436,6 +439,10 @@ final class SessionModelsTests: XCTestCase {
         XCTAssertEqual(attempt.keyboard, japanese)
         XCTAssertFalse(attempt.audioPlaybackEnabled)
         XCTAssertTrue(configuration(audioPlaybackEnabled: true).audioPlaybackEnabled)
+        XCTAssertEqual(attempt.scaleFactors, RDPDisplayScaleFactors(backingScaleFactor: 1))
+        XCTAssertNil(attempt.remoteApp)
+        let wordPad = RDPRemoteApp(program: "||WordPad")
+        XCTAssertEqual(configuration(remoteApp: wordPad).remoteApp, wordPad)
         XCTAssertEqual(attempt.sharedDrives, [])
         XCTAssertEqual(
             configuration(sharedFolders: [SharedFolder(path: "/Users/me/Shared")]).sharedDrives,
@@ -892,6 +899,7 @@ final class SessionModelsTests: XCTestCase {
             audioPlaybackEnabled: false,
             legacyCredSSP: false,
             sharedFolders: [],
+            remoteApp: nil,
             computerName: nil
         )
         // The end handler takes the server from the report RDPKit fills

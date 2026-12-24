@@ -33,6 +33,18 @@ func keyExchangeSummary(_ report: RDPConnectionReport?) -> String {
     }
 }
 
+/// How the server runs the PC's program: with a picture for each window
+/// (Enhanced RemoteApp) or as parts of the desktop's, and its answer to
+/// each launch.
+func remoteAppSummary(_ report: RDPConnectionReport) -> String {
+    guard let isEnhanced = report.rdpRemoteAppEnhanced else {
+        return "none"
+    }
+    let build = report.rdpRemoteAppServerBuild.map { ", server build \($0)" } ?? ""
+    let launches = (report.rdpRemoteAppLaunchResults ?? []).map { "\n\($0.program): \($0.code)" }
+    return (isEnhanced ? "a picture for each window" : "parts of the desktop's picture") + build + launches.joined()
+}
+
 private struct PerformanceMetricsView: View {
     var metrics: RDPRenderMetrics
     var rollingFramesPerSecond: Double?
@@ -223,6 +235,7 @@ struct RemoteSessionDiagnosticsWindowContent: View {
                         DiagnosticRow("Display Caps", RDPDiagnosticText.displayControlCapabilities(report.rdpDisplayControlCaps))
                         DiagnosticRow("Audio Channel ID", RDPDiagnosticText.number(report.rdpAudioChannelID))
                         DiagnosticRow("Audio Messages", RDPDiagnosticText.messageTypes(report.rdpAudioMessages?.map(\.typeName)))
+                        DiagnosticRow("RemoteApp", remoteAppSummary(report))
                         DiagnosticRow("Clipboard Channel ID", RDPDiagnosticText.number(report.rdpClipboardChannelID))
                         DiagnosticRow("Clipboard Messages", RDPDiagnosticText.messageTypes(report.rdpClipboardMessages?.map(\.typeName)))
                         DiagnosticRow("Frame Acks", RDPDiagnosticText.number(report.rdpGraphicsFrameAcknowledgeCount))

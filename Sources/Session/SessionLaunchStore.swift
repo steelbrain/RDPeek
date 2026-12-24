@@ -6,18 +6,36 @@ import RDPKit
 /// Opens and tracks remote session windows and their diagnostics windows.
 @MainActor
 final class SessionLaunchStore: ObservableObject, RemoteSessionOpening {
-    /// Command state of the key session window, published while it is key
-    /// and nil while no session window is; drives the contextual Session
-    /// menu in the menu bar.
+    /// Command state of the session with the keyboard, published while its
+    /// window or one of its program's is key and nil while no session has
+    /// it; drives the contextual Session menu in the menu bar.
     @Published private(set) var keySessionCommands: SessionCommandState?
+    /// The session `keySessionCommands` is of, which the menu acts on. Not
+    /// the key window's controller: a program's window has none.
+    private(set) weak var keySession: SessionViewController?
 
     var isSessionWindowKey: Bool {
         keySessionCommands != nil
     }
 
-    func updateKeySessionCommands(_ state: SessionCommandState?) {
-        if keySessionCommands != state {
-            keySessionCommands = state
+    func publishKeySession(_ session: SessionViewController, commands: SessionCommandState) {
+        keySession = session
+        if keySessionCommands != commands {
+            keySessionCommands = commands
+        }
+    }
+
+    /// `session` lost the keyboard or closed. Changes nothing once another
+    /// session has it, as when a window in the background closes, or a
+    /// program's window tells late that it lost the keyboard to another
+    /// session's.
+    func withdrawKeySession(_ session: SessionViewController) {
+        guard keySession === session || keySession == nil else {
+            return
+        }
+        keySession = nil
+        if keySessionCommands != nil {
+            keySessionCommands = nil
         }
     }
 
@@ -51,6 +69,8 @@ final class SessionLaunchStore: ObservableObject, RemoteSessionOpening {
     func openRemoteSession(_ draft: RDPConnectionDraft) {
         if let existing = sessionWindowControllers.values.first(where: { $0.deviceID == draft.deviceID }) {
             existing.sessionController.followSavedDevice(draft)
+            // Beside its program's windows, which it hides behind.
+            existing.sessionController.setSessionWindowShown(true)
             existing.showWindow(nil)
             existing.sessionController.connectFromSavedDevice()
             return

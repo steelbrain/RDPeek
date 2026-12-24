@@ -17,12 +17,16 @@ struct SessionCommandState: Equatable {
     /// Match Window Size as it is in effect, which is not the preference
     /// while several monitors pause it.
     var isFollowWindowSizeEnabled: Bool
-    /// False only while the server reports several monitors, which pause
-    /// Match Window Size.
+    /// False while the server reports several monitors, which pause Match
+    /// Window Size, and in a session that opens a program.
     var canFollowWindowSize: Bool
     /// The Displays submenus' items; none hides the submenus.
     var displays: [SessionDisplayChoice]
     var isMetricsOverlayVisible: Bool
+    /// Whether windows of a program the session opened show in place of its
+    /// own, which Show Session Window then brings in beside them.
+    var isProgramOpen: Bool
+    var isSessionWindowShown: Bool
 
     /// Derives the command state from the session's primitive phase inputs.
     /// `hasFrame` is whether a remote frame is available to show; it titles
@@ -36,7 +40,9 @@ struct SessionCommandState: Equatable {
     /// window matching is paused, so the toggle shows unchecked and can't
     /// be changed, and the preference waits until the pause ends. The
     /// displays show only while a connection is live: before its first
-    /// frame there is no layout, and once it ends the layout is stale.
+    /// frame there is no layout, and once it ends the layout is stale. A
+    /// session that `opensProgram` instead of the desktop has neither: its
+    /// desktop has the screen's size, and its windows show whole.
     static func make(
         isConnecting: Bool,
         isResolvingStoredCredentials: Bool,
@@ -55,14 +61,19 @@ struct SessionCommandState: Equatable {
         reportedMonitors: [RDPRemoteMonitor],
         displayLayout: RemoteDisplayLayout,
         displaySelection: RemoteDisplaySelection,
-        isMetricsOverlayVisible: Bool
+        isMetricsOverlayVisible: Bool,
+        opensProgram: Bool,
+        openProgram: SessionProgram?,
+        isSessionWindowRequested: Bool
     ) -> SessionCommandState {
         let startTitle = if isConnecting {
             hasFrame ? String(localized: "Connected") : String(localized: "Connecting")
         } else {
             hasReport || hasEndReason ? String(localized: "Reconnect") : String(localized: "Connect")
         }
-        let reportsSeveralMonitors = SessionDisplayControlPolicy.reportsSeveralMonitors(reportedMonitors)
+        let canFollowWindowSize = opensProgram == false
+            && SessionDisplayControlPolicy.reportsSeveralMonitors(reportedMonitors) == false
+        let isProgramOpen = openProgram?.hasWindow == true
         return SessionCommandState(
             startTitle: startTitle,
             // The sign-in overlay is the way forward while it asks for
@@ -80,14 +91,25 @@ struct SessionCommandState: Equatable {
                 for: temporaryClipboardSharingDuration
             ),
             isAudioPlaybackEnabled: isAudioPlaybackEnabled,
-            isFollowWindowSizeEnabled: followsWindowSize && reportsSeveralMonitors == false,
-            canFollowWindowSize: reportsSeveralMonitors == false,
-            displays: isConnecting
+            isFollowWindowSizeEnabled: followsWindowSize && canFollowWindowSize,
+            canFollowWindowSize: canFollowWindowSize,
+            displays: isConnecting && opensProgram == false
                 ? SessionDisplayChoice.choices(in: displayLayout, selection: displaySelection)
                 : [],
-            isMetricsOverlayVisible: isMetricsOverlayVisible
+            isMetricsOverlayVisible: isMetricsOverlayVisible,
+            isProgramOpen: isProgramOpen,
+            isSessionWindowShown: isProgramOpen && isSessionWindowRequested
         )
     }
+}
+
+/// The program a session opened in place of the desktop, once its first
+/// window came.
+struct SessionProgram: Equatable {
+    var name: String
+    /// False while the last one it had is gone, before another comes or the
+    /// session ends for it.
+    var hasWindow: Bool
 }
 
 /// One remote display, as the Displays submenus list it. The menus title it

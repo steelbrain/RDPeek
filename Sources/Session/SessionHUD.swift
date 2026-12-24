@@ -6,6 +6,8 @@ enum SessionPhase: Equatable {
     case credentials
     case connecting
     case active
+    /// Windows of the program the PC opens show in place of the desktop.
+    case program(SessionProgram)
     case ended(RDPSessionEndReason)
 
     var isActive: Bool {
@@ -45,7 +47,7 @@ final class SessionHUDModel: ObservableObject {
     @Published var isAudioPlaybackEnabled = false
     @Published var isFollowWindowSizeEnabled = SessionDisplayControlPolicy.followsWindowSizeByDefault
     /// False while the server reports several monitors, which pause Match
-    /// Window Size.
+    /// Window Size, and in a session that opens a program.
     @Published var canFollowWindowSize = true
     /// The Displays submenu's items; none hides the submenu.
     @Published var displays: [SessionDisplayChoice] = []
@@ -152,6 +154,9 @@ struct SessionOverlayRoot: View {
             case .active:
                 Color.clear
                     .allowsHitTesting(false)
+            case let .program(program):
+                SessionProgramOverlay(model: model, program: program)
+                    .transition(.opacity)
             case let .ended(reason):
                 SessionEndedOverlay(model: model, reason: reason)
                     .transition(.opacity)
@@ -430,6 +435,64 @@ private struct SessionCredentialsOverlay: View {
     private func submit() {
         let remember = rememberPassword && canRememberTypedAccount && model.canRememberPassword
         model.onSubmitCredentials(username, domain, password, remember)
+    }
+}
+
+/// What the session's own window shows while its program has windows of its
+/// own, when the user brings it in beside them.
+private struct SessionProgramOverlay: View {
+    @ObservedObject var model: SessionHUDModel
+    var program: SessionProgram
+
+    var body: some View {
+        ZStack {
+            SessionBackdrop()
+
+            VStack(spacing: 24) {
+                Image(systemName: "macwindow")
+                    .font(.system(size: 40, weight: .light))
+                    .foregroundStyle(.white.opacity(0.9))
+                    .frame(width: 104, height: 104)
+                    .background {
+                        Circle()
+                            .fill(.white.opacity(0.06))
+                            .overlay {
+                                Circle()
+                                    .strokeBorder(.white.opacity(0.12), lineWidth: 1)
+                            }
+                    }
+                    .accessibilityHidden(true)
+
+                VStack(spacing: 8) {
+                    Text(verbatim: model.deviceName)
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(.white)
+                    Group {
+                        if program.hasWindow {
+                            Text("“\(program.name)” is open in windows of its own. Closing this window leaves it open.")
+                        } else {
+                            Text("“\(program.name)” has no window open. The session ends if none opens soon.")
+                        }
+                    }
+                    .font(.callout)
+                    .foregroundStyle(.white.opacity(0.6))
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 420)
+                }
+
+                Button {
+                    model.onCancel()
+                } label: {
+                    Text("Disconnect")
+                        .frame(minWidth: 84)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+                .tint(.white)
+                .disabled(model.canCancel == false)
+            }
+            .padding(40)
+        }
     }
 }
 
@@ -849,7 +912,7 @@ private struct SessionStatusPill: View {
             String(localized: "Sign In")
         case .connecting:
             String(localized: "Connecting")
-        case .active:
+        case .active, .program:
             String(localized: "Connected")
         case let .ended(reason):
             reason.statusText
@@ -862,7 +925,7 @@ private struct SessionStatusPill: View {
             .secondary.opacity(0.6)
         case .connecting:
             .yellow
-        case .active:
+        case .active, .program:
             .green
         case let .ended(reason):
             reason.kind == .failed ? .red : .secondary.opacity(0.6)

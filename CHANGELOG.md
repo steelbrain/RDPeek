@@ -51,6 +51,13 @@ RDPKit 0.11.0.
   folder, and nothing outside it. A change applies from the next
   connection, and a message says when a folder was not found on the Mac
   or the remote computer refused it.
+- “Open a program instead of the desktop”, in a PC's settings and off by
+  default, opens one program as a RemoteApp: its windows show among this
+  Mac's own, and the session window hides while they do. It comes back
+  when the PC needs you at its desktop, such as to sign in or unlock it,
+  or with Show Session Window in the Session menu. The session ends
+  shortly after the program's last window closes. Windows opens only
+  programs its administrator has allowed.
 - Alt chords reach a full-screen Microsoft Remote Desktop inside the
   session: RDPeek sends what follows a newly pressed Alt at least 50 ms
   after it, as that client's keyboard hook loses an Alt that arrives with

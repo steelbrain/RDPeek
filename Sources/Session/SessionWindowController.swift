@@ -11,6 +11,8 @@ final class SessionWindowController: NSWindowController, NSWindowDelegate {
     let sessionController: SessionViewController
     var onClose: ((UUID) -> Void)?
     private weak var launchStore: SessionLaunchStore?
+    /// Whether the window opens as large as the screen.
+    private let fillsScreen: Bool
     private var firstShowGuard = SessionWindowFirstShowGuard()
     private var titleSubscription: AnyCancellable?
 
@@ -23,6 +25,7 @@ final class SessionWindowController: NSWindowController, NSWindowDelegate {
         self.sessionID = sessionID
         deviceID = draft.deviceID
         self.launchStore = launchStore
+        fillsScreen = draft.remoteApp.launch == nil
 
         sessionController = SessionViewController(
             sessionID: sessionID,
@@ -59,7 +62,8 @@ final class SessionWindowController: NSWindowController, NSWindowDelegate {
 
         SessionWindowPlacement.applyInitialFrame(
             to: window,
-            preferredScreen: preferredScreen
+            preferredScreen: preferredScreen,
+            fillsScreen: fillsScreen
         )
 
         super.init(window: window)
@@ -82,7 +86,8 @@ final class SessionWindowController: NSWindowController, NSWindowDelegate {
         if let window, firstShowGuard.claimFirstShow() {
             SessionWindowPlacement.applyInitialFrame(
                 to: window,
-                preferredScreen: window.screen
+                preferredScreen: window.screen,
+                fillsScreen: fillsScreen
             )
         }
         window?.makeKeyAndOrderFront(sender)
@@ -93,14 +98,18 @@ final class SessionWindowController: NSWindowController, NSWindowDelegate {
     }
 
     func windowDidResignKey(_: Notification) {
-        launchStore?.updateKeySessionCommands(nil)
+        launchStore?.withdrawKeySession(sessionController)
+    }
+
+    /// Beside its program's windows, the close button hides this window
+    /// and leaves the program open.
+    func windowShouldClose(_: NSWindow) -> Bool {
+        sessionController.hidesSessionWindow() == false
     }
 
     func windowWillClose(_: Notification) {
         sessionController.closeSession()
-        if SessionWindowKeyFlagPolicy.shouldClearOnClose(of: window) {
-            launchStore?.updateKeySessionCommands(nil)
-        }
+        launchStore?.withdrawKeySession(sessionController)
         onClose?(sessionID)
     }
 }
