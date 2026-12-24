@@ -52,7 +52,8 @@ export const fr: Dictionary = {
       "Le bureau distant démarre à la taille de votre écran et suit la fenêtre lorsque vous la redimensionnez, en tenant compte du HiDPI. Un ordinateur distant doté de plusieurs écrans conserve sa propre disposition, et vous choisissez lesquels afficher. Office Desktop, dans la grille ci-dessus, en a deux.",
       "« Résolution » détermine la netteté d’un bureau qui suit la fenêtre. « Qualité », le réglage par défaut, demande au serveur chaque pixel de la fenêtre. « Équilibré » demande jusqu’à 1,5 fois la taille de la fenêtre en points, et « Rapide » sa taille en points ; dans les deux cas, RDPeek agrandit l’image pour l’ajuster. Sur un écran Retina, cela représente un peu plus de la moitié des pixels avec « Équilibré » et un quart avec « Rapide » : le serveur en a donc moins à encoder et à envoyer.",
       "Choisissez-la pour tous les PC dans la fenêtre Réglages, présentée plus bas sous Langues, ou pour un seul PC sous « Options » dans ses réglages. Un changement s’applique à une session ouverte, sans reconnexion, dès que son bureau suit la fenêtre. Sur un écran non Retina, ou avec un PC qui ne peut pas redimensionner son bureau, les trois sont identiques.",
-      "La vidéo arrive en H.264, au format AVC420 ou AVC444, et est décodée par le matériel via VideoToolbox. Les images sont présentées par le display link, au rythme du rafraîchissement de votre écran.",
+      "Un PC peut ouvrir un seul programme au lieu de son bureau, en tant que RemoteApp. « Ouvrir un programme au lieu du bureau », dans les réglages du PC, est désactivé tant que vous ne l’activez pas. Les fenêtres du programme s’affichent alors parmi celles de votre Mac, et la fenêtre de session se masque jusqu’à ce que le PC ait besoin de vous sur son bureau, par exemple pour le déverrouiller. Windows n’ouvre que les programmes autorisés par son administrateur.",
+      "Lorsque le serveur envoie du H.264, au format AVC420 ou AVC444, VideoToolbox le décode par le matériel. Les images sont présentées par le display link, au rythme du rafraîchissement de votre écran.",
     ],
   },
   languages: {
@@ -84,16 +85,17 @@ export const fr: Dictionary = {
       "<kbd>⌘?</kbd> ouvre l’Aide RDPeek, qui présente les autres. Tant qu’une session reçoit votre clavier, les raccourcis ⌘ propres à RDPeek sont eux aussi envoyés à l’ordinateur distant ; ses commandes se trouvent donc également dans le menu ⋯ et le menu Session.",
   },
   clipboard: {
-    title: "Presse-papiers",
+    title: "Presse-papiers et dossiers",
     paragraphs: [
       "Le texte et les fichiers se copient dans les deux sens entre votre Mac et l’ordinateur distant. Le partage du presse-papiers se règle pour chaque PC ; vous pouvez donc le laisser désactivé pour une machine à laquelle vous ne faites pas confiance.",
       "Lorsque le partage est activé, le presse-papiers est partagé pendant toute la session, et « Synchroniser le presse-papiers maintenant » envoie ce que vous avez copié en dernier si l’ordinateur distant ne l’a pas encore reçu. Lorsqu’il est désactivé, « Partager le presse-papiers pendant 30 secondes » l’active juste le temps de transférer quelque chose. Ces deux commandes se trouvent dans le menu ⋯ de la fenêtre de session ci-dessus.",
+      "« Dossiers partagés », dans les réglages d’un PC, donne à ses sessions accès aux dossiers de votre Mac que vous choisissez. Windows les affiche dans l’Explorateur de fichiers, sous « Ce PC ». Pendant la connexion, l’ordinateur distant peut lire, modifier et supprimer tout ce qu’ils contiennent, et rien en dehors.",
     ],
   },
   security: {
     title: "Mots de passe et certificats",
     paragraphs: [
-      "Les mots de passe sont conservés dans votre trousseau, un élément par compte, hôte et port. Chacun est supprimé lorsque vous supprimez le dernier PC qui l’utilise ou cessez de le mémoriser. Si vous préférez ne pas enregistrer de mot de passe, la fenêtre de session vous le demande lors de la connexion, et RDPeek le garde en mémoire jusqu’à ce que vous quittiez l’app. Les PC enregistrés sont stockés dans les préférences de l’app et ne contiennent jamais de mot de passe.",
+      "Les mots de passe sont conservés dans votre trousseau, un élément par compte, hôte et port. Chacun est supprimé lorsque vous supprimez le dernier PC qui l’utilise ou cessez de le mémoriser. Si vous préférez ne pas enregistrer de mot de passe, la fenêtre de session vous le demande lors de la connexion, et RDPeek le garde en mémoire jusqu’à ce que vous quittiez l’app si le serveur l’a vérifié avant d’afficher le bureau. Pour un serveur qui le demande plutôt sur son propre écran d’identification, comme xrdp, enregistrez-le dans les réglages du PC. Les PC enregistrés sont stockés dans les préférences de l’app et ne contiennent jamais de mot de passe.",
       "Lorsque votre Mac ne fait pas confiance au certificat d’un serveur, RDPeek s’arrête avant l’envoi de tout identifiant et affiche un avertissement comme celui ci-dessous. « Faire confiance et se connecter » épingle l’empreinte SHA-256 du certificat pour cet hôte et ce port. Si le serveur présente plus tard un autre certificat auquel votre Mac ne fait pas confiance, la connexion s’arrête de nouveau et indique que le certificat a changé.",
       "Un serveur qui procède à l’identification avec une version obsolète de l’authentification au niveau du réseau, CredSSP sans la mise à jour de sécurité de 2018, est refusé avant l’envoi de tout mot de passe. « Se connecter quand même » lui permet de procéder à l’identification pour cette seule connexion, sauf sur un serveur auquel la session a été transmise, par exemple par un répartiteur de charge.",
     ],
@@ -120,7 +122,7 @@ export const fr: Dictionary = {
     },
     addPC: {
       caption:
-        "Saisissez un hôte pour voir la vignette prendre son nom. « Enregistrer » ajoute le PC à la grille en haut de la page.",
+        "Saisissez un hôte pour voir la vignette prendre son nom. « Enregistrer » ajoute le PC à la grille en haut de la page. « Partager un dossier… » ajoute ici un exemple ; l’app ouvre le sélecteur de dossiers de macOS.",
       added: "« {name} » a été ajouté à la grille en haut de la page.",
       addedAndConnecting: "« {name} » a été ajouté. Il se connecte dans la fenêtre de session ci-dessous.",
     },
@@ -132,6 +134,8 @@ export const fr: Dictionary = {
       closed: "La fenêtre de session est fermée.",
       openAnother: "Double-cliquez sur un PC en haut de la page pour en ouvrir une autre.",
       connectAgain: "Se reconnecter à {name}",
+      program:
+        "Dans l’app, cette fenêtre se masque dès que les fenêtres du programme s’affichent ; elles ne sont pas dessinées ici. « Afficher la fenêtre de la session », dans le menu Session, la fait revenir.",
       deviceDeleted:
         "{name} a été supprimé de la grille. Comme dans l’app, sa session continue, mais RDPeek ne conserve aucun mot de passe pour ce PC.",
       closeWindow: "Fermer la fenêtre de session",

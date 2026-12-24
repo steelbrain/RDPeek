@@ -47,7 +47,8 @@ export const es: Dictionary = {
       "El escritorio remoto, compatible con HiDPI, empieza con el tamaño de tu pantalla y sigue la ventana cuando cambias su tamaño. Un ordenador remoto con varias pantallas conserva su propia disposición, y tú eliges cuáles mostrar. Office Desktop, en la cuadrícula de arriba, tiene dos.",
       "“Resolución” define la nitidez de un escritorio que sigue la ventana. “Calidad”, la opción por omisión, solicita al servidor todos los píxeles de la ventana. “Equilibrada” solicita hasta 1,5 veces el tamaño de la ventana en puntos, y “Rápida”, su tamaño en puntos; en ambos casos, RDPeek lo amplía para ajustarlo. En una pantalla Retina, eso supone algo más de la mitad de los píxeles con “Equilibrada” y una cuarta parte con “Rápida”, así que el servidor tiene menos que codificar y enviar.",
       "Elígela para todos los PC en Ajustes, que se muestran más abajo, en la sección Idiomas, o para un solo PC en “Opciones”, en sus ajustes. Un cambio llega a una sesión abierta sin volver a conectar en cuanto su escritorio sigue la ventana. En una pantalla que no es Retina, o con un PC que no puede cambiar el tamaño de su escritorio, las tres opciones son iguales.",
-      "El vídeo llega como H.264, en AVC420 o AVC444, y VideoToolbox lo decodifica por hardware. Los fotogramas se presentan con el display link, al ritmo de la frecuencia de actualización de tu pantalla.",
+      "Un PC puede abrir un solo programa en lugar de su escritorio, como RemoteApp. “Abrir un programa en lugar del escritorio”, en los ajustes del PC, está desactivado hasta que lo actives. Las ventanas del programa se muestran entonces entre las de tu Mac, y la ventana de sesión se oculta hasta que el PC te necesita en su escritorio, por ejemplo para desbloquearlo. Windows solo abre los programas que su administrador ha permitido.",
+      "Cuando el servidor envía H.264, en AVC420 o AVC444, VideoToolbox lo decodifica por hardware. Los fotogramas se presentan con el display link, al ritmo de la frecuencia de actualización de tu pantalla.",
     ],
   },
   languages: {
@@ -79,16 +80,17 @@ export const es: Dictionary = {
       "<kbd>⌘?</kbd> abre la “Ayuda de RDPeek”, donde están los demás. Mientras una sesión tiene el control de tu teclado, los propios atajos con ⌘ de RDPeek también van al ordenador remoto, así que sus comandos están además en el menú ⋯ y en el menú “Sesión”.",
   },
   clipboard: {
-    title: "Portapapeles",
+    title: "Portapapeles y carpetas",
     paragraphs: [
       "El texto y los archivos se copian en ambos sentidos entre tu Mac y el ordenador remoto. El uso compartido del portapapeles se define para cada PC, así que puedes mantenerlo desactivado en un equipo en el que no confíes.",
       "Con el uso compartido activado, el portapapeles se comparte durante toda la sesión, y “Sincronizar portapapeles ahora” envía lo último que has copiado si el ordenador remoto aún no lo tiene. Con él desactivado, “Compartir portapapeles durante 30 segundos” lo activa el tiempo justo para pasar algo al otro lado. Ambos están en el menú ⋯ de la ventana de sesión de arriba.",
+      "“Carpetas compartidas”, en los ajustes de un PC, da a sus sesiones acceso a las carpetas de tu Mac que elijas. Windows las muestra en el Explorador de archivos, en “Este equipo”. Durante la conexión, el ordenador remoto puede leer, modificar y eliminar todo lo que contienen, y nada fuera de ellas.",
     ],
   },
   security: {
     title: "Contraseñas y certificados",
     paragraphs: [
-      "Las contraseñas se guardan en tu llavero, un ítem por cuenta, host y puerto, y cada una se elimina cuando eliminas el último PC que la usa o dejas de recordarla. Si prefieres no guardar una contraseña, la ventana de sesión te la pide al conectarte, y RDPeek la conserva en la memoria hasta que salgas de la app. Los PC guardados se almacenan en las preferencias de la app y nunca incluyen una contraseña.",
+      "Las contraseñas se guardan en tu llavero, un ítem por cuenta, host y puerto, y cada una se elimina cuando eliminas el último PC que la usa o dejas de recordarla. Si prefieres no guardar una contraseña, la ventana de sesión te la pide al conectarte, y RDPeek la conserva en la memoria hasta que salgas de la app si el servidor la ha comprobado antes de mostrar el escritorio. Para un servidor que, en cambio, la pide en su propia pantalla de inicio de sesión, como xrdp, guárdala en los ajustes del PC. Los PC guardados se almacenan en las preferencias de la app y nunca incluyen una contraseña.",
       "Cuando tu Mac no confía en el certificado de un servidor, RDPeek se detiene antes de enviar ninguna credencial y muestra un aviso como el de abajo. “Confiar y conectar” fija la huella digital SHA-256 del certificado para ese host y puerto. Si más adelante el servidor muestra otro certificado en el que tu Mac no confía, la conexión vuelve a detenerse e indica que el certificado ha cambiado.",
       "Un servidor que usa para el inicio de sesión una versión obsoleta de la autenticación a nivel de red, CredSSP sin la actualización de seguridad de 2018, se rechaza antes de que se envíe ninguna contraseña. “Conectar de todos modos” le permite iniciar sesión solo para esa conexión, salvo en un servidor al que se haya transferido la sesión, por ejemplo, mediante un equilibrador de carga.",
     ],
@@ -113,7 +115,7 @@ export const es: Dictionary = {
     },
     addPC: {
       caption:
-        "Escribe un host para ver cómo la tarjeta toma su nombre. “Guardar” añade el PC a la cuadrícula de la parte superior de la página.",
+        "Escribe un host para ver cómo la tarjeta toma su nombre. “Guardar” añade el PC a la cuadrícula de la parte superior de la página. “Compartir una carpeta…” añade aquí un ejemplo; la app abre el selector de carpetas de macOS.",
       added: "Se ha añadido “{name}” a la cuadrícula de la parte superior de la página.",
       addedAndConnecting: "Se ha añadido “{name}”. Se está conectando en la ventana de sesión de abajo.",
     },
@@ -125,6 +127,8 @@ export const es: Dictionary = {
       closed: "La ventana de sesión está cerrada.",
       openAnother: "Haz doble clic en un PC de la parte superior de la página para abrir otra.",
       connectAgain: "Volver a conectar con {name}",
+      program:
+        "En la app, esta ventana se oculta en cuanto aparecen las ventanas del programa, que aquí no se dibujan. “Mostrar ventana de la sesión”, en el menú “Sesión”, la vuelve a mostrar.",
       deviceDeleted:
         "{name} se ha eliminado de la cuadrícula. Como en la app, su sesión continúa, pero RDPeek no conserva ninguna contraseña para él.",
       closeWindow: "Cerrar la ventana de sesión",

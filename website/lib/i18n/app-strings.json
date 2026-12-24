@@ -9,6 +9,16 @@
     "ru": "%@ копия",
     "zh-Hans": "%@ 副本"
   },
+  "A username is required to remember the password in Keychain.": {
+    "en": "A username is required to remember the password in Keychain.",
+    "es": "Se necesita un nombre de usuario para recordar la contraseña en el llavero.",
+    "fr": "Un nom d’utilisateur est requis pour mémoriser le mot de passe dans le trousseau.",
+    "it": "Per ricordare la password nel portachiavi è necessario un nome utente.",
+    "ja": "パスワードをキーチェーンに記憶するには、ユーザ名が必要です。",
+    "pt-BR": "É necessário um nome de usuário para lembrar a senha nas Chaves.",
+    "ru": "Чтобы запомнить пароль в Связке ключей, нужно указать имя пользователя.",
+    "zh-Hans": "要在钥匙串中记住密码，需要提供用户名。"
+  },
   "Accept untrusted certificates": {
     "en": "Accept untrusted certificates",
     "es": "Aceptar certificados no fiables",
@@ -48,6 +58,16 @@
     "pt-BR": "Todas as Telas",
     "ru": "Все дисплеи",
     "zh-Hans": "所有显示器"
+  },
+  "Arguments": {
+    "en": "Arguments",
+    "es": "Argumentos",
+    "fr": "Arguments",
+    "it": "Argomenti",
+    "ja": "引数",
+    "pt-BR": "Argumentos",
+    "ru": "Аргументы",
+    "zh-Hans": "参数"
   },
   "Arrow keys": {
     "en": "Arrow keys",
@@ -369,6 +389,26 @@
     "ru": "Изменить…",
     "zh-Hans": "编辑…"
   },
+  "Enter a password to remember, or turn off “Remember password in Keychain”.": {
+    "en": "Enter a password to remember, or turn off “Remember password in Keychain”.",
+    "es": "Introduce una contraseña para recordarla o desactiva “Recordar contraseña en el llavero”.",
+    "fr": "Saisissez un mot de passe à mémoriser, ou désactivez « Mémoriser le mot de passe dans le trousseau ».",
+    "it": "Inserisci una password da ricordare oppure disattiva “Ricorda password nel portachiavi”.",
+    "ja": "記憶するパスワードを入力するか、「パスワードをキーチェーンに記憶」をオフにしてください。",
+    "pt-BR": "Digite uma senha para lembrar ou desative “Lembrar senha nas Chaves”.",
+    "ru": "Введите пароль, который нужно запомнить, или выключите «Запомнить пароль в Связке ключей».",
+    "zh-Hans": "请输入要记住的密码，或关闭“在钥匙串中记住密码”。"
+  },
+  "Enter the program to open, or turn off “Open a program instead of the desktop”.": {
+    "en": "Enter the program to open, or turn off “Open a program instead of the desktop”.",
+    "es": "Introduce el programa que se debe abrir o desactiva “Abrir un programa en lugar del escritorio”.",
+    "fr": "Indiquez le programme à ouvrir ou désactivez « Ouvrir un programme au lieu du bureau ».",
+    "it": "Inserisci il programma da aprire o disattiva “Apri un programma invece del desktop”.",
+    "ja": "開くプログラムを入力するか、「デスクトップの代わりにプログラムを開く」をオフにしてください。",
+    "pt-BR": "Digite o programa a ser aberto ou desative “Abrir um programa em vez da área de trabalho”.",
+    "ru": "Укажите программу или выключите «Открывать программу вместо рабочего стола».",
+    "zh-Hans": "请输入要打开的程序，或关闭“打开程序而不是桌面”。"
+  },
   "Fast": {
     "en": "Fast",
     "es": "Rápida",
@@ -469,6 +509,16 @@
     "ru": "ПК пока нет",
     "zh-Hans": "尚无电脑"
   },
+  "Open a program instead of the desktop": {
+    "en": "Open a program instead of the desktop",
+    "es": "Abrir un programa en lugar del escritorio",
+    "fr": "Ouvrir un programme au lieu du bureau",
+    "it": "Apri un programma invece del desktop",
+    "ja": "デスクトップの代わりにプログラムを開く",
+    "pt-BR": "Abrir um programa em vez da área de trabalho",
+    "ru": "Открывать программу вместо рабочего стола",
+    "zh-Hans": "打开程序而不是桌面"
+  },
   "Optional": {
     "en": "Optional",
     "es": "Opcional",
@@ -558,6 +608,16 @@
     "pt-BR": "A porta deve ser um número entre 1 e 65535.",
     "ru": "Порт должен быть числом от 1 до 65535.",
     "zh-Hans": "端口必须是 1 到 65535 之间的数字。"
+  },
+  "Program": {
+    "en": "Program",
+    "es": "Programa",
+    "fr": "Programme",
+    "it": "Programma",
+    "ja": "プログラム",
+    "pt-BR": "Programa",
+    "ru": "Программа",
+    "zh-Hans": "程序"
   },
   "Quality": {
     "en": "Quality",
@@ -800,6 +860,16 @@
     },
     "zh-Hans": "共享剪贴板 %lld 秒"
   },
+  "Share a Folder…": {
+    "en": "Share a Folder…",
+    "es": "Compartir una carpeta…",
+    "fr": "Partager un dossier…",
+    "it": "Condividi una cartella…",
+    "ja": "フォルダを共有…",
+    "pt-BR": "Compartilhar uma Pasta…",
+    "ru": "Поделиться папкой…",
+    "zh-Hans": "共享文件夹…"
+  },
   "Share clipboard": {
     "en": "Share clipboard",
     "es": "Compartir portapapeles",
@@ -810,6 +880,16 @@
     "ru": "Общий буфер обмена",
     "zh-Hans": "共享剪贴板"
   },
+  "Shared Folders": {
+    "en": "Shared Folders",
+    "es": "Carpetas compartidas",
+    "fr": "Dossiers partagés",
+    "it": "Cartelle condivise",
+    "ja": "共有フォルダ",
+    "pt-BR": "Pastas Compartilhadas",
+    "ru": "Общие папки",
+    "zh-Hans": "共享文件夹"
+  },
   "Sharing for %llds": {
     "en": "Sharing for %llds",
     "es": "Compartiendo durante %lld s",
@@ -819,6 +899,16 @@
     "pt-BR": "Compartilhando por %lld s",
     "ru": "Общий доступ ещё %lld с",
     "zh-Hans": "正在共享（还剩 %lld 秒）"
+  },
+  "Shows the program's windows among this Mac's own. Enter its path on the PC, or || and the alias it is published under. Windows opens only programs its administrator has allowed. If the windows are half their size, as with xrdp, set Resolution to Fast.": {
+    "en": "Shows the program's windows among this Mac's own. Enter its path on the PC, or || and the alias it is published under. Windows opens only programs its administrator has allowed. If the windows are half their size, as with xrdp, set Resolution to Fast.",
+    "es": "Muestra las ventanas del programa entre las de este Mac. Introduce su ruta en el PC, o || y el alias con el que está publicado. Windows solo abre programas que su administrador ha permitido. Si las ventanas aparecen a la mitad de su tamaño, como con xrdp, elige “Rápida” en “Resolución”.",
+    "fr": "Affiche les fenêtres du programme parmi celles de ce Mac. Saisissez son chemin sur le PC, ou || suivi de l’alias sous lequel il est publié. Windows n’ouvre que les programmes autorisés par son administrateur. Si les fenêtres ont la moitié de leur taille, comme avec xrdp, réglez « Résolution » sur « Rapide ».",
+    "it": "Mostra le finestre del programma tra quelle di questo Mac. Inserisci il suo percorso sul PC, oppure || e l’alias con cui è pubblicato. Windows apre solo i programmi consentiti dal suo amministratore. Se le finestre hanno metà delle loro dimensioni, come con xrdp, imposta “Risoluzione” su “Veloce”.",
+    "ja": "プログラムのウインドウを、このMacのウインドウと並べて表示します。PC上のパス、または || に続けて公開時のエイリアスを入力してください。Windowsが開くのは、管理者が許可したプログラムだけです。xrdpのようにウインドウが半分の大きさで表示される場合は、「解像度」を「高速」にしてください。",
+    "pt-BR": "Mostra as janelas do programa entre as deste Mac. Digite o caminho dele no PC, ou || e o alias com que foi publicado. O Windows só abre programas permitidos pelo administrador. Se as janelas aparecerem com metade do tamanho, como no xrdp, defina Resolução como Rápida.",
+    "ru": "Показывает окна программы среди окон этого Mac. Введите путь к ней на ПК или || и псевдоним, под которым она опубликована. Windows открывает только программы, разрешённые администратором. Если окна вдвое меньше нужного, как с xrdp, выберите для параметра «Разрешение» значение «Скорость».",
+    "zh-Hans": "将程序的窗口与这台 Mac 自己的窗口一起显示。请输入程序在电脑上的路径，或 || 加上发布时使用的别名。Windows 只会打开其管理员允许的程序。如果窗口只有一半大小（例如使用 xrdp 时），请将“分辨率”设为“快速”。"
   },
   "Sort": {
     "en": "Sort",
@@ -860,6 +950,16 @@
     "ru": "Статистика для гиков",
     "zh-Hans": "详细统计信息"
   },
+  "Stop sharing this folder": {
+    "en": "Stop sharing this folder",
+    "es": "Dejar de compartir esta carpeta",
+    "fr": "Ne plus partager ce dossier",
+    "it": "Interrompi la condivisione di questa cartella",
+    "ja": "このフォルダの共有を停止",
+    "pt-BR": "Parar de compartilhar esta pasta",
+    "ru": "Прекратить общий доступ к этой папке",
+    "zh-Hans": "停止共享此文件夹"
+  },
   "Sync Clipboard Now": {
     "en": "Sync Clipboard Now",
     "es": "Sincronizar portapapeles ahora",
@@ -879,6 +979,16 @@
     "pt-BR": "Sistema",
     "ru": "Системный",
     "zh-Hans": "跟随系统"
+  },
+  "The program, its arguments or its working directory is too long. A path can have 260 characters, and the arguments 8000.": {
+    "en": "The program, its arguments or its working directory is too long. A path can have 260 characters, and the arguments 8000.",
+    "es": "El programa, sus argumentos o su directorio de trabajo son demasiado largos. Una ruta puede tener 260 caracteres y los argumentos, 8000.",
+    "fr": "Le programme, ses arguments ou son répertoire de travail sont trop longs. Un chemin peut compter 260 caractères et les arguments, 8000.",
+    "it": "Il programma, i suoi argomenti o la sua directory di lavoro sono troppo lunghi. Un percorso può avere 260 caratteri e gli argomenti 8000.",
+    "ja": "プログラム、引数、または作業ディレクトリが長すぎます。パスは260文字まで、引数は8000文字までです。",
+    "pt-BR": "O programa, os argumentos ou o diretório de trabalho são longos demais. Um caminho pode ter 260 caracteres, e os argumentos, 8000.",
+    "ru": "Слишком длинный путь к программе, аргументы или рабочий каталог. Путь может содержать до 260 символов, а аргументы — до 8000.",
+    "zh-Hans": "程序、参数或工作目录过长。路径最多可包含 260 个字符，参数最多可包含 8000 个字符。"
   },
   "These apply to PCs you add from now on. Existing PCs keep their own settings.": {
     "en": "These apply to PCs you add from now on. Existing PCs keep their own settings.",
@@ -940,6 +1050,26 @@
     "ru": "Имя пользователя",
     "zh-Hans": "用户名"
   },
+  "While connected, the remote computer can read, change and delete everything in these folders. Windows lists them in File Explorer under This PC. A change applies from the next connection.": {
+    "en": "While connected, the remote computer can read, change and delete everything in these folders. Windows lists them in File Explorer under This PC. A change applies from the next connection.",
+    "es": "Durante la conexión, el ordenador remoto puede leer, modificar y eliminar todo lo que hay en estas carpetas. Windows las muestra en el Explorador de archivos, en “Este equipo”. Un cambio se aplica a partir de la siguiente conexión.",
+    "fr": "Pendant la connexion, l’ordinateur distant peut lire, modifier et supprimer tout ce que contiennent ces dossiers. Windows les affiche dans l’Explorateur de fichiers, sous « Ce PC ». Une modification s’applique à partir de la prochaine connexion.",
+    "it": "Durante la connessione, il computer remoto può leggere, modificare ed eliminare tutto il contenuto di queste cartelle. Windows le mostra in Esplora file, sotto “Questo PC”. Una modifica si applica dalla connessione successiva.",
+    "ja": "接続中、リモートコンピュータはこれらのフォルダ内のすべてを読み取り、変更、削除できます。Windowsでは、エクスプローラーの「PC」に表示されます。変更は次回の接続から適用されます。",
+    "pt-BR": "Durante a conexão, o computador remoto pode ler, alterar e apagar tudo o que há nestas pastas. O Windows as mostra no Explorador de Arquivos, em “Este Computador”. Uma alteração se aplica a partir da próxima conexão.",
+    "ru": "Во время подключения удалённый компьютер может читать, изменять и удалять всё содержимое этих папок. Windows показывает их в Проводнике, в разделе «Этот компьютер». Изменение применяется со следующего подключения.",
+    "zh-Hans": "连接期间，远程计算机可以读取、更改和删除这些文件夹中的所有内容。Windows 会在文件资源管理器的“此电脑”下列出它们。更改从下次连接起生效。"
+  },
+  "Working Directory": {
+    "en": "Working Directory",
+    "es": "Directorio de trabajo",
+    "fr": "Répertoire de travail",
+    "it": "Directory di lavoro",
+    "ja": "作業ディレクトリ",
+    "pt-BR": "Diretório de Trabalho",
+    "ru": "Рабочий каталог",
+    "zh-Hans": "工作目录"
+  },
   "hostname or IP address": {
     "en": "hostname or IP address",
     "es": "nombre de host o dirección IP",
@@ -949,5 +1079,15 @@
     "pt-BR": "nome do host ou endereço IP",
     "ru": "имя хоста или IP-адрес",
     "zh-Hans": "主机名或 IP 地址"
+  },
+  "“%@” is open in windows of its own. Closing this window leaves it open.": {
+    "en": "“%@” is open in windows of its own. Closing this window leaves it open.",
+    "es": "“%@” está abierto en sus propias ventanas. Al cerrar esta ventana, sigue abierto.",
+    "fr": "« %@ » est ouvert dans ses propres fenêtres. Fermer cette fenêtre le laisse ouvert.",
+    "it": "“%@” è aperto in finestre proprie. Se chiudi questa finestra, resta aperto.",
+    "ja": "「%@」は独自のウインドウで開いています。このウインドウを閉じても開いたままです。",
+    "pt-BR": "“%@” está aberto em janelas próprias. Fechar esta janela o mantém aberto.",
+    "ru": "Программа «%@» открыта в собственных окнах. Если закрыть это окно, она останется открытой.",
+    "zh-Hans": "“%@”已在其自己的窗口中打开。关闭此窗口后，它仍会保持打开。"
   }
 }

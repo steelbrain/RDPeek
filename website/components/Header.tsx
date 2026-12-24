@@ -10,7 +10,7 @@ export function Header({ locale, strings }: { locale: Locale; strings: Dictionar
         <Logo size={28} idPrefix="header-logo" />
         RDPeek
       </a>
-      <nav aria-label={strings.navigation} className="ml-auto flex items-center gap-5 text-[15px] text-ink-2">
+      <nav aria-label={strings.navigation} className="ml-auto flex items-center gap-5 text-[15px] text-ink-2 max-[340px]:gap-3">
         <a href={CHANGELOG_URL} className="hover:text-ink max-sm:hidden">
           {strings.changelog}
         </a>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { displayName, hostLabel, type RemoteDisplay } from "@/lib/devices";
+import { displayName, hostLabel, programName, type RemoteDisplay } from "@/lib/devices";
 import { fill, rich } from "@/lib/i18n/format";
 import { useI18n } from "../I18n";
 import { useDemo, type SessionPhase, type SessionState } from "./DemoState";
@@ -11,6 +11,7 @@ import {
   EllipsisCircleIcon,
   MacMenu,
   TrafficLights,
+  WindowIcon,
   XmarkCircleIcon,
   type MenuEntry,
 } from "./MacUI";
@@ -47,12 +48,15 @@ type Readout =
  * keys you press are translated the way RDPeek sends them.
  */
 export function SessionWindow() {
-  const { session, devices, reconnect } = useDemo();
+  const { session, devices, connect, reconnect } = useDemo();
   const { demo: text } = useI18n();
   // As in the app, a session outlives its PC being deleted, but once its
   // window closes there is nothing left to reconnect to.
-  const deviceDeleted = !devices.some((device) => device.id === session.device.id);
-  if (session.phase === "closed") {
+  const savedDevice = devices.find((device) => device.id === session.device.id);
+  const deviceDeleted = !savedDevice;
+  // A PC renamed since it connected gives its window the new name at once.
+  const name = displayName(savedDevice ?? session.device);
+  if (session.phase === "closed" || session.phase === "hidden") {
     return (
       <div className="grid aspect-[16/11] place-items-center rounded-[12px] border border-dashed border-rule p-6 text-center">
         <div>
@@ -60,23 +64,37 @@ export function SessionWindow() {
           {deviceDeleted ? (
             <p className="mt-2 text-ink-3">{text.session.openAnother}</p>
           ) : (
-            <button type="button" onClick={reconnect} className="text-link mt-2">
-              {fill(text.session.connectAgain, { name: displayName(session.device) })}
+            <button
+              type="button"
+              onClick={() => (session.phase === "hidden" ? connect(session.device) : reconnect())}
+              className="text-link mt-2"
+            >
+              {fill(text.session.connectAgain, { name })}
             </button>
           )}
         </div>
       </div>
     );
   }
-  return <SessionWindowContent key={session.attempt} session={session} deviceDeleted={deviceDeleted} />;
+  return <SessionWindowContent key={session.attempt} session={session} name={name} deviceDeleted={deviceDeleted} />;
 }
 
-function SessionWindowContent({ session, deviceDeleted }: { session: SessionState; deviceDeleted: boolean }) {
+function SessionWindowContent({
+  session,
+  name,
+  deviceDeleted,
+}: {
+  session: SessionState;
+  name: string;
+  deviceDeleted: boolean;
+}) {
   const demo = useDemo();
   const { ui, demo: text } = useI18n();
   const { device, phase } = session;
-  const name = displayName(device);
-  const severalDisplays = device.displays.length > 1;
+  // The program the PC opens in place of its desktop: it has no displays to
+  // choose from, and its desktop has the screen's size, not the window's.
+  const program = device.remoteApp.enabled ? programName(device.remoteApp.program) : null;
+  const severalDisplays = device.displays.length > 1 && program === null;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [clipboard, setClipboard] = useState(device.clipboard);
@@ -160,8 +178,8 @@ function SessionWindowContent({ session, deviceDeleted }: { session: SessionStat
     {
       type: "item",
       label: ui("Match Window Size"),
-      checked: matchWindowSize && !severalDisplays,
-      disabled: severalDisplays,
+      checked: matchWindowSize && !severalDisplays && program === null,
+      disabled: severalDisplays || program !== null,
       onSelect: () => setMatchWindowSize((on) => !on),
     },
     ...(severalDisplays && phase !== "ended"
@@ -243,6 +261,11 @@ function SessionWindowContent({ session, deviceDeleted }: { session: SessionStat
     }
   }
 
+  function closeStats() {
+    setStatsOpen(false);
+    menuButtonRef.current?.focus({ preventScroll: true });
+  }
+
   function handleBlur() {
     setFocused(false);
     if (heldKeys.current.size > 0) {
@@ -293,7 +316,11 @@ function SessionWindowContent({ session, deviceDeleted }: { session: SessionStat
           ref={desktopRef}
           className="relative aspect-[16/10] overflow-hidden rounded-b-[12px] bg-[linear-gradient(to_bottom,rgb(23,26,38),rgb(10,10,18))]"
         >
-          {phase === "active" ? (
+          {phase === "active" && program !== null ? (
+            <ProgramOverlay name={name} program={program} onDisconnect={demo.cancelSession} />
+          ) : null}
+
+          {phase === "active" && program === null ? (
             <div
               role="application"
               aria-label={fill(text.session.desktop, { name })}
@@ -331,7 +358,7 @@ function SessionWindowContent({ session, deviceDeleted }: { session: SessionStat
           ) : null}
 
           {statsOpen ? (
-            <StatsWindow name={name} phase={phase} metrics={metrics} onClose={() => setStatsOpen(false)} />
+            <StatsWindow name={name} phase={phase} metrics={metrics} onClose={closeStats} />
           ) : null}
         </div>
       </div>
@@ -342,7 +369,11 @@ function SessionWindowContent({ session, deviceDeleted }: { session: SessionStat
         </p>
       ) : null}
       <div className="mt-3 min-h-[1.75em] text-[14px] text-ink-3" aria-live="polite">
-        <KeyReadout phase={phase} focused={focused} readout={readout} name={name} />
+        {isActive && program !== null ? (
+          text.session.program
+        ) : (
+          <KeyReadout phase={phase} focused={focused} readout={readout} name={name} />
+        )}
       </div>
     </div>
   );
@@ -410,6 +441,41 @@ function ConnectingOverlay({ name, host, onCancel }: { name: string; host: strin
   );
 }
 
+/** What the session window shows while a program is open in windows of its own (SessionProgramOverlay). */
+function ProgramOverlay({
+  name,
+  program,
+  onDisconnect,
+}: {
+  name: string;
+  program: string;
+  onDisconnect: () => void;
+}) {
+  const { ui } = useI18n();
+  return (
+    <div className="fade-in absolute inset-0 grid place-items-center p-4 text-center">
+      <div className="flex flex-col items-center gap-6 max-sm:gap-3">
+        <span className="grid size-[104px] place-items-center rounded-full bg-white/[0.06] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] max-sm:size-[60px]">
+          <WindowIcon className="size-10 text-white/90 [stroke-width:1] max-sm:size-6" />
+        </span>
+        <div className="space-y-2 max-sm:space-y-0.5">
+          <p className="text-[17px] font-semibold text-white max-sm:text-[14px]">{name}</p>
+          <p className="max-w-[420px] text-white/60 max-sm:text-[11px]">
+            {ui("“%@” is open in windows of its own. Closing this window leaves it open.", program)}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onDisconnect}
+          className="h-[28px] min-w-[84px] rounded-[7px] bg-white/15 px-4 text-white hover:bg-white/20 max-sm:h-[22px]"
+        >
+          {ui("Disconnect")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function EndedOverlay({ onClose, onReconnect }: { onClose: () => void; onReconnect: () => void }) {
   const { ui } = useI18n();
   return (
@@ -456,6 +522,8 @@ function StatsWindow({
   onClose: () => void;
 }) {
   const { ui, demo: text } = useI18n();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => dialogRef.current?.focus({ preventScroll: true }), []);
   const receiving = phase === "active";
   // Stats for Nerds stays in English, apart from why a session ended.
   const status = receiving
@@ -486,9 +554,11 @@ function StatsWindow({
   ];
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-label={`${name} Stats for Nerds`}
-      className="mac mac-window fade-in absolute right-3 top-3 flex max-h-[calc(100%-24px)] w-[min(300px,calc(100%-24px))] flex-col overflow-hidden"
+      tabIndex={-1}
+      className="mac mac-window fade-in focus:outline-none absolute right-3 top-3 flex max-h-[calc(100%-24px)] w-[min(300px,calc(100%-24px))] flex-col overflow-hidden"
       onKeyDown={(event) => {
         if (event.key === "Escape") onClose();
       }}

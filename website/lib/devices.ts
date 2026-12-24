@@ -23,6 +23,38 @@ export const RESOLUTIONS: { mode: Resolution; title: "Fast" | "Balanced" | "Qual
 /** SessionQualityMode.standard, the choice in Settings until one is made. */
 export const DEFAULT_RESOLUTION: Resolution = "quality";
 
+/** A folder of the Mac a PC's sessions can open (SharedFolder), and the name Windows finds it under. */
+export interface SharedFolder {
+  path: string;
+  drive: string;
+}
+
+/**
+ * What Share a Folder… adds here, one per click, where the app opens macOS's
+ * folder chooser. A drive's name has only ASCII letters, digits and a few
+ * signs, so the space in the last one's becomes "_", as RDPKit writes it.
+ */
+export const EXAMPLE_FOLDERS: SharedFolder[] = [
+  { path: "~/Documents", drive: "Documents" },
+  { path: "~/Downloads", drive: "Downloads" },
+  { path: "~/Projects/Client Work", drive: "Client_Work" },
+];
+
+/** The program a PC opens in place of its desktop (RemoteAppSettings); off for a new PC. */
+export interface RemoteApp {
+  enabled: boolean;
+  program: string;
+  arguments: string;
+  workingDirectory: string;
+}
+
+/** The program as the user knows it: its alias, or its file's name without ".exe" (RemoteAppSettings.name). */
+export function programName(program: string): string {
+  if (program.startsWith("||")) return program.slice(2);
+  const file = program.split(/[\\/]/).filter(Boolean).at(-1) ?? program;
+  return file.replace(/\.exe$/i, "");
+}
+
 export interface DemoDevice {
   id: string;
   name: string;
@@ -42,6 +74,8 @@ export interface DemoDevice {
   timeout: number;
   /** The PC's own Resolution choice; null, its Default, follows the one in Settings. */
   resolution: Resolution | null;
+  sharedFolders: SharedFolder[];
+  remoteApp: RemoteApp;
   displays: RemoteDisplay[];
 }
 
@@ -59,11 +93,15 @@ export type DeviceDraft = Pick<
   | "acceptUntrusted"
   | "timeout"
   | "resolution"
+  | "sharedFolders"
+  | "remoteApp"
 >;
 
 export const DEFAULT_PORT = 3389;
 export const DEFAULT_TIMEOUT = 10;
 export const TIMEOUT_RANGE = [3, 60] as const;
+
+const NO_REMOTE_APP: RemoteApp = { enabled: false, program: "", arguments: "", workingDirectory: "" };
 
 /** A new PC's fields before anything is typed (NewDeviceDefaults). */
 export const EMPTY_DRAFT: DeviceDraft = {
@@ -72,13 +110,15 @@ export const EMPTY_DRAFT: DeviceDraft = {
   port: DEFAULT_PORT,
   username: "",
   domain: "",
-  rememberPassword: true,
+  rememberPassword: false,
   clipboard: true,
   audio: false,
   macLayout: false,
   acceptUntrusted: false,
   timeout: DEFAULT_TIMEOUT,
   resolution: null,
+  sharedFolders: [],
+  remoteApp: NO_REMOTE_APP,
 };
 
 const laptopDisplay: RemoteDisplay[] = [{ number: 1, width: 2560, height: 1600, primary: true }];
@@ -94,13 +134,16 @@ function device(fields: Partial<DemoDevice> & Pick<DemoDevice, "id" | "name" | "
     username: "",
     domain: "",
     lastUsedAt: null,
-    rememberPassword: true,
+    // The app remembers a password only with the user name it is for.
+    rememberPassword: Boolean(fields.username),
     clipboard: true,
     audio: false,
     macLayout: false,
     acceptUntrusted: false,
     timeout: DEFAULT_TIMEOUT,
     resolution: null,
+    sharedFolders: [],
+    remoteApp: NO_REMOTE_APP,
     displays: desktopDisplay,
     ...fields,
   };

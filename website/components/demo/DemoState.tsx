@@ -10,7 +10,8 @@ import {
 } from "@/lib/devices";
 import { useI18n } from "../I18n";
 
-export type SessionPhase = "connecting" | "active" | "ended" | "closed";
+/** "hidden": the session window was closed while a program shows in windows of its own, which leaves the program open. */
+export type SessionPhase = "connecting" | "active" | "ended" | "closed" | "hidden";
 
 export interface SessionState {
   /** The PC as it was when the session started, so deleting it leaves the window as is. */
@@ -76,6 +77,11 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 
   const connect = useCallback(
     (device: DemoDevice) => {
+      // Connecting to a PC whose program is open brings its window back.
+      if (session.phase === "hidden" && session.device.id === device.id) {
+        setSession((current) => ({ ...current, phase: "active" }));
+        return;
+      }
       setDevices((current) =>
         current.map((candidate) =>
           candidate.id === device.id ? { ...candidate, lastUsedAt: elapsed } : candidate,
@@ -83,7 +89,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       );
       setSession((current) => ({ device, phase: "connecting", attempt: current.attempt + 1 }));
     },
-    [elapsed],
+    [elapsed, session],
   );
 
   const value = useMemo<DemoValue>(
@@ -138,10 +144,14 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         );
       },
       reconnect() {
-        connect(session.device);
+        // With the PC's settings as they are now, or as they were if it was deleted.
+        connect(devices.find((device) => device.id === session.device.id) ?? session.device);
       },
       closeSession() {
-        setSession((current) => ({ ...current, phase: "closed" }));
+        setSession((current) => ({
+          ...current,
+          phase: current.phase === "active" && current.device.remoteApp.enabled ? "hidden" : "closed",
+        }));
       },
     }),
     [devices, elapsed, session, connect, ui],

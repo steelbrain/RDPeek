@@ -68,10 +68,14 @@ from the Swift sources, so check these when you change one:
 | `lib/devices.ts` | `Sources/App/AppTheme.swift`, `Sources/Storage/DeviceProfileStore.swift`, `Sources/Storage/SessionQualityMode.swift` |
 
 The liberties they take on purpose: clicking a tile gives it a new
-color, where in the app a PC's color is picked once, when you add it. And
+color, where in the app a PC's color is picked once, when you add it.
 Reopen Now, in the Settings window's language alert, only says what the
 app would do; the page assumes a Mac set to its own language and stays in
-it. The remote desktop inside the session window is a Windows PC in
+it. Share a Folder… adds an example folder instead of opening macOS's
+folder chooser. A PC without a password connects all the same, where the
+app would ask for one. And a PC that opens a program (RemoteApp) keeps its
+session window in view, with what it shows beside the program's windows,
+as those aren't drawn. The remote desktop inside the session window is a Windows PC in
 English on every page.
 
 ## Languages
@@ -106,7 +110,7 @@ component that skips the dictionaries. It warns on a translated sentence
 left identical to English. Text that is English on purpose is listed, with
 why, in `ENGLISH_BY_DESIGN` in `scripts/check-strings.mjs`.
 
-The translations other than English were drafted by AI on 2026-11-16 and
+The translations other than English were drafted by AI, from 2026-11-16 on, and
 have had no native speaker's review; a correction from one is welcome.
 
 ## Conventions

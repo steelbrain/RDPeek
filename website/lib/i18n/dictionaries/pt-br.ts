@@ -47,7 +47,8 @@ export const ptBr: Dictionary = {
       "A área de trabalho remota começa com o tamanho da sua tela e acompanha a janela quando você a redimensiona, com suporte a HiDPI. Um computador remoto com várias telas mantém a própria disposição, e você escolhe quais delas mostrar. O Office Desktop, na grade acima, tem duas.",
       "Resolução define a nitidez de uma área de trabalho que acompanha a janela. Qualidade, o padrão, pede ao servidor todos os pixels da janela. Equilibrada pede até 1,5 vez o tamanho da janela em pontos, e Rápida, o tamanho dela em pontos; o RDPeek amplia qualquer uma das duas para caber. Em uma tela Retina, isso dá pouco mais da metade dos pixels com Equilibrada e um quarto com Rápida, e assim o servidor tem menos pixels para codificar e enviar.",
       "Escolha a resolução para todos os PCs nos Ajustes, que aparecem na seção Idiomas mais abaixo, ou para um único PC em Opções, nos ajustes dele. Uma alteração chega a uma sessão aberta, sem reconectar, assim que a área de trabalho dela acompanha a janela. Em uma tela que não é Retina, ou com um PC que não consegue redimensionar a área de trabalho, as três são iguais.",
-      "O vídeo chega em H.264, no formato AVC420 ou AVC444, e é decodificado em hardware pelo VideoToolbox. Os quadros são apresentados pelo display link, no ritmo da taxa de atualização da sua tela.",
+      "Um PC pode abrir um único programa em vez da área de trabalho, como RemoteApp. Abrir um programa em vez da área de trabalho, nos ajustes do PC, fica desativado até você ativá-lo. As janelas do programa passam então a aparecer entre as do seu Mac, e a janela da sessão se oculta até que o PC precise de você na área de trabalho dele, como para desbloqueá-lo. O Windows abre apenas os programas que o administrador permitiu.",
+      "Quando o servidor envia H.264, no formato AVC420 ou AVC444, o VideoToolbox o decodifica em hardware. Os quadros são apresentados pelo display link, no ritmo da taxa de atualização da sua tela.",
     ],
   },
   languages: {
@@ -79,16 +80,17 @@ export const ptBr: Dictionary = {
       "<kbd>⌘?</kbd> abre a Ajuda, com os demais atalhos. Enquanto uma sessão estiver com o seu teclado, os atalhos ⌘ do próprio RDPeek também vão para o computador remoto; por isso, os comandos dele também estão no menu ⋯ e no menu Sessão.",
   },
   clipboard: {
-    title: "Área de transferência",
+    title: "Área de transferência e pastas",
     paragraphs: [
       "Textos e arquivos são copiados nos dois sentidos entre o seu Mac e o computador remoto. O compartilhamento da área de transferência é definido para cada PC, então você pode mantê-lo desativado para uma máquina em que não confia.",
       "Com o compartilhamento ativado, a área de transferência é compartilhada durante toda a sessão, e Sincronizar Área de Transferência Agora envia a sua cópia mais recente se o computador remoto ainda não a tiver. Com ele desativado, Compartilhar Área de Transferência por 30 Segundos o ativa só pelo tempo suficiente para passar algo para o outro lado. Os dois comandos estão no menu ⋯ da janela de sessão acima.",
+      "Pastas Compartilhadas, nos ajustes de um PC, dá às sessões dele acesso às pastas do seu Mac que você escolher. O Windows as mostra no Explorador de Arquivos, em “Este Computador”. Durante a conexão, o computador remoto pode ler, alterar e apagar tudo o que há nelas, e nada fora delas.",
     ],
   },
   security: {
     title: "Senhas e certificados",
     paragraphs: [
-      "As senhas ficam guardadas nas suas Chaves, um item por conta, host e porta, e cada uma é removida quando você apaga o último PC que a usa ou deixa de lembrá-la. Se preferir não salvar uma senha, a janela da sessão a pede quando você se conecta, e o RDPeek a mantém na memória até você encerrar o app. Os PCs salvos ficam nas preferências do app e nunca incluem uma senha.",
+      "As senhas ficam guardadas nas suas Chaves, um item por conta, host e porta, e cada uma é removida quando você apaga o último PC que a usa ou deixa de lembrá-la. Se preferir não salvar uma senha, a janela da sessão a pede quando você se conecta, e o RDPeek a mantém na memória até você encerrar o app se o servidor a tiver verificado antes de mostrar a área de trabalho. Para um servidor que a pede na própria tela de início de sessão, como o xrdp, salve-a nos ajustes do PC. Os PCs salvos ficam nas preferências do app e nunca incluem uma senha.",
       "Quando o seu Mac não confia no certificado de um servidor, o RDPeek para antes de enviar qualquer credencial e mostra um aviso como o que está abaixo. Confiar e Conectar fixa a impressão digital SHA-256 do certificado para esse host e porta. Se depois o servidor mostrar um certificado diferente em que o seu Mac não confia, a conexão para de novo e avisa que o certificado mudou.",
       "Um servidor cujo início de sessão usa uma versão desatualizada da Autenticação no Nível da Rede, o CredSSP sem a atualização de segurança de 2018, é recusado antes que qualquer senha seja enviada. Conectar Mesmo Assim permite esse início de sessão apenas nessa conexão, exceto em um servidor para o qual a sessão foi repassada, por exemplo, por um balanceador de carga.",
     ],
@@ -112,7 +114,7 @@ export const ptBr: Dictionary = {
       noResultsHint: "Verifique a ortografia ou tente uma nova busca.",
     },
     addPC: {
-      caption: "Digite um host para ver o cartão assumir o nome dele. Salvar adiciona o PC à grade no topo da página.",
+      caption: "Digite um host para ver o cartão assumir o nome dele. Salvar adiciona o PC à grade no topo da página. Compartilhar uma Pasta… adiciona um exemplo aqui; o app abre o seletor de pastas do macOS.",
       added: "“{name}” foi adicionado à grade no topo da página.",
       addedAndConnecting: "“{name}” foi adicionado e está se conectando na janela da sessão abaixo.",
     },
@@ -124,6 +126,8 @@ export const ptBr: Dictionary = {
       closed: "A janela da sessão está fechada.",
       openAnother: "Clique duas vezes em um PC no topo da página para abrir outra.",
       connectAgain: "Conectar a {name} novamente",
+      program:
+        "No app, esta janela se oculta assim que as janelas do programa aparecem; elas não são desenhadas aqui. Mostrar Janela da Sessão, no menu Sessão, a traz de volta.",
       deviceDeleted: "{name} foi apagado da grade. Como no app, a sessão dele continua, mas o RDPeek não guarda nenhuma senha para ele.",
       closeWindow: "Fechar a janela da sessão",
       closeStats: "Fechar Estatísticas para Nerds",

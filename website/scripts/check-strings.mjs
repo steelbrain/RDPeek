@@ -44,7 +44,7 @@ function enclosingFunction(node) {
   return null;
 }
 /** Words that are the same in every language. */
-const SAME_IN_EVERY_LANGUAGE = new Set(["RDPeek", "Anees Iqbal", "Windows Laptop"]);
+const SAME_IN_EVERY_LANGUAGE = new Set(["RDPeek", "Anees Iqbal", "Windows Laptop", "RemoteApp", "||WordPad"]);
 
 // --- The program -------------------------------------------------------------
 

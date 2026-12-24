@@ -1,9 +1,26 @@
 "use client";
 
-import { useId, useState } from "react";
-import { RESOLUTIONS, TIMEOUT_RANGE, deviceGradient, monogram, type DeviceDraft } from "@/lib/devices";
+import { useEffect, useId, useRef, useState, type RefObject } from "react";
+import {
+  EXAMPLE_FOLDERS,
+  RESOLUTIONS,
+  TIMEOUT_RANGE,
+  deviceGradient,
+  monogram,
+  programName,
+  type DeviceDraft,
+  type SharedFolder,
+} from "@/lib/devices";
 import { useI18n } from "../I18n";
 import { FormSection, PopUpRow, Row, StepperRow, SwitchRow } from "./MacForm";
+import { FolderIcon, MinusCircleIcon } from "./MacUI";
+
+/** Stands in for the saved password the app reads from the Keychain, which shows as dots. */
+const SAVED_PASSWORD = "saved-password";
+
+/** The limits of a RemoteApp's program and directory, and of its arguments (RemoteAppSettings). */
+const MAX_PATH_LENGTH = 260;
+const MAX_ARGUMENTS_LENGTH = 8000;
 
 /**
  * The Add PC / Edit PC sheet, after DeviceEditorSheet.swift: the same
@@ -14,6 +31,7 @@ export function DeviceEditorSheet({
   initial,
   hue,
   isNew,
+  takesFocus = false,
   onCancel,
   onSave,
   onSaveAndConnect,
@@ -22,6 +40,8 @@ export function DeviceEditorSheet({
   initial: DeviceDraft;
   hue: number;
   isNew: boolean;
+  /** Whether the first field gets the keyboard, as when the app opens the sheet. */
+  takesFocus?: boolean;
   onCancel: () => void;
   onSave: (draft: DeviceDraft) => void;
   onSaveAndConnect: (draft: DeviceDraft) => void;
@@ -33,7 +53,7 @@ export function DeviceEditorSheet({
   const [portText, setPortText] = useState(String(initial.port));
   const [username, setUsername] = useState(initial.username);
   const [domain, setDomain] = useState(initial.domain);
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState(initial.rememberPassword ? SAVED_PASSWORD : "");
   const [rememberPassword, setRememberPassword] = useState(initial.rememberPassword);
   const [clipboard, setClipboard] = useState(initial.clipboard);
   const [audio, setAudio] = useState(initial.audio);
@@ -41,7 +61,16 @@ export function DeviceEditorSheet({
   const [resolution, setResolution] = useState(initial.resolution);
   const [acceptUntrusted, setAcceptUntrusted] = useState(initial.acceptUntrusted);
   const [timeout, setTimeoutSeconds] = useState(initial.timeout);
+  const [sharedFolders, setSharedFolders] = useState(initial.sharedFolders);
+  const [remoteApp, setRemoteApp] = useState(initial.remoteApp);
   const [validationMessage, setValidationMessage] = useState<string | null>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (takesFocus) nameRef.current?.focus({ preventScroll: true });
+    // Only as the sheet opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const previewName = name.trim() || host.trim() || ui("New PC");
   const canSave = host.trim().length > 0;
@@ -50,6 +79,36 @@ export function DeviceEditorSheet({
     const port = /^\d+$/.test(portText.trim()) ? Number(portText.trim()) : NaN;
     if (!(port > 0 && port <= 65535)) {
       setValidationMessage(ui("Port must be a number between 1 and 65535."));
+      return null;
+    }
+    const program = remoteApp.program.trim();
+    const workingDirectory = remoteApp.workingDirectory.trim();
+    if (remoteApp.enabled && (!program || !programName(program))) {
+      setValidationMessage(ui("Enter the program to open, or turn off “Open a program instead of the desktop”."));
+      return null;
+    }
+    if (
+      remoteApp.enabled &&
+      (program.length > MAX_PATH_LENGTH ||
+        remoteApp.arguments.length > MAX_ARGUMENTS_LENGTH ||
+        workingDirectory.length > MAX_PATH_LENGTH)
+    ) {
+      setValidationMessage(
+        ui(
+          "The program, its arguments or its working directory is too long. A path can have 260 characters, and the arguments 8000.",
+        ),
+      );
+      return null;
+    }
+    const account = `${domain.trim()}\\${username.trim()}`;
+    const keepsSavedPassword =
+      initial.rememberPassword && account === `${initial.domain.trim()}\\${initial.username.trim()}`;
+    if (rememberPassword && !username.trim()) {
+      setValidationMessage(ui("A username is required to remember the password in Keychain."));
+      return null;
+    }
+    if (rememberPassword && !password && !keepsSavedPassword) {
+      setValidationMessage(ui("Enter a password to remember, or turn off “Remember password in Keychain”."));
       return null;
     }
     setValidationMessage(null);
@@ -66,7 +125,14 @@ export function DeviceEditorSheet({
       acceptUntrusted,
       timeout,
       resolution,
+      sharedFolders,
+      remoteApp: { ...remoteApp, program, workingDirectory },
     };
+  }
+
+  function shareNextFolder() {
+    const next = EXAMPLE_FOLDERS.find((folder) => !sharedFolders.some((shared) => shared.path === folder.path));
+    if (next) setSharedFolders([...sharedFolders, next]);
   }
 
   function save(andConnect: boolean) {
@@ -82,6 +148,9 @@ export function DeviceEditorSheet({
       role="dialog"
       aria-label={isNew ? ui("Add PC") : ui("Edit PC")}
       onKeyDown={(event) => {
+        // Return and Escape also end what an input method is composing;
+        // Safari sends that Return as key code 229, after the composition.
+        if (event.nativeEvent.isComposing || event.keyCode === 229) return;
         if (event.key === "Escape") {
           event.stopPropagation();
           onCancel();
@@ -107,7 +176,13 @@ export function DeviceEditorSheet({
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">
         <FormSection title={ui("PC")}>
-          <TextRow label={ui("Name")} value={name} onChange={setName} placeholder={ui("Optional, e.g. Build Server")} />
+          <TextRow
+            label={ui("Name")}
+            value={name}
+            onChange={setName}
+            placeholder={ui("Optional, e.g. Build Server")}
+            inputRef={nameRef}
+          />
           <TextRow label={ui("Host")} value={host} onChange={setHost} placeholder={ui("hostname or IP address")} />
           <TextRow label={ui("Port")} value={portText} onChange={setPortText} inputMode="numeric" />
         </FormSection>
@@ -163,6 +238,61 @@ export function DeviceEditorSheet({
             decreaseLabel={text.sheet.decreaseTimeout}
           />
         </FormSection>
+
+        <FormSection
+          title={ui("Shared Folders")}
+          footer={ui(
+            "While connected, the remote computer can read, change and delete everything in these folders. Windows lists them in File Explorer under This PC. A change applies from the next connection.",
+          )}
+        >
+          {sharedFolders.map((folder) => (
+            <SharedFolderRow
+              key={folder.path}
+              folder={folder}
+              onRemove={() => setSharedFolders(sharedFolders.filter((shared) => shared.path !== folder.path))}
+            />
+          ))}
+          <Row>
+            <button type="button" className="mac-button" onClick={shareNextFolder}>
+              {ui("Share a Folder…")}
+            </button>
+          </Row>
+        </FormSection>
+
+        <FormSection
+          title="RemoteApp"
+          footer={ui(
+            "Shows the program's windows among this Mac's own. Enter its path on the PC, or || and the alias it is published under. Windows opens only programs its administrator has allowed. If the windows are half their size, as with xrdp, set Resolution to Fast.",
+          )}
+        >
+          <SwitchRow
+            label={ui("Open a program instead of the desktop")}
+            checked={remoteApp.enabled}
+            onChange={(enabled) => setRemoteApp({ ...remoteApp, enabled })}
+          />
+          {remoteApp.enabled ? (
+            <>
+              <TextRow
+                label={ui("Program")}
+                value={remoteApp.program}
+                onChange={(program) => setRemoteApp({ ...remoteApp, program })}
+                placeholder="||WordPad"
+              />
+              <TextRow
+                label={ui("Arguments")}
+                value={remoteApp.arguments}
+                onChange={(value) => setRemoteApp({ ...remoteApp, arguments: value })}
+                placeholder={ui("Optional")}
+              />
+              <TextRow
+                label={ui("Working Directory")}
+                value={remoteApp.workingDirectory}
+                onChange={(workingDirectory) => setRemoteApp({ ...remoteApp, workingDirectory })}
+                placeholder={ui("Optional")}
+              />
+            </>
+          ) : null}
+        </FormSection>
       </div>
 
       <div className="border-t border-mac-sep bg-mac-bar p-4">
@@ -174,11 +304,11 @@ export function DeviceEditorSheet({
             {validationMessage}
           </p>
         ) : null}
-        <div className="flex items-center gap-2">
-          <button type="button" className="mac-button" onClick={onCancel}>
+        {/* On a phone, the longer languages' buttons take two lines. */}
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <button type="button" className="mac-button mr-auto" onClick={onCancel}>
             {ui("Cancel")}
           </button>
-          <span className="flex-1" />
           <button type="button" className="mac-button" disabled={!canSave} onClick={() => save(false)}>
             {ui("Save")}
           </button>
@@ -191,6 +321,31 @@ export function DeviceEditorSheet({
   );
 }
 
+/** One shared folder: where it is on the Mac, and the name the remote computer finds it under. */
+function SharedFolderRow({ folder, onRemove }: { folder: SharedFolder; onRemove: () => void }) {
+  const { ui } = useI18n();
+  return (
+    <Row>
+      <span className="flex min-w-0 items-center gap-2.5">
+        <FolderIcon className="size-4 shrink-0 text-mac-label-2" />
+        <span className="min-w-0">
+          <span className="block truncate">{folder.path}</span>
+          <span className="block truncate text-[11px] text-mac-label-2">{`\\\\tsclient\\${folder.drive}`}</span>
+        </span>
+      </span>
+      <button
+        type="button"
+        title={ui("Stop sharing this folder")}
+        aria-label={ui("Stop sharing this folder")}
+        onClick={onRemove}
+        className="grid size-[22px] shrink-0 place-items-center rounded-[5px] text-mac-label-2 hover:text-mac-label"
+      >
+        <MinusCircleIcon className="size-4" />
+      </button>
+    </Row>
+  );
+}
+
 function TextRow({
   label,
   value,
@@ -198,6 +353,7 @@ function TextRow({
   placeholder,
   secure = false,
   inputMode,
+  inputRef,
 }: {
   label: string;
   value: string;
@@ -205,6 +361,7 @@ function TextRow({
   placeholder?: string;
   secure?: boolean;
   inputMode?: "numeric";
+  inputRef?: RefObject<HTMLInputElement | null>;
 }) {
   const id = useId();
   return (
@@ -213,6 +370,7 @@ function TextRow({
         {label}
       </label>
       <input
+        ref={inputRef}
         id={id}
         type={secure ? "password" : "text"}
         value={value}

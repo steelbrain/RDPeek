@@ -55,7 +55,8 @@ export const en = {
       "The remote desktop starts at your screen’s size and follows the window as you resize it, HiDPI aware. A remote computer with several displays keeps its own layout, and you choose which of them to show. Office Desktop, in the grid above, has two.",
       "Resolution sets how sharp a desktop that follows the window is. Quality, the default, asks the server for every pixel of the window. Balanced asks for up to 1.5 times the window’s size in points, and Fast for its size in points; RDPeek scales either up to fit. On a Retina display, that is a little over half the pixels with Balanced and a quarter with Fast, so the server has fewer to encode and send.",
       "Choose it for all PCs in Settings, shown under Languages below, or for one PC under Options in its settings. A change reaches an open session without reconnecting once its desktop follows the window. On a display that isn’t Retina, or with a PC that can’t resize its desktop, the three are the same.",
-      "Video arrives as H.264, in AVC420 or AVC444, and is decoded in hardware by VideoToolbox. Frames are presented on the display link, in time with your screen’s refresh.",
+      "A PC can open one program instead of its desktop, as a RemoteApp. “Open a program instead of the desktop”, in the PC’s settings, is off until you turn it on. The program’s windows then show among your Mac’s own, and the session window hides until the PC needs you at its desktop, such as to unlock it. Windows opens only programs its administrator has allowed.",
+      "Where the server sends H.264, in AVC420 or AVC444, VideoToolbox decodes it in hardware. Frames are presented on the display link, in time with your screen’s refresh.",
     ],
   },
   languages: {
@@ -87,16 +88,17 @@ export const en = {
       "<kbd>⌘?</kbd> opens Help with the rest. While a session has your keyboard, RDPeek’s own ⌘ shortcuts go to the remote too, so its commands are also in the ⋯ menu and the Session menu.",
   },
   clipboard: {
-    title: "Clipboard",
+    title: "Clipboard and folders",
     paragraphs: [
       "Text and files copy both ways between your Mac and the remote computer. Clipboard sharing is set for each PC, so you can keep it off for a machine you don’t trust.",
       "With sharing on, the clipboard is shared for the whole session, and Sync Clipboard Now sends your latest copy if the remote doesn’t have it yet. With it off, Share Clipboard for 30 Seconds turns it on just long enough to move something across. Both are in the ⋯ menu of the session window above.",
+      "Shared Folders, in a PC’s settings, gives its sessions the folders of your Mac that you choose. Windows lists them in File Explorer under This PC. While connected, the remote computer can read, change and delete everything in them, and nothing outside them.",
     ],
   },
   security: {
     title: "Passwords and certificates",
     paragraphs: [
-      "Passwords are kept in your Keychain, one item per account, host and port, and removed when you delete the last PC that uses one or stop remembering it. If you’d rather not save a password, the session window asks for it when you connect, and RDPeek keeps it in memory until you quit. Saved PCs live in the app’s preferences and never include a password.",
+      "Passwords are kept in your Keychain, one item per account, host and port, and removed when you delete the last PC that uses one or stop remembering it. If you’d rather not save a password, the session window asks for it when you connect, and RDPeek keeps it in memory until you quit if the server checked it before showing the desktop. For a server that asks on a sign-in screen of its own instead, such as xrdp, save it in the PC’s settings. Saved PCs live in the app’s preferences and never include a password.",
       "When your Mac doesn’t trust a server’s certificate, RDPeek stops before any credentials are sent and shows a warning like the one below. Trust and Connect pins the certificate’s SHA-256 fingerprint to that host and port. If the server later shows a different certificate your Mac doesn’t trust, the connection stops again and says the certificate changed.",
       "A server that signs in with an outdated version of Network Level Authentication, CredSSP without the 2018 security update, is refused before any password is sent. Connect Anyway lets it sign in for that one connection, except on a server the session was passed on to, such as by a load balancer.",
     ],
@@ -122,7 +124,7 @@ export const en = {
       noResultsHint: "Check the spelling or try a new search.",
     },
     addPC: {
-      caption: "Type a host to see the tile take its name. Save adds the PC to the grid at the top of the page.",
+      caption: "Type a host to see the tile take its name. Save adds the PC to the grid at the top of the page. Share a Folder… adds an example here; the app opens macOS’s folder chooser.",
       added: "Added “{name}” to the grid at the top of the page.",
       addedAndConnecting: "Added “{name}”. It’s connecting in the session window below.",
     },
@@ -134,6 +136,8 @@ export const en = {
       closed: "The session window is closed.",
       openAnother: "Double-click a PC at the top of the page to open another.",
       connectAgain: "Connect to {name} again",
+      program:
+        "In the app, this window hides once the program’s own windows show, which aren’t drawn here. Show Session Window, in the Session menu, brings it back.",
       deviceDeleted: "{name} was deleted from the grid. As in the app, its session goes on, but RDPeek keeps no password for it.",
       closeWindow: "Close session window",
       closeStats: "Close Stats for Nerds",

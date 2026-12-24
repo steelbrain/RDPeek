@@ -6,6 +6,7 @@ import {
   deviceGradient,
   displayName,
   monogram,
+  programName,
   relativeTimeText,
   subtitle,
   type DemoDevice,
@@ -23,6 +24,7 @@ import {
   SearchIcon,
   SortIcon,
   TrafficLights,
+  WindowIcon,
   type MenuEntry,
 } from "./MacUI";
 
@@ -58,8 +60,7 @@ export function ConnectionCenterWindow() {
       (device) =>
         !trimmedQuery ||
         displayName(device).toLowerCase().includes(trimmedQuery) ||
-        device.host.toLowerCase().includes(trimmedQuery) ||
-        device.username.toLowerCase().includes(trimmedQuery),
+        subtitle(device).toLowerCase().includes(trimmedQuery),
     )
     .sort((a, b) => {
       if (sortOrder === "recent" && a.lastUsedAt !== b.lastUsedAt) {
@@ -67,7 +68,7 @@ export function ConnectionCenterWindow() {
         if (b.lastUsedAt === null) return -1;
         return b.lastUsedAt - a.lastUsedAt;
       }
-      return displayName(a).localeCompare(displayName(b), tag, { sensitivity: "base" });
+      return displayName(a).localeCompare(displayName(b), tag, { sensitivity: "base", numeric: true });
     });
 
   function select(id: string | null) {
@@ -243,7 +244,10 @@ export function ConnectionCenterWindow() {
             <MacMenu
               label={fill(text.grid.actions, { name: displayName(contextDevice) })}
               entries={contextEntries}
-              onClose={() => setContextMenu(null)}
+              onClose={() => {
+                setContextMenu(null);
+                gridRef.current?.focus({ preventScroll: true });
+              }}
               style={{ left: Math.max(4, contextMenu.x), top: Math.max(4, contextMenu.y) }}
             />
           ) : null}
@@ -256,7 +260,11 @@ export function ConnectionCenterWindow() {
                 initial={editedDevice ?? EMPTY_DRAFT}
                 hue={editor.mode === "new" ? editor.hue : (editedDevice?.hue ?? 0)}
                 isNew={editor.mode === "new"}
-                onCancel={() => setEditor(null)}
+                takesFocus
+                onCancel={() => {
+                  setEditor(null);
+                  gridRef.current?.focus({ preventScroll: true });
+                }}
                 onSave={(draft) => {
                   const saved =
                     editor.mode === "new" ? demo.addDevice(draft, editor.hue) : demo.updateDevice(editor.id, draft);
@@ -350,6 +358,8 @@ function DeviceCard({
 }) {
   const { ui, tag } = useI18n();
   const name = displayName(device);
+  const program = device.remoteApp.enabled ? programName(device.remoteApp.program) : null;
+  const TileIcon = device.remoteApp.enabled ? WindowIcon : DisplayIcon;
   const lastUsed =
     device.lastUsedAt === null ? null : ui("Last used %@", relativeTimeText(elapsed - device.lastUsedAt, tag));
   return (
@@ -357,7 +367,7 @@ function DeviceCard({
       id={`device-${device.id}`}
       role="option"
       aria-selected={selected}
-      aria-label={[name, subtitle(device), lastUsed].filter(Boolean).join(", ")}
+      aria-label={[name, program, subtitle(device), lastUsed].filter(Boolean).join(", ")}
       onClick={onClick}
       onDoubleClick={onDoubleClick}
       onContextMenu={onContextMenu}
@@ -367,7 +377,7 @@ function DeviceCard({
         className="device-tile-color relative h-[124px] overflow-hidden max-sm:h-[96px]"
         style={{ background: deviceGradient(device.hue) }}
       >
-        <DisplayIcon className="absolute left-[calc(50%-18px)] top-[calc(50%-30px)] size-[92px] text-white/[0.14] [stroke-width:0.6]" />
+        <TileIcon className="absolute left-[calc(50%-18px)] top-[calc(50%-30px)] size-[92px] text-white/[0.14] [stroke-width:0.6]" />
         <span className="absolute inset-0 grid place-items-center font-rounded text-[34px] font-semibold text-white/[0.92] [text-shadow:0_2px_4px_rgba(0,0,0,0.25)] max-sm:text-[28px]">
           {monogram(name, ui("PC"))}
         </span>

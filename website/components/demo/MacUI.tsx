@@ -55,6 +55,27 @@ export const DisplayIcon = (p: IconProps) => (
   </Svg>
 );
 
+/** The windows of a program (SF Symbols' macwindow). */
+export const WindowIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <rect x="1.8" y="2.6" width="12.4" height="10.8" rx="1.8" />
+    <path d="M4 4.7h.01M5.6 4.7h.01M7.2 4.7h.01" />
+  </Svg>
+);
+
+export const FolderIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M1.8 11.7V4.3c0-.7.5-1.2 1.2-1.2h2.6l1.5 1.5H13c.7 0 1.2.5 1.2 1.2v5.9c0 .7-.5 1.2-1.2 1.2H3c-.7 0-1.2-.5-1.2-1.2ZM1.8 6.9h12.4" strokeWidth="1.1" />
+  </Svg>
+);
+
+export const MinusCircleIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="8" cy="8" r="6.2" strokeWidth="1.1" />
+    <path d="M5.4 8h5.2" strokeWidth="1.1" />
+  </Svg>
+);
+
 export const EllipsisCircleIcon = (p: IconProps) => (
   <Svg {...p}>
     <circle cx="8" cy="8" r="6.2" />
@@ -176,7 +197,8 @@ const ITEM_SELECTOR = '[role^="menuitem"]:not([aria-disabled="true"])';
 /**
  * A macOS menu: blurred surface, accent highlight, checkmark column. Arrow
  * keys move between items, Escape closes, and a click outside closes it
- * unless it lands on `anchorRef` (the button that toggles it).
+ * unless it lands on `anchorRef` (the button that toggles it). Escape and
+ * choosing an item give the keyboard back to that button.
  */
 export function MacMenu({
   entries,
@@ -298,6 +320,7 @@ export function MacMenu({
                 }
                 entry.onSelect?.();
                 onClose();
+                anchorRef?.current?.focus({ preventScroll: true });
               }}
               className={`mac-menu-item grid h-[22px] w-full grid-cols-[14px_1fr_auto] items-center gap-x-[5px] whitespace-nowrap rounded-[4px] px-[6px] text-left ${
                 entry.disabled ? "text-mac-label-3" : entry.destructive ? "text-mac-red" : ""
@@ -313,6 +336,7 @@ export function MacMenu({
               <MacMenu
                 entries={entry.submenu}
                 label={entry.label}
+                anchorRef={anchorRef}
                 onClose={onClose}
                 onBack={() => {
                   setOpenSubmenu(null);
