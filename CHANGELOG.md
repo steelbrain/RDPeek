@@ -13,8 +13,8 @@ RDPKit 0.11.0.
 - Saved PCs, settings and trusted certificates move into the sandbox the
   first time this version opens. They are copied once: an older RDPeek
   opened later shows them as they were before, and changes made in it do
-  not come over. A language set for RDPeek in System Settings has to be
-  set again; one picked in RDPeek's Settings is kept.
+  not come over. RDPeek starts in the language last picked in its own
+  Settings; one set for it in System Settings has to be set again.
 - macOS refuses to run a script copied from a remote computer, or written
   by one into a shared folder, until its quarantine is removed, as with
   files from other sandboxed apps.
@@ -59,7 +59,9 @@ RDPKit 0.11.0.
   when the PC needs you at its desktop, such as to sign in or unlock it,
   or with Show Session Window in the Session menu. The session ends
   shortly after the program's last window closes. Windows opens only
-  programs its administrator has allowed.
+  programs its administrator has allowed. Messages that a session's
+  window shows, such as for the clipboard, show at the bottom of the
+  screen while that window is hidden.
 - Alt chords reach a full-screen Microsoft Remote Desktop inside the
   session: RDPeek sends what follows a newly pressed Alt at least 50 ms
   after it, as that client's keyboard hook loses an Alt that arrives with

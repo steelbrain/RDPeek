@@ -389,7 +389,7 @@ final class SessionModelsTests: XCTestCase {
         func configuration(
             legacyCredSSP: Bool = false,
             audioPlaybackEnabled: Bool = false,
-            sharedFolders: [SharedFolder] = [],
+            sharedDrives: [RDPSharedDrive] = [],
             remoteApp: RDPRemoteApp? = nil,
             computerName: String? = "Studio"
         ) -> RDPConnectionConfiguration {
@@ -402,7 +402,7 @@ final class SessionModelsTests: XCTestCase {
                 keyboard: japanese,
                 audioPlaybackEnabled: audioPlaybackEnabled,
                 legacyCredSSP: legacyCredSSP,
-                sharedFolders: sharedFolders,
+                sharedDrives: sharedDrives,
                 remoteApp: remoteApp,
                 computerName: computerName
             )
@@ -444,10 +444,8 @@ final class SessionModelsTests: XCTestCase {
         let wordPad = RDPRemoteApp(program: "||WordPad")
         XCTAssertEqual(configuration(remoteApp: wordPad).remoteApp, wordPad)
         XCTAssertEqual(attempt.sharedDrives, [])
-        XCTAssertEqual(
-            configuration(sharedFolders: [SharedFolder(path: "/Users/me/Shared")]).sharedDrives,
-            [RDPSharedDrive(name: "Shared", url: URL(fileURLWithPath: "/Users/me/Shared", isDirectory: true))]
-        )
+        let drive = RDPSharedDrive(name: "Shared", url: URL(fileURLWithPath: "/Users/me/Shared", isDirectory: true))
+        XCTAssertEqual(configuration(sharedDrives: [drive]).sharedDrives, [drive])
         XCTAssertEqual(attempt.clientName, "Studio")
         XCTAssertEqual(configuration(computerName: nil).clientName, "RDPeek")
     }
@@ -459,9 +457,30 @@ final class SessionModelsTests: XCTestCase {
         let refused = RDPConnectionWarning(code: "shared-drive-rejected", message: "Work: refused")
         let other = RDPConnectionWarning(code: "certificate-untrusted", message: "")
 
-        XCTAssertEqual(SessionSharedFolderNotice.notices(in: [other]), [])
-        XCTAssertEqual(SessionSharedFolderNotice.notices(in: [other, missing, missing]), [.missing])
-        XCTAssertEqual(SessionSharedFolderNotice.notices(in: [refused, missing]), [.missing, .refused])
+        func notices(_ warnings: [RDPConnectionWarning], lacksFolder: Bool = false) -> [SessionSharedFolderNotice] {
+            SessionSharedFolderNotice.notices(in: warnings, lacksFolder: lacksFolder)
+        }
+        XCTAssertEqual(notices([other]), [])
+        XCTAssertEqual(notices([other, missing, missing]), [.missing])
+        XCTAssertEqual(notices([refused, missing]), [.missing, .refused])
+        // One RDPeek could not open is not offered, so RDPKit has nothing
+        // to say of it.
+        XCTAssertEqual(notices([], lacksFolder: true), [.missing])
+        XCTAssertEqual(notices([refused], lacksFolder: true), [.missing, .refused])
+    }
+
+    // MARK: - RemoteApp
+
+    func testASessionThatEndsForAReasonOfItsOwnStillTellsIt() {
+        func endedWithItsProgram(_ errorInfo: UInt32?, failure: RDPConnectionFailure? = nil) -> Bool {
+            makeReport(errorInfo: errorInfo, failure: failure).endedWithItsProgram
+        }
+        XCTAssertTrue(endedWithItsProgram(nil))
+        XCTAssertTrue(endedWithItsProgram(0x0000_000C), "The user logged off")
+        XCTAssertFalse(endedWithItsProgram(0x0000_0002), "An administrator logged the user off")
+        XCTAssertFalse(endedWithItsProgram(0x0000_0003), "The idle time limit")
+        XCTAssertFalse(endedWithItsProgram(0x0000_0005), "Another connection took over")
+        XCTAssertFalse(endedWithItsProgram(nil, failure: .legacyCredSSPVersion(version: 3)))
     }
 
     // MARK: - Attempt outcomes
@@ -898,7 +917,7 @@ final class SessionModelsTests: XCTestCase {
             keyboard: .unitedStates,
             audioPlaybackEnabled: false,
             legacyCredSSP: false,
-            sharedFolders: [],
+            sharedDrives: [],
             remoteApp: nil,
             computerName: nil
         )

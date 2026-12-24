@@ -53,9 +53,58 @@ final class SharedFolderTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(SharedFolder.self, from: JSONEncoder().encode(folder)), folder)
     }
 
+    func testOnlyFoldersThatOpenAreOfferedUnderTheNamesTheSettingsShow() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer {
+            try? FileManager.default.removeItem(at: root)
+        }
+        let folders = try ["a/Work", "b/Work"].map { name in
+            let url = root.appendingPathComponent(name, isDirectory: true)
+            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+            return try SharedFolder(chosen: url)
+        }
+        let all = SharedFolderAccess(to: folders)
+        XCTAssertEqual(all.drives, SharedFolder.drives(for: folders))
+        XCTAssertFalse(all.lacksFolder)
+
+        try FileManager.default.removeItem(at: folders[0].url)
+        let rest = SharedFolderAccess(to: folders)
+        XCTAssertEqual(rest.drives.map(\.name), ["Work_2"])
+        XCTAssertTrue(rest.lacksFolder)
+
+        // One saved without access.
+        let bare = SharedFolderAccess(to: [SharedFolder(path: folders[1].path)])
+        XCTAssertEqual(bare.drives, [])
+        XCTAssertTrue(bare.lacksFolder)
+        XCTAssertFalse(SharedFolderAccess(to: []).lacksFolder)
+    }
+
     func testChoosingAFolderThatIsGoneFails() {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         XCTAssertThrowsError(try SharedFolder(chosen: url))
+    }
+
+    func testAFolderIsRecognizedByWhatItIsNotByItsSpelling() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let work = root.appendingPathComponent("Work", isDirectory: true)
+        let other = root.appendingPathComponent("Other", isDirectory: true)
+        let link = root.appendingPathComponent("Link")
+        defer {
+            try? FileManager.default.removeItem(at: root)
+        }
+        for folder in [work, other] {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        }
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: work)
+
+        XCTAssertTrue(SharedFolderAccess.isSameFolder(work, work))
+        XCTAssertTrue(SharedFolderAccess.isSameFolder(link, work))
+        XCTAssertFalse(SharedFolderAccess.isSameFolder(other, work))
+        XCTAssertFalse(SharedFolderAccess.isSameFolder(root.appendingPathComponent("Gone"), work))
+        let lowercase = root.appendingPathComponent("work", isDirectory: true)
+        if FileManager.default.fileExists(atPath: lowercase.path) {
+            XCTAssertTrue(SharedFolderAccess.isSameFolder(lowercase, work))
+        }
     }
 
     func testAFolderHasOneSpelling() {

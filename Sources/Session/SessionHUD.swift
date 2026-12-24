@@ -667,6 +667,9 @@ private struct SessionCertificateBanner: View {
 
 struct SessionToastRoot: View {
     @ObservedObject var model: SessionHUDModel
+    /// In a clear window over the Mac's desktop, where a material has
+    /// nothing to blur.
+    var isOverDesktop = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -680,7 +683,10 @@ struct SessionToastRoot: View {
                 .font(.callout)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 9)
-                .background(.regularMaterial, in: Capsule())
+                .background(
+                    isOverDesktop ? AnyShapeStyle(Color(nsColor: .windowBackgroundColor)) : AnyShapeStyle(.regularMaterial),
+                    in: Capsule()
+                )
                 .overlay {
                     Capsule()
                         .strokeBorder(.white.opacity(0.1), lineWidth: 1)

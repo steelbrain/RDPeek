@@ -126,7 +126,9 @@ struct HelpView: View {
                         desktop, such as to sign in or unlock it, and otherwise with \
                         Show Session Window in the Session menu. The session ends \
                         shortly after the program's last window closes. The Resolution \
-                        it starts with stays until the next connection.
+                        it starts with stays until the next connection. In its windows, \
+                        the ⌘ shortcuts in RDPeek's menus stay with this Mac: ⌘Q quits \
+                        RDPeek. The program's own take ⌃, such as ⌃C.
                         """
                     )
                     HelpBody(

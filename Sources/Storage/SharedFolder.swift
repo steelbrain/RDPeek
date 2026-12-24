@@ -106,10 +106,22 @@ struct SharedFolder: Codable, Equatable, Hashable, Identifiable, Sendable {
 /// released. A folder whose bookmark leads elsewhere, as after it was moved,
 /// is not opened: what is shared is what the PC's settings show.
 final class SharedFolderAccess: Sendable {
+    /// The folders that could be opened, as drives for the server, under
+    /// the names the settings show. The App Sandbox tells that a folder is
+    /// there without access to it too, so RDPKit would offer the server a
+    /// drive that opens nothing.
+    let drives: [RDPSharedDrive]
+    /// Whether a folder could not be opened.
+    let lacksFolder: Bool
     private let urls: [URL]
 
     init(to folders: [SharedFolder]) {
-        urls = folders.compactMap(Self.startAccessing)
+        let opened = zip(folders, SharedFolder.drives(for: folders)).compactMap { folder, drive in
+            Self.startAccessing(folder).map { (url: $0, drive: drive) }
+        }
+        urls = opened.map(\.url)
+        drives = opened.map(\.drive)
+        lacksFolder = opened.count < folders.count
     }
 
     deinit {
@@ -132,10 +144,23 @@ final class SharedFolderAccess: Sendable {
         else {
             return nil
         }
-        guard url.resolvingSymlinksInPath().path == folder.url.resolvingSymlinksInPath().path else {
+        guard isSameFolder(url, folder.url) else {
             url.stopAccessingSecurityScopedResource()
             return nil
         }
         return url
+    }
+
+    /// Whether both lead to one folder, whatever their spelling: a rename
+    /// that only changes case leaves the saved path good on most disks.
+    static func isSameFolder(_ first: URL, _ second: URL) -> Bool {
+        func identifier(_ url: URL) -> (any NSObjectProtocol)? {
+            let values = try? url.resolvingSymlinksInPath().resourceValues(forKeys: [.fileResourceIdentifierKey])
+            return values?.fileResourceIdentifier
+        }
+        guard let first = identifier(first), let second = identifier(second) else {
+            return false
+        }
+        return first.isEqual(second)
     }
 }

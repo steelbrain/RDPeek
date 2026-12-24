@@ -131,6 +131,10 @@ final class SessionViewController: NSViewController {
     /// for a sign-in screen, a lock or an administrator prompt on the
     /// server, and once the session ends.
     private var remoteAppWindows: RDPRemoteAppWindowsController?
+    /// Shows the toasts over the program's windows, while this one is away.
+    private var toastPanel: SessionToastPanel?
+    /// The access to the folders the latest attempt shares.
+    private var sharedFolderAccess = SharedFolderAccess(to: [])
 
     private let canvasView = RemoteDesktopCanvasNSView()
     /// Shows the first frame of a session at once and paces the rest to the
@@ -573,6 +577,13 @@ final class SessionViewController: NSViewController {
 
     private func toast(_ text: String, systemImage: String) {
         hudModel.showToast(text, systemImage: systemImage)
+        // This window is away while a program's show. As it would, the
+        // panel stays out of other apps' way.
+        if openProgram != nil, view.window?.isVisible != true, NSApp.isActive, let screen = NSScreen.main {
+            let panel = toastPanel ?? SessionToastPanel(model: hudModel)
+            toastPanel = panel
+            panel.show(on: screen)
+        }
     }
 
     /// Keeps the snapshot current while Stats for Nerds, its only viewer,
@@ -972,6 +983,7 @@ final class SessionViewController: NSViewController {
         canvasView.keyboard = keyboard
         remoteAppWindows?.keyboard = keyboard
         connectionRequestsAudio = audioPlaybackEnabled
+        sharedFolderAccess = SharedFolderAccess(to: draft.sharedFolders)
         return .sessionAttempt(
             target: target,
             credentials: credentials,
@@ -982,7 +994,7 @@ final class SessionViewController: NSViewController {
             keyboard: keyboard,
             audioPlaybackEnabled: audioPlaybackEnabled,
             legacyCredSSP: legacyCredSSP,
-            sharedFolders: draft.sharedFolders,
+            sharedDrives: sharedFolderAccess.drives,
             remoteApp: remoteAppWindows == nil ? nil : draft.remoteApp.launch,
             computerName: SCDynamicStoreCopyComputerName(nil, nil) as String?
         )
@@ -1002,7 +1014,7 @@ final class SessionViewController: NSViewController {
         let acceptsUntrustedCertificates = draft.hideCertificateWarnings
         let remoteAudioPlayer = remoteAudioPlayer
         let port = configuration.port
-        let sharedFolderAccess = SharedFolderAccess(to: draft.sharedFolders)
+        let sharedFolderAccess = sharedFolderAccess
         // RDPLiveSession runs RDPSessionClient.run on a thread of its own, as
         // it blocks for the whole session, decodes frames off it, and hands
         // its events to the main queue in order.
@@ -1239,7 +1251,7 @@ final class SessionViewController: NSViewController {
     private func finishConnection(_ finishedReport: RDPConnectionReport, configuration: RDPConnectionConfiguration) {
         framePresenter.flush()
         publishRenderMetricsSnapshotIfNeeded(force: true)
-        if finishedReport.failure == nil, remoteAppWindows?.phase == .noWindow {
+        if remoteAppWindows?.phase == .noWindow, finishedReport.endedWithItsProgram {
             // The program's last window had closed, and the server ended
             // the session for it: there is nothing left to say.
             view.window?.close()
@@ -1331,6 +1343,8 @@ final class SessionViewController: NSViewController {
         cancelPendingDisplayResize()
         displayControl = SessionDisplayControl()
         inputSession = nil
+        // The session's thread keeps its own until it is done.
+        sharedFolderAccess = SharedFolderAccess(to: [])
         endRemoteAppWindows()
         clipboard.detach()
         remoteAudioPlayer.reset()
@@ -1344,7 +1358,8 @@ final class SessionViewController: NSViewController {
     /// presentation; returns whether that changed the metrics shown.
     @discardableResult
     private func presentDecodedFrame(_ presentation: RDPDecodedFramePresentation) -> Bool {
-        guard framePresenter.present(presentation) == .replaced else {
+        // A program's windows show the frame while this one's stands still.
+        guard framePresenter.present(presentation) == .replaced, openProgram == nil else {
             return false
         }
         let skippedAt = Date()
@@ -1558,8 +1573,11 @@ final class SessionViewController: NSViewController {
     private func applyDisplayRequestToActiveSession(_ request: RDPDisplayRequest) {
         if displayControl.send(request) {
             // The mode the size came from, as Settings may since have
-            // another that this window has not sent.
-            requestedDesktopSizeLabel = "\(request.label), \(viewerSurface.mode.diagnosticName) mode"
+            // another that this window has not sent. A program keeps the
+            // scale it started with, whatever the mode is now.
+            requestedDesktopSizeLabel = remoteAppWindows == nil
+                ? "\(request.label), \(viewerSurface.mode.diagnosticName) mode"
+                : request.label
         }
     }
 
@@ -1685,6 +1703,10 @@ final class SessionViewController: NSViewController {
         remoteAppWindows.onDisplayChange = nil
         remoteAppWindows.onFinish = nil
         remoteAppWindows.reset()
+        toastPanel?.orderOut(nil)
+        // One of them may have had the keyboard, which another window than
+        // this one can have now.
+        programKeyWindowChanged()
     }
 
     /// The Session menu is this session's while one of the program's
@@ -1767,10 +1789,15 @@ final class SessionViewController: NSViewController {
     /// time after the desktop can show, and nothing tells when: the
     /// clipboard poll looks at the live report's warnings.
     private func reportSharedFolderNotices() {
-        guard isConnecting, draft.sharedFolders.isEmpty == false, let liveReport else {
+        guard isConnecting, inputSession != nil, let liveReport,
+              sharedFolderAccess.lacksFolder || sharedFolderAccess.drives.isEmpty == false
+        else {
             return
         }
-        let notices = SessionSharedFolderNotice.notices(in: liveReport.snapshot?.warnings ?? [])
+        let notices = SessionSharedFolderNotice.notices(
+            in: liveReport.snapshot?.warnings ?? [],
+            lacksFolder: sharedFolderAccess.lacksFolder
+        )
         // One toast at a time; the next poll shows the other.
         guard let notice = notices.first(where: { shownSharedFolderNotices.contains($0) == false }) else {
             return

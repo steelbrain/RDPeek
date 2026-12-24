@@ -83,7 +83,7 @@ def translation_problems(key, entry):
                 yield f"Empty {code} for: {key!r}"
             elif unit.get("state") != "translated":
                 yield f"Unfinished {code} ({unit.get('state')}) for: {key!r}"
-            elif "variations" not in localizations[code] and placeholders(unit["value"]) != placeholders(source):
+            elif placeholders(unit["value"]) != placeholders(source):
                 yield f"Other placeholders than the English text in {code} for: {key!r}"
 
 

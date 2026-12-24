@@ -535,7 +535,7 @@ extension RDPConnectionConfiguration {
         keyboard: RDPKeyboard,
         audioPlaybackEnabled: Bool,
         legacyCredSSP: Bool,
-        sharedFolders: [SharedFolder],
+        sharedDrives: [RDPSharedDrive],
         remoteApp: RDPRemoteApp?,
         computerName: String?
     ) -> RDPConnectionConfiguration {
@@ -572,7 +572,7 @@ extension RDPConnectionConfiguration {
             // sending any credential, and the ended session asks the user.
             // A redirection's target is refused either way.
             legacyCredSSP: legacyCredSSP,
-            sharedDrives: SharedFolder.drives(for: sharedFolders),
+            sharedDrives: sharedDrives,
             // Servers list the session, and count per-device licenses, under
             // the Mac's name; RDPKit cuts it to 15 characters.
             clientName: computerName ?? "RDPeek",
@@ -588,18 +588,35 @@ extension RDPConnectionConfiguration {
     }
 }
 
+extension RDPConnectionReport {
+    /// Whether the session ended for its program's last window having
+    /// closed, rather than for a reason of its own that the user should
+    /// read, such as an administrator ending it.
+    var endedWithItsProgram: Bool {
+        guard failure == nil else {
+            return false
+        }
+        return switch remoteTermination?.category {
+        case .admin, .timeLimit, .replaced: false
+        default: true
+        }
+    }
+}
+
 /// What the user is told of folders the remote computer did not get, once
-/// per connection for each kind; Stats for Nerds names them.
+/// per connection for each kind.
 enum SessionSharedFolderNotice: String, CaseIterable {
-    /// The folder is gone from this Mac, or its disk is not connected.
+    /// The folder is gone from this Mac, its disk is not connected, or
+    /// the app has no access to it.
     case missing = "shared-drive-unavailable"
     /// The server refused the drive.
     case refused = "shared-drive-rejected"
 
-    /// The notices RDPKit's warnings so far call for.
-    static func notices(in warnings: [RDPConnectionWarning]) -> [SessionSharedFolderNotice] {
+    /// The notices RDPKit's warnings so far call for, and a folder that
+    /// was not offered to the server, when the session `lacksFolder`.
+    static func notices(in warnings: [RDPConnectionWarning], lacksFolder: Bool) -> [SessionSharedFolderNotice] {
         allCases.filter { notice in
-            warnings.contains { $0.code == notice.rawValue }
+            (notice == .missing && lacksFolder) || warnings.contains { $0.code == notice.rawValue }
         }
     }
 

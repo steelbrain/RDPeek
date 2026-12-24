@@ -61,8 +61,8 @@ them.
 2. **Double-click a card** (or hover and hit the play button, or select it
    and press **Return**) to connect. If no password is stored, the session
    window asks you to sign in.
-3. The session window opens maximized; the remote desktop re-fits whenever
-   you resize the window. The **⋯ menu** in the titlebar holds clipboard,
+3. The session window opens maximized, unless the PC opens a program; the
+   remote desktop re-fits whenever you resize the window. The **⋯ menu** in the titlebar holds clipboard,
    audio, and display controls, the performance overlay, and Stats for
    Nerds. A remote desktop with several displays keeps its own layout;
    choose the ones to show under **Displays** in that menu.
