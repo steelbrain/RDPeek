@@ -30,6 +30,10 @@ RDPKit 0.11.0.
   Desktop's do, no longer gets asked for that session, which it refuses to
   a user who isn't an administrator. Thanks to @mcuelenaere, who fixed it
   in RDPKit.
+- A session no longer slows down while RDPeek's windows are covered or
+  hidden: macOS put the app to nap then, though the remote computer may
+  be copying files. A copy of 20 MB from a shared folder that takes 2
+  seconds took 50.
 - “Network hiccup — retrying” goes away once the server answers. It stayed
   until the desktop showed.
 - xrdp connections no longer end with "The remote computer sent

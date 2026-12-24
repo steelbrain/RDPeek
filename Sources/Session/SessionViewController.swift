@@ -1015,6 +1015,7 @@ final class SessionViewController: NSViewController {
         let remoteAudioPlayer = remoteAudioPlayer
         let port = configuration.port
         let sharedFolderAccess = sharedFolderAccess
+        let activity = SessionActivity()
         // RDPLiveSession runs RDPSessionClient.run on a thread of its own, as
         // it blocks for the whole session, decodes frames off it, and hands
         // its events to the main queue in order.
@@ -1085,7 +1086,7 @@ final class SessionViewController: NSViewController {
             // Until the session has ended, also one the window cancelled:
             // the server may still be closing files.
             defer {
-                withExtendedLifetime(sharedFolderAccess) {}
+                withExtendedLifetime((sharedFolderAccess, activity)) {}
             }
             // `run` reports a failure to connect in the report, as it does
             // every other failure.
