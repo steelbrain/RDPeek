@@ -79,8 +79,9 @@ open "DerivedData/Build/Products/Debug/RDPeek.app"
 Or open `RDPeek.xcodeproj` in Xcode after generating and run the `RDPeek`
 scheme. Run the test suite with `xcodebuild test` using the same flags;
 warnings are errors, and `swiftlint lint --strict` must stay clean. CI runs
-lint, an unsigned build, and the tests on pushes to `main` and on pull
-requests.
+lint, an unsigned build, the tests, a check for unused code, and checks that
+the app's and the website's strings are translated, on pushes to `main` and
+on pull requests. [AGENTS.md](AGENTS.md) has the command for each.
 
 ## Project Layout
 
