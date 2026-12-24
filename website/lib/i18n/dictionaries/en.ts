@@ -101,6 +101,7 @@ export const en = {
       "Passwords are kept in your Keychain, one item per account, host and port, and removed when you delete the last PC that uses one or stop remembering it. If you’d rather not save a password, the session window asks for it when you connect, and RDPeek keeps it in memory until you quit if the server checked it before showing the desktop. For a server that asks on a sign-in screen of its own instead, such as xrdp, save it in the PC’s settings. Saved PCs live in the app’s preferences and never include a password.",
       "When your Mac doesn’t trust a server’s certificate, RDPeek stops before any credentials are sent and shows a warning like the one below. Trust and Connect pins the certificate’s SHA-256 fingerprint to that host and port. If the server later shows a different certificate your Mac doesn’t trust, the connection stops again and says the certificate changed.",
       "A server that signs in with an outdated version of Network Level Authentication, CredSSP without the 2018 security update, is refused before any password is sent. Connect Anyway lets it sign in for that one connection, except on a server the session was passed on to, such as by a load balancer.",
+      "RDPeek runs in macOS’s App Sandbox. It can reach the network, its own data, the Keychain items it may read, files you copy to the clipboard and the folders you share with a PC, but not the rest of your files.",
     ],
   },
   source: {
