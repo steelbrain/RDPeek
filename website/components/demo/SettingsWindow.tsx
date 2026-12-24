@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { DEFAULT_RESOLUTION, DEFAULT_TIMEOUT, RESOLUTIONS, TIMEOUT_RANGE, type Resolution } from "@/lib/devices";
+import { useEffect, useRef, useState } from "react";
+import { DEFAULT_RESOLUTION, RESOLUTIONS, TIMEOUT_RANGE, type Resolution } from "@/lib/devices";
 import { fill } from "@/lib/i18n/format";
 import { useI18n } from "../I18n";
 import { Logo } from "../Logo";
+import { useDemo } from "./DemoState";
 import { FormSection, PopUpRow, SegmentedRow, StepperRow, SwitchRow } from "./MacForm";
 import { TrafficLights } from "./MacUI";
 
@@ -66,10 +67,14 @@ export function SettingsWindow() {
   const [offeringReopen, setOfferingReopen] = useState(false);
   const [reopenNote, setReopenNote] = useState<string | null>(null);
   const [resolution, setResolution] = useState<Resolution>(DEFAULT_RESOLUTION);
-  const [clipboard, setClipboard] = useState(true);
-  const [audio, setAudio] = useState(false);
-  const [acceptUntrusted, setAcceptUntrusted] = useState(false);
-  const [timeout, setTimeoutSeconds] = useState(DEFAULT_TIMEOUT);
+  const { newDeviceDefaults: defaults, setNewDeviceDefaults } = useDemo();
+
+  const formRef = useRef<HTMLDivElement>(null);
+  const wasOffering = useRef(false);
+  useEffect(() => {
+    if (wasOffering.current && !offeringReopen) formRef.current?.focus({ preventScroll: true });
+    wasOffering.current = offeringReopen;
+  }, [offeringReopen]);
 
   function chooseLanguage(next: Language) {
     if (next === language) return;
@@ -114,7 +119,7 @@ export function SettingsWindow() {
           </span>
         </div>
 
-        <div className="px-5 pb-5 pt-2">
+        <div ref={formRef} tabIndex={-1} inert={offeringReopen} className="px-5 pb-5 pt-2 focus:outline-none">
           <FormSection className="" footer={ui("RDPeek shows a new language once it is opened again.")}>
             <PopUpRow label={ui("Language")} value={language} options={languageOptions} onChange={chooseLanguage} />
           </FormSection>
@@ -142,21 +147,25 @@ export function SettingsWindow() {
             title={ui("Defaults for New PCs")}
             footer={ui("These apply to PCs you add from now on. Existing PCs keep their own settings.")}
           >
-            <SwitchRow label={ui("Share clipboard")} checked={clipboard} onChange={setClipboard} />
-            <SwitchRow label={ui("Play remote audio")} checked={audio} onChange={setAudio} />
+            <SwitchRow label={ui("Share clipboard")} checked={defaults.clipboard}
+              onChange={(clipboard) => setNewDeviceDefaults({ ...defaults, clipboard })}
+            />
+            <SwitchRow label={ui("Play remote audio")} checked={defaults.audio}
+              onChange={(audio) => setNewDeviceDefaults({ ...defaults, audio })}
+            />
             <SwitchRow
               label={ui("Accept untrusted certificates")}
-              checked={acceptUntrusted}
-              onChange={setAcceptUntrusted}
+              checked={defaults.acceptUntrusted}
+              onChange={(acceptUntrusted) => setNewDeviceDefaults({ ...defaults, acceptUntrusted })}
               help={ui(
                 "Connect even when neither this Mac nor RDPeek trusts the server's certificate, and send your credentials without asking. Anyone able to intercept the connection could pose as the server and capture them. A certificate that replaced one you trusted is still refused.",
               )}
             />
             <StepperRow
-              label={ui("Connection timeout: %llds", timeout)}
-              value={timeout}
+              label={ui("Connection timeout: %llds", defaults.timeout)}
+              value={defaults.timeout}
               range={TIMEOUT_RANGE}
-              onChange={setTimeoutSeconds}
+              onChange={(timeout) => setNewDeviceDefaults({ ...defaults, timeout })}
               increaseLabel={text.settings.increaseTimeout}
               decreaseLabel={text.settings.decreaseTimeout}
             />
@@ -188,6 +197,7 @@ function ReopenAlert({ onReopen, onLater }: { onReopen: () => void; onLater: () 
     <div className="absolute inset-x-0 bottom-0 top-[28px] z-30 flex justify-center bg-black/15 px-2">
       <div
         role="alertdialog"
+        aria-modal="true"
         aria-label={title}
         onKeyDown={(event) => {
           if (event.key === "Escape") onLater();

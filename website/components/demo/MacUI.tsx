@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 
 /* --- Icons: simple line drawings sized to sit where the app's symbols do. --- */
 
@@ -127,7 +127,7 @@ export const LockWarningIcon = (p: IconProps) => (
 
 /* --- Window parts ----------------------------------------------------------- */
 
-export function TrafficLights({ onClose, closeLabel }: { onClose?: () => void; closeLabel?: string }) {
+export function TrafficLights({ onClose, closeLabel }: { onClose: () => void; closeLabel: string } | { onClose?: undefined; closeLabel?: undefined }) {
   const light = "size-3 rounded-full shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.18)]";
   return (
     <div className="flex shrink-0 items-center gap-2">
@@ -135,7 +135,7 @@ export function TrafficLights({ onClose, closeLabel }: { onClose?: () => void; c
         <button
           type="button"
           onClick={onClose}
-          aria-label={closeLabel ?? "Close"}
+          aria-label={closeLabel}
           className={`${light} bg-[#ff5f57]`}
         />
       ) : (
@@ -192,13 +192,18 @@ export type MenuEntry =
   | { type: "separator" }
   | { type: "header"; label: string };
 
+/** The least space between a menu and the page's sides. */
+const MENU_MARGIN = 8;
+
 const ITEM_SELECTOR = '[role^="menuitem"]:not([aria-disabled="true"])';
 
 /**
  * A macOS menu: blurred surface, accent highlight, checkmark column. Arrow
  * keys move between items, Escape closes, and a click outside closes it
  * unless it lands on `anchorRef` (the button that toggles it). Escape and
- * choosing an item give the keyboard back to that button.
+ * choosing an item give the keyboard back to that button, and Tab closes the
+ * menu and moves on from there. A menu that would leave the page's sides is
+ * moved in; a submenu with no room beside its parent opens below its item.
  */
 export function MacMenu({
   entries,
@@ -236,6 +241,21 @@ export function MacMenu({
   });
 
   const isSubmenu = Boolean(onBack);
+  useLayoutEffect(() => {
+    const menu = ref.current;
+    if (!menu) return;
+    const pageWidth = document.documentElement.clientWidth;
+    let bounds = menu.getBoundingClientRect();
+    if (isSubmenu && (bounds.left < MENU_MARGIN || bounds.right > pageWidth - MENU_MARGIN)) {
+      Object.assign(menu.style, { top: "100%", left: "0", right: "auto", margin: "0" });
+      bounds = menu.getBoundingClientRect();
+    }
+    const overRight = Math.max(0, bounds.right - (pageWidth - MENU_MARGIN));
+    const shift = Math.max(MENU_MARGIN - bounds.left, -overRight);
+    if (bounds.left - overRight < MENU_MARGIN || overRight > 0) menu.style.translate = `${Math.round(shift)}px 0`;
+    // As it opens; a resize while it is open is rare, and reopening fixes it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     const menu = ref.current;
     if (!menu) return;
@@ -270,6 +290,9 @@ export function MacMenu({
       event.stopPropagation();
       onClose();
       anchorRef?.current?.focus();
+    } else if (event.key === "Tab") {
+      onClose();
+      anchorRef?.current?.focus({ preventScroll: true });
     }
   }
 
@@ -279,7 +302,8 @@ export function MacMenu({
       role="menu"
       aria-label={label}
       onKeyDown={handleKeyDown}
-      className={`mac mac-menu absolute z-40 min-w-[200px] p-[5px] text-[13px] ${className}`}
+      onContextMenu={(event) => event.preventDefault()}
+      className={`mac mac-menu absolute z-40 w-max min-w-[200px] max-w-[calc(100vw-16px)] p-[5px] text-[13px] ${className}`}
       style={style}
     >
       {entries.map((entry, index) => {
@@ -322,7 +346,7 @@ export function MacMenu({
                 onClose();
                 anchorRef?.current?.focus({ preventScroll: true });
               }}
-              className={`mac-menu-item grid h-[22px] w-full grid-cols-[14px_1fr_auto] items-center gap-x-[5px] whitespace-nowrap rounded-[4px] px-[6px] text-left ${
+              className={`mac-menu-item grid min-h-[22px] w-full grid-cols-[14px_1fr_auto] items-center gap-x-[5px] max-sm:py-[2px] sm:whitespace-nowrap rounded-[4px] px-[6px] text-left ${
                 entry.disabled ? "text-mac-label-3" : entry.destructive ? "text-mac-red" : ""
               }`}
             >

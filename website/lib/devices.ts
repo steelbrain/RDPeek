@@ -225,9 +225,14 @@ export function newDeviceDisplays(): RemoteDisplay[] {
   return desktopDisplay;
 }
 
-/** The name the app shows: the trimmed name, or the host when it has none. */
-export function displayName(fields: Pick<DemoDevice, "name" | "host">): string {
-  return fields.name.trim() || fields.host.trim();
+/** The name the app shows: the trimmed name, or DOMAIN\\user@host:port, leaving out what is empty or default. */
+export function displayName(fields: Pick<DemoDevice, "name" | "host" | "port" | "username" | "domain">): string {
+  const name = fields.name.trim();
+  if (name) return name;
+  const user = fields.username.trim();
+  const domain = fields.domain.trim();
+  const account = user ? `${domain ? `${domain}\\` : ""}${user}@` : "";
+  return `${account}${hostLabel(fields)}`;
 }
 
 /** "user @ host:port", leaving out what is empty or default. */

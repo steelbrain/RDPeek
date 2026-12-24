@@ -71,8 +71,10 @@ The liberties they take on purpose: clicking a tile gives it a new
 color, where in the app a PC's color is picked once, when you add it.
 Reopen Now, in the Settings window's language alert, only says what the
 app would do; the page assumes a Mac set to its own language and stays in
-it. Share a Folder… adds an example folder instead of opening macOS's
-folder chooser. A PC without a password connects all the same, where the
+it. Share a Folder… adds one of three example folders instead of opening
+macOS's folder chooser. The certificate warning is shown without the
+Connection Failed screen that is behind it in the app, and Stats for Nerds
+has most of its Performance rows and none of those below. A PC without a password connects all the same, where the
 app would ask for one. And a PC that opens a program (RemoteApp) keeps its
 session window in view, with what it shows beside the program's windows,
 as those aren't drawn. The remote desktop inside the session window is a Windows PC in

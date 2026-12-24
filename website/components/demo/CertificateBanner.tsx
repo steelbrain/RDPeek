@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../I18n";
 import { LockWarningIcon, TrafficLights } from "./MacUI";
 
@@ -11,6 +11,14 @@ const FINGERPRINT =
 export function CertificateBanner() {
   const { ui, demo: text } = useI18n();
   const [trusted, setTrusted] = useState(false);
+  const trustRef = useRef<HTMLButtonElement>(null);
+  const showAgainRef = useRef<HTMLButtonElement>(null);
+  const isFirstRender = useRef(true);
+  // Each button goes when it is pressed, and the other takes its keyboard.
+  useEffect(() => {
+    if (!isFirstRender.current) (trusted ? showAgainRef : trustRef).current?.focus({ preventScroll: true });
+    isFirstRender.current = false;
+  }, [trusted]);
   return (
     <div>
       <div className="mac mac-window overflow-hidden">
@@ -34,6 +42,7 @@ export function CertificateBanner() {
                 </p>
               </div>
               <button
+                ref={trustRef}
                 type="button"
                 onClick={() => setTrusted(true)}
                 className="mac-button mac-button-prominent h-[20px] shrink-0 px-2 text-[11px] max-sm:ml-auto"
@@ -48,7 +57,7 @@ export function CertificateBanner() {
         {trusted ? (
           <>
             {text.certificate.trusted}{" "}
-            <button type="button" className="text-link" onClick={() => setTrusted(false)}>
+            <button ref={showAgainRef} type="button" className="text-link" onClick={() => setTrusted(false)}>
               {text.certificate.showAgain}
             </button>
           </>

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
+  EMPTY_DRAFT,
   displayName,
   initialDevices,
   newDeviceDisplays,
@@ -17,15 +18,22 @@ export interface SessionState {
   /** The PC as it was when the session started, so deleting it leaves the window as is. */
   device: DemoDevice;
   phase: SessionPhase;
-  /** Bumped by every connect, so the window starts over. */
+  /** Bumped by every connect, so the connection starts over. */
   attempt: number;
+  /** Bumped when another window opens; what is chosen in its menu lasts as long as it. */
+  windowId: number;
 }
+
+/** Defaults for New PCs, in Settings, which a new PC's sheet starts with (NewDeviceDefaults). */
+export type NewDeviceDefaults = Pick<DeviceDraft, "clipboard" | "audio" | "acceptUntrusted" | "timeout">;
 
 interface DemoValue {
   devices: DemoDevice[];
   /** Seconds since the page loaded, a few seconds coarse. */
   elapsed: number;
   session: SessionState;
+  newDeviceDefaults: NewDeviceDefaults;
+  setNewDeviceDefaults: (defaults: NewDeviceDefaults) => void;
   addDevice: (draft: DeviceDraft, hue: number) => DemoDevice;
   updateDevice: (id: string, draft: DeviceDraft) => DemoDevice | undefined;
   duplicateDevice: (id: string) => void;
@@ -52,6 +60,13 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     device: initialDevices[0],
     phase: "active",
     attempt: 0,
+    windowId: 0,
+  });
+  const [newDeviceDefaults, setNewDeviceDefaults] = useState<NewDeviceDefaults>({
+    clipboard: EMPTY_DRAFT.clipboard,
+    audio: EMPTY_DRAFT.audio,
+    acceptUntrusted: EMPTY_DRAFT.acceptUntrusted,
+    timeout: EMPTY_DRAFT.timeout,
   });
 
   useEffect(() => {
@@ -77,9 +92,11 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 
   const connect = useCallback(
     (device: DemoDevice) => {
-      // Connecting to a PC whose program is open brings its window back.
-      if (session.phase === "hidden" && session.device.id === device.id) {
-        setSession((current) => ({ ...current, phase: "active" }));
+      // Connecting to a PC that is connected only brings its window
+      // forward, or back when it hides behind its program's windows.
+      const isSamePC = session.device.id === device.id;
+      if (isSamePC && session.phase !== "ended" && session.phase !== "closed") {
+        if (session.phase === "hidden") setSession((current) => ({ ...current, phase: "active" }));
         return;
       }
       setDevices((current) =>
@@ -87,7 +104,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
           candidate.id === device.id ? { ...candidate, lastUsedAt: elapsed } : candidate,
         ),
       );
-      setSession((current) => ({ device, phase: "connecting", attempt: current.attempt + 1 }));
+      setSession((current) => ({
+        device,
+        phase: "connecting",
+        attempt: current.attempt + 1,
+        windowId: isSamePC && session.phase === "ended" ? current.windowId : current.windowId + 1,
+      }));
     },
     [elapsed, session],
   );
@@ -97,6 +119,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       devices,
       elapsed,
       session,
+      newDeviceDefaults,
+      setNewDeviceDefaults,
       addDevice(draft, hue) {
         const device: DemoDevice = {
           ...draft,
@@ -154,7 +178,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         }));
       },
     }),
-    [devices, elapsed, session, connect, ui],
+    [devices, elapsed, session, newDeviceDefaults, connect, ui],
   );
 
   return <DemoContext.Provider value={value}>{children}</DemoContext.Provider>;

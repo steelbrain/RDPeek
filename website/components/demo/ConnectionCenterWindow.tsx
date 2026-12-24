@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import {
   EMPTY_DRAFT,
   deviceGradient,
@@ -71,6 +71,15 @@ export function ConnectionCenterWindow() {
       return displayName(a).localeCompare(displayName(b), tag, { sensitivity: "base", numeric: true });
     });
 
+  // A sheet or an alert takes the window over, and gives the keyboard back
+  // to the grid, or to what is in its place, once it is gone.
+  const isModal = editor !== null || pendingDeletion !== null;
+  const wasModal = useRef(false);
+  useEffect(() => {
+    if (wasModal.current && !isModal) (gridRef.current ?? contentRef.current)?.focus({ preventScroll: true });
+    wasModal.current = isModal;
+  }, [isModal]);
+
   function select(id: string | null) {
     setSelectedId(id);
     gridRef.current?.focus({ preventScroll: true });
@@ -83,6 +92,7 @@ export function ConnectionCenterWindow() {
   }
 
   function openNewEditor() {
+    if (isModal) return;
     editorKey.current += 1;
     setEditor({ mode: "new", hue: Math.random(), key: editorKey.current });
   }
@@ -99,12 +109,21 @@ export function ConnectionCenterWindow() {
     const columns = gridRef.current
       ? getComputedStyle(gridRef.current).gridTemplateColumns.split(" ").filter(Boolean).length
       : 1;
-    const moves: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns };
+    // As DeviceGridNavigation: a move past the grid's edge keeps the
+    // selection, and down to a shorter row goes to its last card.
+    const last = devices.length - 1;
+    const isInLastRow = Math.floor(index / columns) === Math.floor(last / columns);
+    const moves: Record<string, number> = {
+      ArrowLeft: Math.max(index - 1, 0),
+      ArrowRight: Math.min(index + 1, last),
+      ArrowUp: index >= columns ? index - columns : index,
+      ArrowDown: isInLastRow ? index : Math.min(index + columns, last),
+    };
 
     if (event.key in moves) {
       event.preventDefault();
       if (devices.length === 0) return;
-      const next = index < 0 ? 0 : Math.min(devices.length - 1, Math.max(0, index + moves[event.key]));
+      const next = index < 0 ? 0 : moves[event.key];
       setSelectedId(devices[next].id);
       document.getElementById(`device-${devices[next].id}`)?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter" && selected) {
@@ -116,7 +135,24 @@ export function ConnectionCenterWindow() {
     } else if (event.key === " " && selected) {
       event.preventDefault();
       demo.recolor(selected.id);
+    } else if (event.metaKey && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "e" && selected) {
+      event.preventDefault();
+      openEditEditor(selected.id);
+    } else if (event.metaKey && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "d" && selected) {
+      event.preventDefault();
+      demo.duplicateDevice(selected.id);
+    } else if ((event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) && selected) {
+      event.preventDefault();
+      openContextMenu(selected.id);
     }
+  }
+
+  /** The context menu of the selected card, asked for with the keyboard: over the card. */
+  function openContextMenu(id: string) {
+    const bounds = contentRef.current?.getBoundingClientRect();
+    const card = document.getElementById(`device-${id}`)?.getBoundingClientRect();
+    if (!bounds || !card) return;
+    setContextMenu({ id, x: card.left - bounds.left + 20, y: card.top - bounds.top + 40 });
   }
 
   function handleContextMenu(event: MouseEvent, device: DemoDevice) {
@@ -147,7 +183,10 @@ export function ConnectionCenterWindow() {
   return (
     <div>
       <div className="mac mac-window overflow-hidden">
-        <div className="flex h-[52px] items-center gap-1.5 border-b border-mac-sep bg-mac-bar pl-[14px] pr-2.5">
+        <div
+          inert={isModal}
+          className="flex h-[52px] items-center gap-1.5 border-b border-mac-sep bg-mac-bar pl-[14px] pr-2.5"
+        >
           <TrafficLights />
           <span className="ml-3 mr-auto text-[13px] font-semibold max-[400px]:sr-only">RDPeek</span>
           <ToolbarButton label={ui("Add PC")} onClick={openNewEditor}>
@@ -195,15 +234,16 @@ export function ConnectionCenterWindow() {
           </label>
         </div>
 
-        <div ref={contentRef} className="relative" style={{ minHeight: editor ? 580 : 380 }}>
+        <div ref={contentRef} tabIndex={-1} className="relative focus:outline-none" style={{ minHeight: editor ? 580 : 380 }}>
           {demo.devices.length === 0 ? (
             <EmptyState onAdd={openNewEditor} />
           ) : (
             <div
               ref={gridRef}
+              inert={isModal}
               role="listbox"
               aria-label={text.grid.savedPCs}
-              aria-activedescendant={selectedId ? `device-${selectedId}` : undefined}
+              aria-activedescendant={devices.some((device) => device.id === selectedId) ? `device-${selectedId}` : undefined}
               tabIndex={0}
               onKeyDown={handleGridKeyDown}
               onClick={(event) => {
@@ -257,14 +297,11 @@ export function ConnectionCenterWindow() {
               <DeviceEditorSheet
                 key={editor.key}
                 className="sheet-in rounded-t-none"
-                initial={editedDevice ?? EMPTY_DRAFT}
+                initial={editedDevice ?? { ...EMPTY_DRAFT, ...demo.newDeviceDefaults }}
                 hue={editor.mode === "new" ? editor.hue : (editedDevice?.hue ?? 0)}
                 isNew={editor.mode === "new"}
-                takesFocus
-                onCancel={() => {
-                  setEditor(null);
-                  gridRef.current?.focus({ preventScroll: true });
-                }}
+                isModal
+                onCancel={() => setEditor(null)}
                 onSave={(draft) => {
                   const saved =
                     editor.mode === "new" ? demo.addDevice(draft, editor.hue) : demo.updateDevice(editor.id, draft);
@@ -284,18 +321,15 @@ export function ConnectionCenterWindow() {
           {pendingDeletion ? (
             <DeleteAlert
               device={pendingDeletion}
-              onCancel={() => {
-                setPendingDeletion(null);
-                gridRef.current?.focus({ preventScroll: true });
-              }}
+              onCancel={() => setPendingDeletion(null)}
               onDelete={() => {
                 demo.deleteDevice(pendingDeletion.id);
-                if (demo.session.phase !== "closed" && demo.session.device.id === pendingDeletion.id) {
+                const hasWindow = demo.session.phase !== "closed" && demo.session.phase !== "hidden";
+                if (hasWindow && demo.session.device.id === pendingDeletion.id) {
                   setStatus(fill(text.grid.deleted, { name: displayName(pendingDeletion) }));
                 }
                 setPendingDeletion(null);
                 setSelectedId(null);
-                gridRef.current?.focus({ preventScroll: true });
               }}
             />
           ) : null}
@@ -396,7 +430,7 @@ function DeviceCard({
       <div className="px-[14px] py-[12px] max-sm:px-[10px] max-sm:py-[9px]">
         <p className="truncate text-[13px] font-semibold">{name}</p>
         <p className="mt-[3px] truncate text-[11px] text-mac-label-2">{subtitle(device)}</p>
-        {lastUsed ? <p className="mt-[3px] truncate text-[10px] text-mac-label-3">{lastUsed}</p> : null}
+        {lastUsed ? <p className="mt-[3px] text-[10px] text-mac-label-3 sm:truncate">{lastUsed}</p> : null}
       </div>
       <span
         aria-hidden="true"
@@ -446,6 +480,7 @@ function DeleteAlert({
     <div className="absolute inset-0 z-30 flex justify-center bg-black/15 px-2">
       <div
         role="alertdialog"
+        aria-modal="true"
         aria-label={title}
         onKeyDown={(event) => {
           if (event.key === "Escape") onCancel();

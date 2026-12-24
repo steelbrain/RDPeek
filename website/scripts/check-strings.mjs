@@ -33,6 +33,7 @@ const rel = (file) => relative(site, file);
  */
 const ENGLISH_BY_DESIGN = {
   "components/demo/RemoteDesktop.tsx": "the remote Windows desktop, not RDPeek",
+  "components/demo/SessionWindow.tsx#MetricsChip": "the performance overlay's units stay in English, as in the app",
   "components/demo/SessionWindow.tsx#StatsWindow": "Stats for Nerds stays in English, as in the app",
 };
 
@@ -44,7 +45,7 @@ function enclosingFunction(node) {
   return null;
 }
 /** Words that are the same in every language. */
-const SAME_IN_EVERY_LANGUAGE = new Set(["RDPeek", "Anees Iqbal", "Windows Laptop", "RemoteApp", "||WordPad"]);
+const SAME_IN_EVERY_LANGUAGE = new Set(["RDPeek", "Anees Iqbal", "Windows Laptop", "RemoteApp", "||WordPad", "\\\\tsclient\\"]);
 
 // --- The program -------------------------------------------------------------
 
@@ -113,11 +114,21 @@ localesSource.forEachChild(function visit(node) {
 
 const english = exportedObject("lib/i18n/dictionaries/en.ts");
 const englishPaths = flatten(english.value);
-const markup = (text) =>
-  [...text.matchAll(/<\/?\w+>|\{\w+\}/g)]
-    .map((match) => match[0])
+/**
+ * A text's markup, to compare with another's: its `<tag>…</tag>` pairs and
+ * {placeholders}, in any order. A tag left over, such as one closed before
+ * it opens, shows on the page as it is, so it counts as one of its own.
+ */
+const markup = (text) => {
+  const pairs = [];
+  const rest = text.replace(/<(\w+)>([\s\S]*?)<\/\1>/g, (_, tag, inner) => {
+    pairs.push(`<${tag}>…</${tag}>`);
+    return inner;
+  });
+  return [...pairs, ...[...rest.matchAll(/<\/?\w+>/g)].map((match) => `unpaired ${match[0]}`), ...(text.match(/\{\w+\}/g) ?? [])]
     .sort()
     .join(" ");
+};
 
 for (const locale of locales.filter((locale) => locale !== "en")) {
   const file = `lib/i18n/dictionaries/${locale}.ts`;
@@ -266,15 +277,38 @@ if (existsSync(join(site, "../Sources/Resources/Localizable.xcstrings"))) {
 
 const LABEL_ATTRIBUTES = new Set(["aria-label", "title", "placeholder", "alt", "label", "closeLabel", "increaseLabel", "decreaseLabel", "help", "footer", "copyLabel", "copiedLabel"]);
 const isWords = (text) => /\p{L}{2,}/u.test(text) && !SAME_IN_EVERY_LANGUAGE.has(text.trim());
+/**
+ * The words an expression shows: a string or a template, also as a choice
+ * (`a ? "x" : "y"`, `a && "x"`). What a call returns, such as ui("…"), is
+ * its own business.
+ */
+function shownWords(expression) {
+  if (!expression) return [];
+  if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) return [expression.text];
+  if (ts.isTemplateExpression(expression)) return [expression.head.text, ...expression.templateSpans.map((span) => span.literal.text)];
+  if (ts.isParenthesizedExpression(expression) || ts.isAsExpression(expression)) return shownWords(expression.expression);
+  if (ts.isConditionalExpression(expression)) return [...shownWords(expression.whenTrue), ...shownWords(expression.whenFalse)];
+  if (ts.isBinaryExpression(expression)) return [...shownWords(expression.left), ...shownWords(expression.right)];
+  return [];
+}
+
+/** State whose text shows on the page: its setter takes only text from the dictionaries. */
+const TEXT_SETTERS = new Set(["setStatus", "setValidationMessage", "setReopenNote"]);
+
 for (const file of codeFiles) {
   const path = rel(file.fileName);
   if (!path.endsWith(".tsx") || path in ENGLISH_BY_DESIGN || path === "app/opengraph-image.tsx") continue;
   file.forEachChild(function visit(node) {
-    let text = null;
-    if (ts.isJsxText(node) && isWords(node.text)) text = node.text.trim();
-    if (ts.isJsxAttribute(node) && LABEL_ATTRIBUTES.has(node.name.getText()) && node.initializer && ts.isStringLiteral(node.initializer) && isWords(node.initializer.text)) {
-      text = node.initializer.text;
+    let shown = [];
+    if (ts.isJsxText(node)) shown = [node.text];
+    if (ts.isJsxExpression(node) && !ts.isJsxAttribute(node.parent)) shown = shownWords(node.expression);
+    if (ts.isJsxAttribute(node) && LABEL_ATTRIBUTES.has(node.name.getText()) && node.initializer) {
+      shown = shownWords(ts.isJsxExpression(node.initializer) ? node.initializer.expression : node.initializer);
     }
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && TEXT_SETTERS.has(node.expression.text)) {
+      shown = shownWords(node.arguments[0]);
+    }
+    const text = shown.find(isWords)?.trim();
     if (text && !(`${path}#${enclosingFunction(node)}` in ENGLISH_BY_DESIGN)) {
       const line = file.getLineAndCharacterOfPosition(node.getStart()).line + 1;
       errors.push(`missing: ${path}:${line} shows "${text.replace(/\s+/g, " ").slice(0, 60)}" in every language; put it in the dictionaries`);

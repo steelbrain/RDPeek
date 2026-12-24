@@ -2,6 +2,10 @@
 
 import { LOCALES, LOCALE_COOKIE, LOCALE_NAMES, LOCALE_TAGS, localePath, type Locale } from "@/lib/i18n/locales";
 
+function remember(locale: Locale) {
+  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
+}
+
 /**
  * The page in each language, named in itself. Picking one is remembered, so
  * the root stops sending this browser to the language it asks for.
@@ -21,9 +25,9 @@ export function LanguageLinks({ current, label }: { current: Locale; label: stri
                 href={localePath(locale)}
                 lang={LOCALE_TAGS[locale]}
                 hrefLang={LOCALE_TAGS[locale]}
-                onClick={() => {
-                  document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
-                }}
+                onClick={() => remember(locale)}
+                // A middle click opens it in another tab.
+                onAuxClick={() => remember(locale)}
                 className="hover:text-ink"
               >
                 {LOCALE_NAMES[locale]}

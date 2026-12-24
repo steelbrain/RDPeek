@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { displayName, hostLabel, programName, type RemoteDisplay } from "@/lib/devices";
 import { fill, rich } from "@/lib/i18n/format";
 import { useI18n } from "../I18n";
@@ -37,6 +37,66 @@ const initialMetrics: Metrics = {
   decodedBytes: 4_120_000_000,
 };
 
+/** What is chosen in a session window's menu, which lasts as long as the window, over disconnects too. */
+interface WindowChoices {
+  clipboard: boolean;
+  audio: boolean;
+  matchWindowSize: boolean;
+  overlay: boolean;
+  statsOpen: boolean;
+  hiddenDisplays: number[];
+}
+
+/** The choices, with what they were made for: the window, and the PC's settings its latest attempt started with. */
+interface HeldChoices {
+  session: SessionState;
+  choices: WindowChoices;
+}
+
+function choicesFor(session: SessionState, held: HeldChoices | null): HeldChoices {
+  const { clipboard, audio } = session.device;
+  if (!held || held.session.windowId !== session.windowId) {
+    return {
+      session,
+      choices: { clipboard, audio, matchWindowSize: true, overlay: false, statsOpen: false, hiddenDisplays: [] },
+    };
+  }
+  // A setting saved for the PC since the last connection applies from this one.
+  const last = held.session.device;
+  return {
+    session,
+    choices: {
+      ...held.choices,
+      clipboard: clipboard === last.clipboard ? held.choices.clipboard : clipboard,
+      audio: audio === last.audio ? held.choices.audio : audio,
+    },
+  };
+}
+
+/**
+ * Keeps the keyboard in the window when the control that had it goes with
+ * the screen it was on: the element marked `data-takes-focus` gets it.
+ */
+function useKeptFocus(ref: RefObject<HTMLDivElement | null>, screen: string) {
+  const hasFocus = useRef(false);
+  useEffect(() => {
+    const track = (event: Event) => {
+      hasFocus.current = ref.current?.contains(event.target as Node) ?? false;
+    };
+    document.addEventListener("focusin", track);
+    document.addEventListener("pointerdown", track);
+    return () => {
+      document.removeEventListener("focusin", track);
+      document.removeEventListener("pointerdown", track);
+    };
+  }, [ref]);
+  useLayoutEffect(() => {
+    const active = document.activeElement;
+    if (!hasFocus.current || (active && active !== document.body)) return;
+    ref.current?.querySelector<HTMLElement>("[data-takes-focus]")?.focus({ preventScroll: true });
+  }, [ref, screen]);
+}
+
 type Readout =
   | { kind: "keys"; mac: string; remote: string }
   | { kind: "note"; text: string };
@@ -48,6 +108,34 @@ type Readout =
  * keys you press are translated the way RDPeek sends them.
  */
 export function SessionWindow() {
+  const { session } = useDemo();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [heldChoices, setHeldChoices] = useState(() => choicesFor(session, null));
+  let held = heldChoices;
+  if (held.session.attempt !== session.attempt) {
+    held = choicesFor(session, held);
+    setHeldChoices(held);
+  }
+  useKeptFocus(containerRef, `${session.attempt} ${session.phase}`);
+  return (
+    <div ref={containerRef}>
+      <SessionWindowOrPlaceholder
+        choices={held.choices}
+        onChoose={(changes) =>
+          setHeldChoices((current) => ({ ...current, choices: { ...current.choices, ...changes } }))
+        }
+      />
+    </div>
+  );
+}
+
+function SessionWindowOrPlaceholder({
+  choices,
+  onChoose,
+}: {
+  choices: WindowChoices;
+  onChoose: (changes: Partial<WindowChoices>) => void;
+}) {
   const { session, devices, connect, reconnect } = useDemo();
   const { demo: text } = useI18n();
   // As in the app, a session outlives its PC being deleted, but once its
@@ -62,10 +150,13 @@ export function SessionWindow() {
         <div>
           <p className="text-ink-3">{text.session.closed}</p>
           {deviceDeleted ? (
-            <p className="mt-2 text-ink-3">{text.session.openAnother}</p>
+            <p className="mt-2 text-ink-3 focus:outline-none" tabIndex={-1} data-takes-focus="">
+              {text.session.openAnother}
+            </p>
           ) : (
             <button
               type="button"
+              data-takes-focus=""
               onClick={() => (session.phase === "hidden" ? connect(session.device) : reconnect())}
               className="text-link mt-2"
             >
@@ -76,17 +167,30 @@ export function SessionWindow() {
       </div>
     );
   }
-  return <SessionWindowContent key={session.attempt} session={session} name={name} deviceDeleted={deviceDeleted} />;
+  return (
+    <SessionWindowContent
+      key={session.attempt}
+      session={session}
+      name={name}
+      deviceDeleted={deviceDeleted}
+      choices={choices}
+      onChoose={onChoose}
+    />
+  );
 }
 
 function SessionWindowContent({
   session,
   name,
   deviceDeleted,
+  choices,
+  onChoose,
 }: {
   session: SessionState;
   name: string;
   deviceDeleted: boolean;
+  choices: WindowChoices;
+  onChoose: (changes: Partial<WindowChoices>) => void;
 }) {
   const demo = useDemo();
   const { ui, demo: text } = useI18n();
@@ -94,15 +198,12 @@ function SessionWindowContent({
   // The program the PC opens in place of its desktop: it has no displays to
   // choose from, and its desktop has the screen's size, not the window's.
   const program = device.remoteApp.enabled ? programName(device.remoteApp.program) : null;
-  const severalDisplays = device.displays.length > 1 && program === null;
+  const { clipboard, audio, matchWindowSize, overlay, statsOpen, hiddenDisplays } = choices;
+  // The layout comes with the first frame and goes with the connection.
+  const severalDisplays = device.displays.length > 1 && program === null && phase === "active";
+  const canMatchWindowSize = !severalDisplays && (program === null || phase === "ended");
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [clipboard, setClipboard] = useState(device.clipboard);
-  const [audio, setAudio] = useState(device.audio);
-  const [matchWindowSize, setMatchWindowSize] = useState(true);
-  const [overlay, setOverlay] = useState(false);
-  const [statsOpen, setStatsOpen] = useState(false);
-  const [hiddenDisplays, setHiddenDisplays] = useState<number[]>([]);
   const [temporarySharingEnds, setTemporarySharingEnds] = useState<number | null>(null);
   const [clock, setClock] = useState(0);
   const [metrics, setMetrics] = useState(initialMetrics);
@@ -140,7 +241,8 @@ function SessionWindowContent({
       : temporarySharingEnds !== null
         ? TEMPORARY_SHARING_SECONDS
         : null;
-  const temporarySharing = sharingSecondsLeft !== null && sharingSecondsLeft > 0 && isActive;
+  const temporarySharing = sharingSecondsLeft !== null && sharingSecondsLeft > 0 && isActive && !clipboard;
+  const isSharing = clipboard || temporarySharing;
 
   const visibleDisplays = device.displays.filter((display) => !hiddenDisplays.includes(display.number));
   // Sizes go in as text, as the app writes them, so no locale groups their digits.
@@ -158,31 +260,36 @@ function SessionWindowContent({
     {
       type: "item",
       label: ui("Share Clipboard"),
-      checked: clipboard,
+      checked: isSharing,
       onSelect: () => {
-        setClipboard((on) => !on);
+        onChoose({ clipboard: !isSharing });
         setTemporarySharingEnds(null);
       },
     },
-    { type: "item", label: ui("Sync Clipboard Now"), disabled: !(clipboard && isActive) },
+    { type: "item", label: ui("Sync Clipboard Now"), disabled: !(isSharing && isActive) },
     {
       type: "item",
       label: temporarySharing
         ? ui("Sharing for %llds", sharingSecondsLeft ?? 0)
         : ui("Share Clipboard for %lld Seconds", TEMPORARY_SHARING_SECONDS),
-      disabled: clipboard || !isActive || temporarySharing,
-      onSelect: () => setTemporarySharingEnds(Date.now() + TEMPORARY_SHARING_SECONDS * 1000),
+      // Choosing it again while it runs starts the time over.
+      disabled: clipboard || !isActive,
+      onSelect: () => {
+        const now = Date.now();
+        setClock(now);
+        setTemporarySharingEnds(now + TEMPORARY_SHARING_SECONDS * 1000);
+      },
     },
     { type: "separator" },
-    { type: "item", label: ui("Remote Audio"), checked: audio, onSelect: () => setAudio((on) => !on) },
+    { type: "item", label: ui("Remote Audio"), checked: audio, onSelect: () => onChoose({ audio: !audio }) },
     {
       type: "item",
       label: ui("Match Window Size"),
-      checked: matchWindowSize && !severalDisplays && program === null,
-      disabled: severalDisplays || program !== null,
-      onSelect: () => setMatchWindowSize((on) => !on),
+      checked: matchWindowSize && canMatchWindowSize,
+      disabled: !canMatchWindowSize,
+      onSelect: () => onChoose({ matchWindowSize: !matchWindowSize }),
     },
-    ...(severalDisplays && phase !== "ended"
+    ...(severalDisplays
       ? ([
           {
             type: "item",
@@ -192,7 +299,7 @@ function SessionWindowContent({
                 type: "item",
                 label: ui("All Displays"),
                 checked: hiddenDisplays.length === 0,
-                onSelect: () => setHiddenDisplays([]),
+                onSelect: () => onChoose({ hiddenDisplays: [] }),
               },
               { type: "separator" },
               ...device.displays.map(
@@ -202,11 +309,11 @@ function SessionWindowContent({
                   checked: !hiddenDisplays.includes(display.number),
                   disabled: visibleDisplays.length === 1 && !hiddenDisplays.includes(display.number),
                   onSelect: () =>
-                    setHiddenDisplays((hidden) =>
-                      hidden.includes(display.number)
-                        ? hidden.filter((number) => number !== display.number)
-                        : [...hidden, display.number],
-                    ),
+                    onChoose({
+                      hiddenDisplays: hiddenDisplays.includes(display.number)
+                        ? hiddenDisplays.filter((number) => number !== display.number)
+                        : [...hiddenDisplays, display.number],
+                    }),
                 }),
               ),
             ],
@@ -214,8 +321,8 @@ function SessionWindowContent({
         ] satisfies MenuEntry[])
       : []),
     { type: "separator" },
-    { type: "item", label: ui("Performance Overlay"), checked: overlay, onSelect: () => setOverlay((on) => !on) },
-    { type: "item", label: ui("Stats for Nerds"), onSelect: () => setStatsOpen(true) },
+    { type: "item", label: ui("Performance Overlay"), checked: overlay, onSelect: () => onChoose({ overlay: !overlay }) },
+    { type: "item", label: ui("Stats for Nerds"), onSelect: () => onChoose({ statsOpen: true }) },
   ];
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -262,7 +369,7 @@ function SessionWindowContent({
   }
 
   function closeStats() {
-    setStatsOpen(false);
+    onChoose({ statsOpen: false });
     menuButtonRef.current?.focus({ preventScroll: true });
   }
 
@@ -288,6 +395,7 @@ function SessionWindowContent({
             <button
               ref={menuButtonRef}
               type="button"
+              data-takes-focus={isActive ? "" : undefined}
               title={ui("Session options")}
               aria-label={ui("Session options")}
               aria-haspopup="menu"
@@ -351,10 +459,8 @@ function SessionWindowContent({
             <EndedOverlay onClose={demo.closeSession} onReconnect={demo.reconnect} />
           ) : null}
 
-          {overlay && isActive ? (
-            <span className="fade-in pointer-events-none absolute bottom-3 right-3 whitespace-pre rounded-[7px] bg-black/55 px-2.5 py-1.5 font-mono text-[11px] text-white/85 max-sm:text-[9px]">
-              {`${metrics.fps.toFixed(1)} fps  ·  decode ${metrics.decodeMs.toFixed(1)} ms  ·  rx ${metrics.rxMbps.toFixed(1)} Mbps  ·  120 Hz`}
-            </span>
+          {overlay && isActive && program === null ? (
+            <MetricsChip metrics={metrics} />
           ) : null}
 
           {statsOpen ? (
@@ -363,7 +469,7 @@ function SessionWindowContent({
         </div>
       </div>
 
-      {deviceDeleted ? (
+      {deviceDeleted && phase !== "ended" ? (
         <p className="mt-3 text-[14px] text-ink-3">
           {fill(text.session.deviceDeleted, { name })}
         </p>
@@ -376,6 +482,14 @@ function SessionWindowContent({
         )}
       </div>
     </div>
+  );
+}
+
+function MetricsChip({ metrics }: { metrics: Metrics }) {
+  return (
+    <span className="fade-in pointer-events-none absolute bottom-3 right-3 whitespace-pre rounded-[7px] bg-black/55 px-2.5 py-1.5 font-mono text-[11px] text-white/85 max-sm:text-[9px]">
+      {`${metrics.fps.toFixed(1)} fps  ·  decode ${metrics.decodeMs.toFixed(1)} ms  ·  rx ${metrics.rxMbps.toFixed(1)} Mbps  ·  120 Hz`}
+    </span>
   );
 }
 
@@ -431,6 +545,7 @@ function ConnectingOverlay({ name, host, onCancel }: { name: string; host: strin
         </div>
         <button
           type="button"
+          data-takes-focus=""
           onClick={onCancel}
           className="h-[28px] min-w-[84px] rounded-[7px] bg-white/15 px-4 text-white hover:bg-white/20 max-sm:h-[22px]"
         >
@@ -455,7 +570,7 @@ function ProgramOverlay({
   return (
     <div className="fade-in absolute inset-0 grid place-items-center p-4 text-center">
       <div className="flex flex-col items-center gap-6 max-sm:gap-3">
-        <span className="grid size-[104px] place-items-center rounded-full bg-white/[0.06] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] max-sm:size-[60px]">
+        <span className="grid size-[104px] place-items-center rounded-full bg-white/[0.06] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] max-sm:size-[60px] max-[360px]:hidden">
           <WindowIcon className="size-10 text-white/90 [stroke-width:1] max-sm:size-6" />
         </span>
         <div className="space-y-2 max-sm:space-y-0.5">
@@ -498,6 +613,7 @@ function EndedOverlay({ onClose, onReconnect }: { onClose: () => void; onReconne
           </button>
           <button
             type="button"
+            data-takes-focus=""
             onClick={onReconnect}
             className="flex h-[28px] min-w-[110px] items-center justify-center gap-1.5 rounded-[7px] bg-mac-accent px-4 text-white max-sm:h-[22px]"
           >
@@ -525,30 +641,35 @@ function StatsWindow({
   const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => dialogRef.current?.focus({ preventScroll: true }), []);
   const receiving = phase === "active";
+  const hasFrames = phase !== "connecting";
+  const known = (value: string) => (hasFrames ? value : "none");
+  const fps = receiving ? `${metrics.fps.toFixed(1)} fps` : hasFrames ? "0.0 fps" : "none";
+  const rx = receiving ? `${metrics.rxMbps.toFixed(1)} Mbps` : hasFrames ? "0.00 Mbps" : "none";
   // Stats for Nerds stays in English, apart from why a session ended.
-  const status = receiving
-    ? `Receiving - ${metrics.fps.toFixed(1)} fps - ${metrics.rxMbps.toFixed(1)} Mbps`
-    : phase === "connecting"
-      ? "Connecting"
-      : ui("Cancelled");
+  const status = [
+    receiving ? "Receiving" : phase === "connecting" ? "Connecting" : ui("Cancelled"),
+    phase === "connecting" ? "x224-rdp-negotiation" : "rdp-graphics-dynamic-channel",
+    fps,
+    rx,
+  ].join(" - ");
   const rows: [string, string][] = [
     ["Presentation Clock", "window display link"],
     ["Display", "Built-in Retina Display"],
     ["Display Max", "120 Hz"],
     ["Display Link", "120.0 fps"],
-    ["Refresh Range", "8.3 ms–41.7 ms, step 4.2 ms"],
-    ["Wire RX", `${metrics.rxMbps.toFixed(1)} Mbps`],
-    ["Wire RX Average", "3.4 Mbps"],
-    ["Wire RX Total", formatBytes(metrics.wireBytes)],
-    ["First Frame Latency", "412.6 ms"],
-    ["Rolling FPS", `${metrics.fps.toFixed(1)} fps`],
-    ["Average FPS", "59.8 fps"],
-    ["Decode Last", `${metrics.decodeMs.toFixed(1)} ms`],
-    ["Decode Average", "2.2 ms"],
-    ["Decode Max", "9.3 ms"],
-    ["Hardware Decoder", "yes"],
-    ["Decoded Frames", metrics.frames.toLocaleString("en-US")],
-    ["Decoded Bytes", formatBytes(metrics.decodedBytes)],
+    ["Refresh Range", "8.3 ms-41.7 ms, step 4.2 ms"],
+    ["Wire RX", rx],
+    ["Wire RX Average", known("3.4 Mbps")],
+    ["Wire RX Total", formatBytes(hasFrames ? metrics.wireBytes : 0)],
+    ["First Frame Latency", known("412.6 ms")],
+    ["Rolling FPS", fps],
+    ["Average FPS", known("59.8 fps")],
+    ["Decode Last", known(`${metrics.decodeMs.toFixed(1)} ms`)],
+    ["Decode Average", known("2.2 ms")],
+    ["Decode Max", known("9.3 ms")],
+    ["Hardware Decoder", hasFrames ? "yes" : "unknown"],
+    ["Decoded Frames", String(hasFrames ? metrics.frames : 0)],
+    ["Decoded Bytes", formatBytes(hasFrames ? metrics.decodedBytes : 0)],
     ["Skipped Presentation Frames", "0"],
     ["Decode Failures", "0"],
   ];
@@ -570,16 +691,12 @@ function StatsWindow({
       <div className="min-h-0 overflow-y-auto p-3 text-[11px]">
         <p className="text-[15px]">{name}</p>
         <p className="mt-0.5 text-mac-label-2">{status}</p>
-        {receiving ? (
-          <>
-            <p className="mt-3 text-[12px] font-semibold">Performance</p>
-            <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-[3px]">
-              {rows.map(([label, value]) => (
-                <Row key={label} label={label} value={value} />
-              ))}
-            </dl>
-          </>
-        ) : null}
+        <p className="mt-3 text-[12px] font-semibold">Performance</p>
+        <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-[3px]">
+          {rows.map(([label, value]) => (
+            <Row key={label} label={label} value={value} />
+          ))}
+        </dl>
       </div>
     </div>
   );
@@ -673,6 +790,7 @@ function keyName(code: string, key: string): string {
 }
 
 function formatBytes(bytes: number): string {
+  if (bytes === 0) return "Zero KB";
   if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(2)} GB`;
   if (bytes >= 1e6) return `${(bytes / 1e6).toFixed(1)} MB`;
   return `${Math.round(bytes / 1e3)} KB`;

@@ -10,7 +10,7 @@ export function proxy(request: NextRequest) {
   const picked = request.cookies.get(LOCALE_COOKIE)?.value;
   const locale = picked && isLocale(picked) ? picked : preferredLocale(request.headers.get("accept-language"));
   if (locale === DEFAULT_LOCALE) return NextResponse.next();
-  const response = NextResponse.redirect(new URL(`/${locale}`, request.url), 307);
+  const response = NextResponse.redirect(new URL(`/${locale}${request.nextUrl.search}`, request.url), 307);
   response.headers.set("Vary", "Accept-Language, Cookie");
   return response;
 }

@@ -31,7 +31,8 @@ export function DeviceEditorSheet({
   initial,
   hue,
   isNew,
-  takesFocus = false,
+  isModal = false,
+  takesFocus = isModal ? "name" : undefined,
   onCancel,
   onSave,
   onSaveAndConnect,
@@ -40,8 +41,10 @@ export function DeviceEditorSheet({
   initial: DeviceDraft;
   hue: number;
   isNew: boolean;
-  /** Whether the first field gets the keyboard, as when the app opens the sheet. */
-  takesFocus?: boolean;
+  /** Whether it is over a window it takes over, as in the app, rather than on the page by itself. */
+  isModal?: boolean;
+  /** What gets the keyboard as it opens: the first field, as in the app, or the sheet itself. */
+  takesFocus?: "name" | "sheet";
   onCancel: () => void;
   onSave: (draft: DeviceDraft) => void;
   onSaveAndConnect: (draft: DeviceDraft) => void;
@@ -65,9 +68,12 @@ export function DeviceEditorSheet({
   const [remoteApp, setRemoteApp] = useState(initial.remoteApp);
   const [validationMessage, setValidationMessage] = useState<string | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const shareButtonRef = useRef<HTMLButtonElement>(null);
+  const nextFolder = EXAMPLE_FOLDERS.find((folder) => !sharedFolders.some((shared) => shared.path === folder.path));
 
   useEffect(() => {
-    if (takesFocus) nameRef.current?.focus({ preventScroll: true });
+    if (takesFocus) (takesFocus === "name" ? nameRef : sheetRef).current?.focus({ preventScroll: true });
     // Only as the sheet opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -130,11 +136,6 @@ export function DeviceEditorSheet({
     };
   }
 
-  function shareNextFolder() {
-    const next = EXAMPLE_FOLDERS.find((folder) => !sharedFolders.some((shared) => shared.path === folder.path));
-    if (next) setSharedFolders([...sharedFolders, next]);
-  }
-
   function save(andConnect: boolean) {
     if (!canSave) return;
     const result = draft();
@@ -145,7 +146,10 @@ export function DeviceEditorSheet({
 
   return (
     <div
+      ref={sheetRef}
       role="dialog"
+      aria-modal={isModal || undefined}
+      tabIndex={-1}
       aria-label={isNew ? ui("Add PC") : ui("Edit PC")}
       onKeyDown={(event) => {
         // Return and Escape also end what an input method is composing;
@@ -159,7 +163,7 @@ export function DeviceEditorSheet({
           save(true);
         }
       }}
-      className={`mac flex h-[540px] w-full max-w-[460px] flex-col overflow-hidden rounded-[12px] bg-mac-sheet shadow-[var(--mac-shadow)] ${className}`}
+      className={`mac flex h-[540px] w-full max-w-[460px] flex-col overflow-hidden rounded-[12px] bg-mac-sheet shadow-[var(--mac-shadow)] focus:outline-none ${className}`}
     >
       <div className="flex items-center gap-3.5 px-5 pb-3 pt-5">
         <div
@@ -249,11 +253,23 @@ export function DeviceEditorSheet({
             <SharedFolderRow
               key={folder.path}
               folder={folder}
-              onRemove={() => setSharedFolders(sharedFolders.filter((shared) => shared.path !== folder.path))}
+              onRemove={() => {
+                setSharedFolders(sharedFolders.filter((shared) => shared.path !== folder.path));
+                shareButtonRef.current?.focus({ preventScroll: true });
+              }}
             />
           ))}
           <Row>
-            <button type="button" className="mac-button" onClick={shareNextFolder}>
+            {/* aria-disabled, so the last click doesn't lose the keyboard. */}
+            <button
+              ref={shareButtonRef}
+              type="button"
+              className="mac-button aria-disabled:text-mac-label-3"
+              aria-disabled={!nextFolder}
+              onClick={() => {
+                if (nextFolder) setSharedFolders([...sharedFolders, nextFolder]);
+              }}
+            >
               {ui("Share a Folder…")}
             </button>
           </Row>
